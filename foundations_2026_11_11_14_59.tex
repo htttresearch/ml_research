@@ -13050,6 +13050,241 @@ $h(T_n)$ for $h\circ g$ implies the corresponding consistency
 of $h_n(T_n)$, both pointwise and uniformly.
 \end{exercise}
 
+\subsection{The delta method}
+\label{subsec:asymptotic-delta-method}
+
+Fix a parameter throughout. The laws at different stages may live on
+different probability spaces.
+
+\begin{definition}[Convergence in distribution]
+\label{def:asymptotic-convergence-distribution}
+\indexnotation{\Rightarrow,\ \xrightarrow{\mathbb P}}{Convergence in distribution and in probability.}
+Write $\xrightarrow{\mathbb P}$ for
+convergence in probability and $\Rightarrow$ for convergence in
+distribution. For Euclidean random vectors, $Y_n\Rightarrow Y$
+means $\mathbb E\phi(Y_n)\to\mathbb E\phi(Y)$ for every bounded
+continuous real function $\phi$.
+\end{definition}
+
+\begin{remark}[Assumed probability facts]
+We use Slutsky's theorem in the form $Y_n+R_n\Rightarrow Y$ if
+$Y_n\Rightarrow Y$ and $R_n\xrightarrow{\mathbb P}0$. Here
+$Y_n$ and $R_n$ are defined on the same space at each stage.
+We also use the iid central limit theorem in finite dimensions.
+For iid vectors $W_i$ with mean $\mu$ and finite covariance matrix
+$\Sigma$, it gives $\sqrt n(\bar W_n-\mu)\Rightarrow N(0,\Sigma)$,
+allowing a singular covariance matrix. For any continuous map $H$,
+$H(Y_n)\Rightarrow H(Y)$ follows by applying the definition to
+$\phi\circ H$.
+\end{remark}
+
+\begin{proposition}[Products with a vanishing factor]
+\label{prop:asymptotic-delta-tightness}
+If $Y_n\Rightarrow Y$, then for every $\eta>0$ there is $M>0$
+such that $\mathbb P(\|Y_n\|>M)<\eta$ for all sufficiently large
+$n$. A sequence with this property is called \emph{bounded in
+probability}. If $Y_n$ is bounded in probability and $A_n$ is
+real with $A_n\xrightarrow{\mathbb P}0$, then
+$A_nY_n\xrightarrow{\mathbb P}0$.
+\end{proposition}
+\begin{proof}
+Choose $M>1$ with $\mathbb P(\|Y\|>M-1)<\eta/2$. The function
+$\phi(y)=\min\{1,\max\{0,\|y\|-M+1\}\}$ is bounded and continuous
+and equals one on $\{\|y\|>M\}$. Its expectation under $Y$ is less
+than $\eta/2$, giving the required bound for $Y_n$ eventually.
+For the second claim, for any $\varepsilon>0$,
+\[
+\mathbb P(\|A_nY_n\|>\varepsilon)
+\leq\mathbb P(\|Y_n\|>M)+\mathbb P(|A_n|>\varepsilon/M).
+\]
+For any given $\eta>0$ the first term is eventually less than $\eta$
+for a suitable $M$, and the second tends to zero.
+\end{proof}
+
+\begin{theorem}[First-order delta method]
+\label{thm:asymptotic-delta-first-order}
+\indexnotation{Dh(t)}{Derivative of \(h\) at \(t\), viewed as a linear map.}
+Let $T_n$ take values in an open subset $U$ of $\R^d$ and let
+$t\in U$. Suppose $r_n>0$, $r_n\to\infty$, and
+$r_n(T_n-t)\Rightarrow Z$. Let $h:U\to\R^k$ be Borel measurable
+and differentiable at $t$, with derivative $Dh(t)$. Then
+\begin{equation}
+r_n\bigl(h(T_n)-h(t)\bigr)\Rightarrow Dh(t)Z .
+\label{eq:asymptotic-delta-first-order}
+\end{equation}
+In particular, if $Z\sim N(0,\Sigma)$, the limiting law is
+centered normal with covariance $Dh(t)\Sigma Dh(t)^\top$.
+\end{theorem}
+\begin{proof}
+Put $Y_n=r_n(T_n-t)$. It is bounded in probability, so
+$T_n-t=Y_n/r_n\xrightarrow{\mathbb P}0$ by
+Proposition~\ref{prop:asymptotic-delta-tightness}.
+Write $h(t+v)=h(t)+Dh(t)v+R(v)$, with $R(0)=0$ and
+$\|R(v)\|/\|v\|\to0$ as $v\to0$ through $v\ne0$.
+The ratio, extended by zero at $0$, is continuous there.
+Evaluating it at $T_n-t$ therefore gives a quantity tending to
+zero in probability by Theorem~\ref{thm:asymptotic-consistency-continuous-map}.
+The norm of $r_nR(T_n-t)$ is this quantity times $\|Y_n\|$, so it
+converges to zero in probability by the same proposition. The continuous
+linear map $Dh(t)$ sends $Y_n$ to a sequence converging in law
+to $Dh(t)Z$. Slutsky's theorem gives
+\eqref{eq:asymptotic-delta-first-order}. The covariance formula
+follows from the law of a linear image of a Gaussian vector.
+\end{proof}
+
+\begin{proposition}[Second-order scalar delta method]
+\label{prop:asymptotic-delta-second-order}
+Let $T_n,t\in U$ for an open set $U\subseteq\R$, and suppose
+$r_n(T_n-t)\Rightarrow Z$ for $r_n>0$ with $r_n\to\infty$.
+Let $h:U\to\R$ be Borel measurable and suppose it admits the expansion
+\[
+h(t+v)=h(t)+\tfrac12 b v^2+o(v^2)
+\qquad(v\to0)
+\]
+on a neighborhood of $t$. Then
+\begin{equation}
+r_n^2\bigl(h(T_n)-h(t)\bigr)\Rightarrow \tfrac12 b Z^2.
+\label{eq:asymptotic-delta-second-order}
+\end{equation}
+This expansion holds with $b=h''(t)$ when $h$ is twice continuously
+differentiable near $t$ and $h'(t)=0$.
+\end{proposition}
+\begin{proof}
+Write $h(t+v)-h(t)=\tfrac12 b v^2+v^2 a(v)$ with $a(0)=0$
+and $a(v)\to0$ as $v\to0$. As before $T_n-t\to0$ in probability,
+so $a(T_n-t)\xrightarrow{\mathbb P}0$.
+The continuous mapping rule gives $[r_n(T_n-t)]^2\Rightarrow Z^2$.
+It is therefore bounded in probability, and its product with
+$a(T_n-t)$ tends to zero in probability. Slutsky's theorem gives
+\eqref{eq:asymptotic-delta-second-order}.
+\end{proof}
+
+\begin{example}[An asymptotic law for log odds]
+\label{ex:asymptotic-delta-log-odds}
+For Bernoulli trials at a fixed $0<p<1$, take the smoothed
+frequency $T_n=(S_n+1)/(n+2)$ from
+Example~\ref{ex:asymptotic-transform-bernoulli-log-odds}.
+The central limit theorem for the empirical frequency and
+$\sqrt n|T_n-\bar X_n|\leq\sqrt n/(n+2)$ give
+$\sqrt n(T_n-p)\Rightarrow N(0,p(1-p))$.
+For $h(u)=\log(u/(1-u))$ we have $h'(p)=1/[p(1-p)]$,
+so $\sqrt n(h(T_n)-h(p))\Rightarrow N(0,1/[p(1-p)])$.
+\end{example}
+
+\begin{example}[Estimating a conditional probability]
+\label{ex:asymptotic-delta-conditional-probability}
+For iid observations from $P$, let $q=P(B)>0$ and $p=P(A\mid B)$.
+In each observation record the indicators $U_i=\mathbf 1_{A\cap B}(X_i)$
+and $V_i=\mathbf 1_B(X_i)$. Estimate $p$ by $\bar U_n/\bar V_n$
+when $\bar V_n>0$, and by zero otherwise. The ratio function with
+this extension is differentiable near $(pq,q)$, with derivative
+$(u,v)\mapsto(u-pv)/q$ at that point. The vector central limit
+theorem and the delta method give a centered normal limit with variance
+$q^{-2}\operatorname{Var}(U_i-pV_i)$.
+The variable $U_i-pV_i$ is zero off $B$ and, conditional on $B$,
+is a centered Bernoulli variable with variance $p(1-p)$.
+Hence the limit of $\sqrt n(\widehat p_n-p)$ is centered normal with
+variance $p(1-p)/q$.
+\end{example}
+
+\begin{example}[A squared mean at and away from zero]
+\label{ex:asymptotic-delta-squared-normal-mean}
+For iid $N(\theta,1)$ observations, estimate $\theta^2$ by
+$\bar X_n^2$. If $\theta\ne0$, apply the first-order method with
+$h'(\theta)=2\theta$ to obtain
+\[
+\sqrt n(\bar X_n^2-\theta^2)\Rightarrow N(0,4\theta^2).
+\]
+At $\theta=0$ the first-order limit is zero. The quadratic term
+instead gives $n\bar X_n^2\Rightarrow Z^2$ for $Z\sim N(0,1)$.
+In fact $n\bar X_n^2$ has the $\chi^2_1$ law exactly for every
+$n$ at this label.
+\end{example}
+
+\begin{example}[Estimating a normal standard deviation]
+\label{ex:asymptotic-delta-normal-standard-deviation}
+For iid $N(\mu,\sigma^2)$ observations with $\sigma>0$, put
+$V_n=n^{-1}\sum_i(X_i-\bar X_n)^2$. The difference between $V_n$
+and $n^{-1}\sum_i(X_i-\mu)^2$ is $-(\bar X_n-\mu)^2$.
+Multiplying this difference by $\sqrt n$ gives a term tending to
+zero in probability, since $\sqrt n(\bar X_n-\mu)\sim N(0,\sigma^2)$.
+The squared centered observation has mean $\sigma^2$ and variance
+$2\sigma^4$ by the normal fourth moment. Thus the scalar central
+limit theorem gives $\sqrt n(V_n-\sigma^2)\Rightarrow N(0,2\sigma^4)$.
+The square root has derivative $1/(2\sigma)$ at $\sigma^2$, giving
+$\sqrt n(\sqrt{V_n}-\sigma)\Rightarrow N(0,\sigma^2/2)$.
+One may take $h(v)=\sqrt{\max\{v,0\}}$ on $\R$.
+\end{example}
+
+\begin{exercise}[A Poisson variance stabilizing transformation]
+\label{exer:asymptotic-delta-poisson-sqrt}
+For iid Poisson observations at a fixed rate $\lambda>0$,
+take $T_n=\bar X_n$. Find the limiting distribution of
+$\sqrt n(2\sqrt{T_n}-2\sqrt\lambda)$ and check whether it
+depends on $\lambda$.
+\end{exercise}
+
+\begin{exercise}[The logarithm of an endpoint estimate]
+\label{exer:asymptotic-delta-log-endpoint}
+Use the uniform model and maximum $M_n$ from
+Example~\ref{ex:asymptotic-consistency-uniform-endpoint}.
+Show from its tail probabilities that $n(\theta-M_n)$ converges
+in law at each $\theta>0$ to the exponential law with mean
+$\theta$. Find the limiting law of $n(\log\theta-\log M_n)$.
+\end{exercise}
+
+\begin{exercise}[Absolute value at zero]
+\label{exer:asymptotic-delta-absolute-normal-mean}
+For iid $N(\theta,1)$ observations take the plug-in estimate
+$|\bar X_n|$ of $|\theta|$. Find the limiting law of
+$\sqrt n(|\bar X_n|-|\theta|)$ for $\theta\ne0$. At $\theta=0$
+use continuity of absolute value on the scaled estimator to
+find its law, and check whether the first-order theorem applies.
+\end{exercise}
+
+\begin{exercise}[A local scale near zero]
+\label{exer:asymptotic-delta-local-squared-mean}
+In Example~\ref{ex:asymptotic-delta-squared-normal-mean}, put
+$\theta_n=c/\sqrt n$ for fixed $c\in\R$. Find the law of
+$n(\bar X_n^2-\theta_n^2)$ under $P_{n,\theta_n}$ for every $n$.
+Compare the case $c=0$ with the case $c\ne0$.
+\end{exercise}
+
+\begin{exercise}[A cubic with two vanishing derivatives]
+\label{exer:asymptotic-delta-cube-zero}
+Suppose $r_n(T_n-t)\Rightarrow Z$ with $r_n\to\infty$ and
+$h(t+v)-h(t)=c v^3+o(|v|^3)$. Prove the limit for
+$r_n^3(h(T_n)-h(t))$. Apply it to $h(t)=t^3$ at zero for
+the normal sample mean in
+Example~\ref{ex:asymptotic-delta-squared-normal-mean}.
+\end{exercise}
+
+\begin{exercise}[A log ratio of correlated sample means]
+\label{exer:asymptotic-delta-log-ratio}
+Let $(U_i,V_i)$ be iid pairs with finite second moments and
+positive means $(a,b)$. On the event of positive sample means
+take $L_n=\log(\bar U_n/\bar V_n)$, and take $L_n=0$ otherwise.
+Find the limiting law of $\sqrt n(L_n-\log(a/b))$ in terms of
+the variances of $U_i,V_i$ and their covariance.
+\end{exercise}
+
+\begin{exercise}[Replacing a scale by an estimate]
+\label{exer:asymptotic-delta-estimated-scale}
+Suppose $Y_n\Rightarrow N(0,\sigma^2)$ and $S_n>0$ with
+$S_n\xrightarrow{\mathbb P}\sigma>0$. Prove that
+$Y_n/S_n\Rightarrow N(0,1)$ by considering
+$Y_n(1/S_n-1/\sigma)$ and applying
+Proposition~\ref{prop:asymptotic-delta-tightness}.
+\end{exercise}
+
+\begin{exercise}[The squared norm of a normal mean]
+\label{exer:asymptotic-delta-squared-norm}
+For iid $N(\theta,I_d)$ vectors with $d\geq2$, estimate
+$\|\theta\|^2$ by $\|\bar X_n\|^2$. For $\theta\ne0$ compute the
+derivative and the limiting law at scale $\sqrt n$. At $\theta=0$
+find the exact law of $n\|\bar X_n\|^2$.
+\end{exercise}
+
 % BEGIN NOTATION INDEX
 \chapter*{Notation index}
 \label{chap:notation-index}
