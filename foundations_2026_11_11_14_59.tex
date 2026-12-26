@@ -14432,6 +14432,538 @@ empirical Laplace transform $m(x,\theta)=e^{-\theta x}$ on all of
 $\Theta=[0,\infty)$ for any probability law $P$ on $(0,\infty)$.
 \end{exercise}
 
+\section{Consistency and asymptotic normality of M-estimators}
+\label{sec:asymptotic-m-estimators}
+
+\subsection{Consistency of M-estimators and maximum likelihood}
+\label{subsec:asymptotic-m-consistency}
+
+Fix a single observation law $P\in\Prob(\mathsf X,\mathcal A)$. For each
+$n\geq1$, let $X_1,\dots,X_n$ be iid observations with law $P^{\otimes n}$
+on $(\mathsf X^n,\mathcal A^{\otimes n})$. Let $(\Theta,d)$ be a nonempty
+metric space equipped with its Borel sigma algebra $\mathcal B(\Theta)$.
+For each $n\geq1$, let $M_n:\mathsf X^n\times\Theta\to\R$ be a random
+criterion function (in the empirical case,
+$M_n(\theta)=n^{-1}\sum_{i=1}^n m(X_i,\theta)$ as in
+Definition~\ref{def:asymptotic-ulln}), and let $M:\Theta\to\R$ be a
+deterministic target criterion. We write $M_n(\theta)$ with the sample
+$X^{(n)}=(X_1,\dots,X_n)$ suppressed inside probabilities.
+
+\begin{definition}[Well-separated minimizer and approximate M-estimator]
+\label{def:asymptotic-m-estimator}
+\indexnotation{\widehat\theta_n,\ \eta_\delta}{Approximate minimizer (M-estimator) and separation margin at radius \(\delta\).}
+A point $\theta_0\in\Theta$ is a \emph{well-separated minimizer} of
+$M:\Theta\to\R$ if for every $\delta>0$,
+\begin{equation}
+\eta_\delta
+:=\inf_{\theta\in\Theta:\,d(\theta,\theta_0)\geq\delta}
+\bigl(M(\theta)-M(\theta_0)\bigr)>0,
+\label{eq:asymptotic-well-separated}
+\end{equation}
+with the convention $\inf\emptyset=+\infty$. In particular,
+$M(\theta)>M(\theta_0)$ for every $\theta\ne\theta_0$, so $\theta_0$ is
+the unique global minimizer of $M$.
+
+A sequence of $\mathcal B(\Theta)$-measurable maps
+$\widehat\theta_n:\mathsf X^n\to\Theta$ is a sequence of
+\emph{approximate minimizers} (or \emph{M-estimators}) for $(M_n)$ at
+$\theta_0$ if there exist measurable events $E_n\in\mathcal A^{\otimes n}$
+with $P^{\otimes n}(E_n)\to1$ and nonnegative
+$\mathcal A^{\otimes n}$-measurable random variables $R_n$ with
+$R_n\xrightarrow{\mathbb P}0$ such that
+\begin{equation}
+M_n(\widehat\theta_n)\leq M_n(\theta_0)+R_n
+\qquad\text{on }E_n.
+\label{eq:asymptotic-approx-minimizer}
+\end{equation}
+\end{definition}
+
+When $\widehat\theta_n\in\operatorname{argmin}_{\theta\in\Theta}M_n(\theta)$
+on an event $E_n$ of probability tending to one,
+\eqref{eq:asymptotic-approx-minimizer} holds with $R_n=0$. Likewise, if
+$M_n(\widehat\theta_n)\leq\inf_{\theta\in\Theta}M_n(\theta)+R_n$ on $E_n$,
+then \eqref{eq:asymptotic-approx-minimizer} follows because
+$\inf_{\theta\in\Theta}M_n(\theta)\leq M_n(\theta_0)$. Maximization
+problems such as maximum likelihood are converted to minimization by
+replacing the objective with its negative, so
+\eqref{eq:asymptotic-approx-minimizer} reads
+$M_n(\widehat\theta_n)\geq M_n(\theta_0)-R_n$ on $E_n$.
+
+\begin{theorem}[Consistency of approximate M-estimators]
+\label{thm:asymptotic-argmin-consistency}
+Let $(\Theta,d)$ be a nonempty metric space, and let
+$\theta_0\in\Theta$ be a well-separated minimizer of $M:\Theta\to\R$.
+Suppose $D_n:=\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$ is
+$\mathcal A^{\otimes n}$-measurable for every $n\geq1$ and satisfies
+$D_n\xrightarrow{\mathbb P}0$ under $P^{\otimes n}$. If
+$(\widehat\theta_n)$ satisfies \eqref{eq:asymptotic-approx-minimizer}
+with $P^{\otimes n}(E_n)\to1$ and $R_n\xrightarrow{\mathbb P}0$, then
+$d(\widehat\theta_n,\theta_0)\xrightarrow{\mathbb P}0$,
+$M(\widehat\theta_n)\xrightarrow{\mathbb P}M(\theta_0)$, and
+$M_n(\widehat\theta_n)\xrightarrow{\mathbb P}M(\theta_0)$ under
+$P^{\otimes n}$. More precisely, for every $\delta>0$ such that
+$K_\delta:=\{\theta\in\Theta:d(\theta,\theta_0)\geq\delta\}$ is
+nonempty, $\eta_\delta\in(0,\infty)$ and
+\begin{equation}
+P^{\otimes n}\{d(\widehat\theta_n,\theta_0)\geq\delta\}
+\leq P^{\otimes n}(E_n^c)
++P^{\otimes n}\!\left\{D_n\geq\frac{\eta_\delta}{4}\right\}
++P^{\otimes n}\!\left\{R_n\geq\frac{\eta_\delta}{2}\right\}.
+\label{eq:asymptotic-argmin-bound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $\theta\mapsto d(\theta,\theta_0)$ is continuous and
+$\widehat\theta_n$ is $\mathcal B(\Theta)$-measurable,
+$d(\widehat\theta_n,\theta_0)$ is $\mathcal A^{\otimes n}$-measurable.
+Fix $\delta>0$. If $K_\delta$ is empty, then
+$P^{\otimes n}\{d(\widehat\theta_n,\theta_0)\geq\delta\}=0$. Suppose
+$K_\delta\ne\emptyset$. Since $M$ is real-valued,
+$\eta_\delta\in(0,\infty)$ by \eqref{eq:asymptotic-well-separated}. On
+the event $E_n$,
+\begin{align}
+0\leq M(\widehat\theta_n)-M(\theta_0)
+&=\bigl(M(\widehat\theta_n)-M_n(\widehat\theta_n)\bigr)
++\bigl(M_n(\widehat\theta_n)-M_n(\theta_0)\bigr)
++\bigl(M_n(\theta_0)-M(\theta_0)\bigr) \nonumber\\
+&\leq D_n+R_n+D_n = 2D_n+R_n.
+\label{eq:asymptotic-excess-risk-bound}
+\end{align}
+If in addition $d(\widehat\theta_n,\theta_0)\geq\delta$, then
+$\eta_\delta\leq M(\widehat\theta_n)-M(\theta_0)\leq 2D_n+R_n$, which
+forces either $D_n\geq\eta_\delta/4$ or $R_n\geq\eta_\delta/2$ (otherwise
+$2D_n+R_n<\eta_\delta$). Subadditivity therefore gives
+\eqref{eq:asymptotic-argmin-bound}. Since $P^{\otimes n}(E_n^c)\to0$,
+$D_n\xrightarrow{\mathbb P}0$, and $R_n\xrightarrow{\mathbb P}0$, all
+three terms on the right of \eqref{eq:asymptotic-argmin-bound} vanish as
+$n\to\infty$, proving $d(\widehat\theta_n,\theta_0)\xrightarrow{\mathbb P}0$.
+
+For the objective values, \eqref{eq:asymptotic-excess-risk-bound} gives
+$M(\widehat\theta_n)\xrightarrow{\mathbb P}M(\theta_0)$ directly. On
+$E_n$, we also have
+\[
+M(\theta_0)-D_n\leq M(\widehat\theta_n)-D_n
+\leq M_n(\widehat\theta_n)
+\leq M_n(\theta_0)+R_n
+\leq M(\theta_0)+D_n+R_n,
+\]
+so $|M_n(\widehat\theta_n)-M(\theta_0)|\leq D_n+R_n$ on $E_n$. Hence
+$M_n(\widehat\theta_n)\xrightarrow{\mathbb P}M(\theta_0)$ as well.
+\end{proof}
+
+Notice that \eqref{eq:asymptotic-excess-risk-bound} gives consistency of
+the excess risk $M(\widehat\theta_n)-M(\theta_0)$ even when $\theta_0$
+is not well separated (or not unique), provided
+$M(\theta_0)=\inf_{\theta\in\Theta}M(\theta)$. Separation enters to
+convert small excess risk into small parameter distance.
+
+\begin{proposition}[Compact continuous M-estimators]
+\label{prop:asymptotic-compact-m-consistency}
+Let $(\Theta,d)$ be a nonempty compact metric space, and let
+$m:\mathsf X\times\Theta\to\R$ satisfy the hypotheses of
+Theorem~\ref{thm:asymptotic-ulln-continuous}: $x\mapsto m(x,\theta)$ is
+$\mathcal A$-measurable for every $\theta\in\Theta$,
+$\theta\mapsto m(x,\theta)$ is continuous on $\Theta$ for every
+$x\in\mathsf X$, and $|m(x,\theta)|\leq G(x)$ for an
+$\mathcal A$-measurable $P$-integrable function $G:\mathsf X\to[0,\infty)$.
+Set $M_n(\theta)=n^{-1}\sum_{i=1}^n m(X_i,\theta)$ and
+$M(\theta)=\mathbb E_P[m(X,\theta)]$.
+\begin{enumerate}
+\item If $\theta_0\in\Theta$ is the unique minimizer of $M$ on $\Theta$,
+then $\theta_0$ is well separated. Consequently, every sequence of
+$\mathcal B(\Theta)$-measurable approximate minimizers
+$(\widehat\theta_n)$ satisfying \eqref{eq:asymptotic-approx-minimizer}
+with $P^{\otimes n}(E_n)\to1$ and $R_n\xrightarrow{\mathbb P}0$ satisfies
+$d(\widehat\theta_n,\theta_0)\xrightarrow{\mathbb P}0$,
+$M(\widehat\theta_n)\xrightarrow{\mathbb P}M(\theta_0)$, and
+$M_n(\widehat\theta_n)\xrightarrow{\mathbb P}M(\theta_0)$.
+\item If $\Theta\subseteq\R^d$ is nonempty and compact with its Borel
+sets, and for every record $(x_1,\dots,x_n)\in\mathsf X^n$ the map
+$\theta\mapsto M_n(\theta)$ has a unique minimizer
+$\widehat\theta_n(x_1,\dots,x_n)$, then $\widehat\theta_n$ is
+$\mathcal B(\Theta)$-measurable.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:asymptotic-ulln-continuous} implies that $M$ is
+continuous on $\Theta$ and that
+$D_n=\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$ is
+$\mathcal A^{\otimes n}$-measurable with $D_n\xrightarrow{\mathbb P}0$.
+Fix $\delta>0$ and let $K_\delta=\{\theta\in\Theta:d(\theta,\theta_0)\geq\delta\}$.
+If $K_\delta=\emptyset$, then $\eta_\delta=+\infty>0$. Otherwise
+$K_\delta$ is a nonempty closed subset of the compact space $\Theta$,
+hence compact. By continuity, $M$ attains its minimum on $K_\delta$ at
+some $\theta_*\in K_\delta$. Because $\theta_*\ne\theta_0$ and
+$\theta_0$ is the unique minimizer of $M$, we have
+$\eta_\delta=M(\theta_*)-M(\theta_0)>0$. Thus $\theta_0$ is well
+separated, and Theorem~\ref{thm:asymptotic-argmin-consistency} gives
+part~(1). Part~(2) follows by applying
+Proposition~\ref{prop:ml-measurable-maximizers} to the continuous
+criterion $-M_n$.
+\end{proof}
+
+Proposition~\ref{prop:asymptotic-compact-m-consistency} strengthens
+Exercise~\ref{exer:asymptotic-ulln-uniform-minimizer} to approximate
+minimizers on events of probability tending to one, while the
+hypothesis on $M_n$ in Theorem~\ref{thm:asymptotic-argmin-consistency}
+also covers non-compact parameter spaces whenever uniform convergence
+and well-separation hold (compare
+Exercise~\ref{exer:asymptotic-m-noncompact-escape} and
+Exercise~\ref{exer:asymptotic-m-noncompact-convex}).
+
+\begin{proposition}[Consistency of compact maximum likelihood estimators]
+\label{prop:asymptotic-mle-consistency}
+Let $(\Theta,d)$ be a nonempty compact metric space, and let
+$(P_\theta)_{\theta\in\Theta}$ be a parametrized statistical model on
+$(\mathsf X,\mathcal A)$ with densities $f_\theta$ relative to a common
+$\sigma$-finite measure $\mu$. Fix $\theta_0\in\Theta$ and put
+$P=P_{\theta_0}$. Assume:
+\begin{enumerate}
+\item \emph{Identifiability at $\theta_0$:} if $\theta\in\Theta$ and
+$\theta\ne\theta_0$, then $P_\theta\ne P_{\theta_0}$.
+\item \emph{Positivity and continuity:} there exists
+$\mathsf X_0\in\mathcal A$ with $P_{\theta_0}(\mathsf X_0)=1$ such that
+for every $x\in\mathsf X_0$, $f_\theta(x)>0$ for all $\theta\in\Theta$
+and $\theta\mapsto f_\theta(x)$ is continuous on $\Theta$.
+\item \emph{Log-likelihood envelope:} there exists an
+$\mathcal A$-measurable $P_{\theta_0}$-integrable function
+$G:\mathsf X\to[0,\infty)$ such that $|\log f_\theta(x)|\leq G(x)$ for
+all $x\in\mathsf X_0$ and $\theta\in\Theta$.
+\end{enumerate}
+Then $M(\theta):=\mathbb E_{\theta_0}[\log f_\theta(X)]$ is finite and
+continuous on $\Theta$, satisfies
+$M(\theta_0)-M(\theta)=D(P_{\theta_0}\|P_\theta)$, and is uniquely
+maximized at $\theta_0$. Every sequence of $\mathcal B(\Theta)$-measurable
+maximum likelihood estimators $(\widehat\theta_n)$ in the product
+experiments $(\mathsf X^n,\mathcal A^{\otimes n},(P_\theta^{\otimes n}))$
+(Definition~\ref{def:maximum-likelihood-estimator}) satisfies
+$d(\widehat\theta_n,\theta_0)\xrightarrow{\mathbb P}0$ under
+$P_{\theta_0}^{\otimes n}$. The same holds for approximate maximizers
+satisfying $\ell_n(\widehat\theta_n)\geq\ell_n(\theta_0)-R_n$ on events
+$E_n\subseteq\mathsf X_0^n$ with $P_{\theta_0}^{\otimes n}(E_n)\to1$ and
+$R_n\xrightarrow{\mathbb P}0$, where
+$\ell_n(\theta)=n^{-1}\sum_{i=1}^n\log f_\theta(X_i)$.
+\end{proposition}
+\begin{proof}
+Define $\widetilde m(x,\theta)=-\log f_\theta(x)\,\mathbf 1_{\mathsf X_0}(x)$
+for $x\in\mathsf X$ and $\theta\in\Theta$, and put
+$\widetilde G(x)=G(x)\mathbf 1_{\mathsf X_0}(x)$. Then
+$x\mapsto\widetilde m(x,\theta)$ is $\mathcal A$-measurable for every
+$\theta\in\Theta$, $\theta\mapsto\widetilde m(x,\theta)$ is continuous
+on $\Theta$ for every $x\in\mathsf X$, and
+$|\widetilde m(x,\theta)|\leq\widetilde G(x)$ everywhere with
+$\widetilde G$ $P_{\theta_0}$-integrable. Set
+$\widetilde M_n(\theta)=n^{-1}\sum_{i=1}^n\widetilde m(X_i,\theta)$ and
+$\widetilde M(\theta)=\mathbb E_{\theta_0}[\widetilde m(X,\theta)]=-M(\theta)$.
+Since $P_{\theta_0}(\mathsf X\setminus\mathsf X_0)=0$, we have
+$f_{\theta_0}=0$ $\mu$-almost everywhere outside $\mathsf X_0$. By
+Proposition~\ref{prop:relative-entropy-density},
+\[
+\widetilde M(\theta)-\widetilde M(\theta_0)
+=M(\theta_0)-M(\theta)
+=\int_{\mathsf X_0} f_{\theta_0}\log\frac{f_{\theta_0}}{f_\theta}\,d\mu
+=D(P_{\theta_0}\|P_\theta)\geq0,
+\]
+with equality if and only if $P_\theta=P_{\theta_0}$. By identifiability
+at $\theta_0$, $\theta_0$ is the unique minimizer of $\widetilde M$ on
+$\Theta$.
+
+For a sequence of maximum likelihood estimators $(\widehat\theta_n)$,
+Definition~\ref{def:maximum-likelihood-estimator} supplies measurable
+sets $A_n\in\mathcal A^{\otimes n}$ with $P_{\theta_0}^{\otimes n}(A_n)=1$
+on which $\widehat\theta_n$ maximizes the product likelihood
+$L_{X^{(n)}}(\theta)=\prod_{i=1}^n f_\theta(X_i)$. Set
+$E_n=A_n\cap\mathsf X_0^n$; then $P_{\theta_0}^{\otimes n}(E_n)=1$. On
+$\mathsf X_0^n$, every $f_\theta(X_i)$ is strictly positive, so
+$\widetilde M_n(\theta)=-\ell_n(\theta)=-n^{-1}\log L_{X^{(n)}}(\theta)$
+for all $\theta\in\Theta$. Hence $\widetilde M_n(\widehat\theta_n)\leq\widetilde M_n(\theta_0)$
+on $E_n$. For approximate maximizers with $E_n\subseteq\mathsf X_0^n$,
+$\widetilde M_n(\widehat\theta_n)\leq\widetilde M_n(\theta_0)+R_n$ holds
+on $E_n$ directly. Applying
+Proposition~\ref{prop:asymptotic-compact-m-consistency} to
+$\widetilde m$ completes the proof.
+\end{proof}
+
+\begin{example}[Least squares on a compact ball]
+\label{ex:asymptotic-m-linear-least-squares}
+Let $X=(Z,Y)\in\R^d\times\R$ have law $P$ with
+$\mathbb E_P[\|Z\|^2]<\infty$ and $\mathbb E_P[Y^2]<\infty$. Assume
+that $\Sigma:=\mathbb E_P[ZZ^\top]$ is positive definite, with smallest
+eigenvalue $\lambda_{\min}(\Sigma)>0$, and put
+$\theta_0:=\Sigma^{-1}\mathbb E_P[ZY]$. Fix $R\geq\|\theta_0\|$ and
+take $\Theta=\{\theta\in\R^d:\|\theta\|\leq R\}$ with Euclidean
+distance and $m((z,y),\theta)=(y-\theta^\top z)^2$. Writing
+$y-\theta^\top z=(y-\theta_0^\top z)-(\theta-\theta_0)^\top z$ and
+noting that $\mathbb E_P[Z(Y-\theta_0^\top Z)]=\mathbb E_P[ZY]-\Sigma\theta_0=0$,
+we obtain
+\[
+M(\theta)-M(\theta_0)
+=\mathbb E_P\bigl[\bigl((\theta-\theta_0)^\top Z\bigr)^2\bigr]
+=(\theta-\theta_0)^\top\Sigma(\theta-\theta_0)
+\geq\lambda_{\min}(\Sigma)\|\theta-\theta_0\|^2.
+\]
+Hence $\theta_0$ is well separated with
+$\eta_\delta\geq\lambda_{\min}(\Sigma)\delta^2$ for every $\delta>0$.
+Example~\ref{ex:asymptotic-ulln-linear-quadratic} gives the ULLN on
+$\Theta$, so Theorem~\ref{thm:asymptotic-argmin-consistency} yields
+consistency of any approximate least-squares estimator on $\Theta$,
+including under misspecification (no linear regression model for $Y$
+given $Z$ is assumed). Notice also that $\theta_0$ may lie on the
+boundary $\|\theta_0\|=R$.
+\end{example}
+
+\begin{example}[Normal maximum likelihood on a compact rectangle]
+\label{ex:asymptotic-m-normal-mle}
+Let $X_1,\dots,X_n$ be iid from $P_{\mu_0,\sigma_0}=N(\mu_0,\sigma_0^2)$,
+where $(\mu_0,\sigma_0)$ belongs to the compact rectangle
+$\Theta=[-A,A]\times[\sigma_-,\sigma_+]$ with $A>0$ and
+$0<\sigma_-<\sigma_+<\infty$. Let
+$f_{\mu,\sigma}(x)=(2\pi\sigma^2)^{-1/2}\exp\{-(x-\mu)^2/(2\sigma^2)\}$
+be the Lebesgue density. It is strictly positive and continuous in
+$(\mu,\sigma)$ for every $x\in\R$, and satisfies
+\[
+|\log f_{\mu,\sigma}(x)|
+\leq\frac12\log(2\pi)+\max\{|\log\sigma_-|,|\log\sigma_+|\}
++\frac{(|x|+A)^2}{2\sigma_-^2},
+\]
+which is $P_{\mu_0,\sigma_0}$-integrable because
+$(|x|+A)^2\leq2x^2+2A^2$ and $\mathbb E_{\mu_0,\sigma_0}[X^2]<\infty$.
+For any $(\mu,\sigma)\in\Theta$, computing the expectation of
+$\log(f_{\mu_0,\sigma_0}(X)/f_{\mu,\sigma}(X))$ gives
+\[
+D(P_{\mu_0,\sigma_0}\|P_{\mu,\sigma})
+=\log\frac{\sigma}{\sigma_0}
++\frac{\sigma_0^2+(\mu_0-\mu)^2}{2\sigma^2}-\frac12.
+\]
+If this vanishes, positivity of $(\mu_0-\mu)^2/(2\sigma^2)$ and the
+fact that $t\mapsto\frac12 t-\frac12\log t-\frac12$ vanishes on
+$(0,\infty)$ only at $t=1$ (applied to $t=\sigma_0^2/\sigma^2$) force
+$\mu=\mu_0$ and $\sigma=\sigma_0$, confirming identifiability on
+$\Theta$. By Proposition~\ref{prop:asymptotic-mle-consistency}, every
+measurable MLE $(\widehat\mu_n,\widehat\sigma_n)$ on $\Theta$ is
+consistent for $(\mu_0,\sigma_0)$. (Whenever
+$(\bar X_n,\sqrt{V_n})\in\Theta$ with
+$V_n=n^{-1}\sum_{i=1}^n(X_i-\bar X_n)^2$, it is the unique maximizer of
+the log-likelihood on $\Theta$, and Example~\ref{ex:asymptotic-transform-sample-variance}
+already gives its consistency in the interior.)
+\end{example}
+
+\begin{example}[Sample median with no moment assumption]
+\label{ex:asymptotic-m-median-lad}
+Let $P$ be any probability law on $\R$ with cdf $F(t)=P(X\leq t)$, and
+suppose $\theta_0\in[-R,R]$ is a strict median in the sense that
+$F(t)<1/2$ for all $t<\theta_0$ and $F(t)>1/2$ for all $t>\theta_0$
+(for instance, a Cauchy law centered at $\theta_0$). Put
+$\Theta=[-R,R]$ with Euclidean distance and define the centered absolute
+loss
+\[
+m(x,\theta)=|x-\theta|-|x|.
+\]
+Subtracting $|x|$ does not change any minimizer of $M_n(\theta)$, while
+the reverse triangle inequality gives
+$|m(x,\theta)-m(x,\vartheta)|\leq|\theta-\vartheta|$ and
+$|m(x,\theta)|\leq|\theta|\leq R$. Thus
+Theorem~\ref{thm:asymptotic-ulln-lipschitz} gives the ULLN on $[-R,R]$
+with no moment assumption on $P$. For $\theta>\theta_0$, checking the
+three cases $x\leq\theta_0$, $\theta_0<x<\theta$, and $x\geq\theta$
+gives the identity
+\[
+|x-\theta|-|x-\theta_0|
+=\int_{\theta_0}^{\theta}\bigl(2\mathbf 1_{\{x\leq t\}}-1\bigr)\,dt.
+\]
+Since the integrand lies in $[-1,1]$, Fubini's theorem yields
+\[
+M(\theta)-M(\theta_0)
+=\int_{\theta_0}^{\theta}\bigl(2F(t)-1\bigr)\,dt
+\geq\frac{\theta-\theta_0}{2}\!\left(2F\!\left(\frac{\theta_0+\theta}{2}\right)-1\right)>0,
+\]
+using monotonicity of $F$. Symmetrically, for $\theta<\theta_0$,
+\[
+M(\theta)-M(\theta_0)
+=\int_{\theta}^{\theta_0}\bigl(1-2F(t)\bigr)\,dt
+\geq\frac{\theta_0-\theta}{2}\!\left(1-2F\!\left(\frac{\theta+\theta_0}{2}\right)\right)>0.
+\]
+Hence $\theta_0$ is the unique minimizer of $M$ on $[-R,R]$. By
+Proposition~\ref{prop:asymptotic-compact-m-consistency}, every sequence
+of measurable approximate minimizers of $\sum_{i=1}^n|X_i-\theta|$ over
+$[-R,R]$ (in particular, any sample median clipped to $[-R,R]$) is
+consistent for $\theta_0$.
+\end{example}
+
+\begin{example}[Logistic regression MLE on a compact ball]
+\label{ex:asymptotic-m-logistic-regression}
+Let $X=(Z,Y)\in\R^d\times\{-1,1\}$ satisfy $\mathbb E_P[\|Z\|]<\infty$.
+Suppose the conditional law of $Y$ given $Z=z$ is given by the logistic
+model $P_\theta(Y=y\mid Z=z)=\sigma(y\theta^\top z)$, where
+$\sigma(u)=(1+e^{-u})^{-1}$, with fixed covariate marginal $P_Z$, and
+suppose $P=P_{\theta_0}$ for some $\theta_0$ in the compact ball
+$\Theta=\{\theta\in\R^d:\|\theta\|\leq R\}$. Assume the covariates are
+not concentrated on any proper subspace: $P_Z(v^\top Z=0)<1$ for every
+nonzero $v\in\R^d$.
+
+Relative to the $\sigma$-finite measure
+$\mu=P_Z\otimes(\delta_{-1}+\delta_1)$, the model law $P_\theta$ has
+strictly positive density $f_\theta(z,y)=\sigma(y\theta^\top z)$, with
+negative log-density
+\[
+m((z,y),\theta)=-\log f_\theta(z,y)=\log\bigl(1+e^{-y\theta^\top z}\bigr).
+\]
+As in Exercise~\ref{exer:asymptotic-ulln-logistic-loss}, since
+$|\frac{d}{du}\log(1+e^{-u})|=e^{-u}/(1+e^{-u})<1$, the mean value
+theorem yields
+$|m((z,y),\theta)-m((z,y),\vartheta)|\leq\|z\|\,\|\theta-\vartheta\|$,
+and $m((z,y),0)=\log2$. Hence
+\[
+|\log f_\theta(z,y)|\leq\log2+R\|z\|,
+\]
+which is $P_{\theta_0}$-integrable. If $P_\theta=P_{\theta_0}$, then
+$f_\theta(Z,1)=f_{\theta_0}(Z,1)$ $P_Z$-almost surely (because
+$P_{\theta_0}(\{1\}\mid Z=z)>0$); strict monotonicity of $\sigma$ gives
+$(\theta-\theta_0)^\top Z=0$ $P_Z$-almost surely, which forces
+$\theta=\theta_0$ by the subspace condition. Thus
+Proposition~\ref{prop:asymptotic-mle-consistency} guarantees consistency
+of every measurable logistic MLE (and every approximate maximizer) on
+$\Theta$.
+\end{example}
+
+\begin{exercise}[Grid optimization of a Lipschitz criterion]
+\label{exer:asymptotic-m-approximate-empirical-inf}
+Let $(\Theta,d)$ be a nonempty compact metric space, and suppose
+$m:\mathsf X\times\Theta\to\R$ satisfies the hypotheses of
+Theorem~\ref{thm:asymptotic-ulln-lipschitz} with integrable Lipschitz
+factor $L$. For each $n\geq1$, let $F_n\subseteq\Theta$ be a finite
+$\delta_n$-net with $\delta_n>0$ and $\delta_n\to0$, and let
+$\widehat\theta_n\in\operatorname{argmin}_{\theta\in F_n}M_n(\theta)$
+be a measurable choice (for example, the first minimizer in a fixed
+ordering of $F_n$). Show that $M_n(\widehat\theta_n)\leq M_n(\theta_0)+\bar L_n\delta_n$
+for any $\theta_0\in\Theta$, where $\bar L_n=n^{-1}\sum_{i=1}^n L(X_i)$.
+If $\theta_0$ is the unique minimizer of $M$ on $\Theta$, deduce that
+$d(\widehat\theta_n,\theta_0)\xrightarrow{\mathbb P}0$.
+\end{exercise}
+
+\begin{exercise}[Bernoulli MLE: boundary and non-identifiability]
+\label{exer:asymptotic-m-bernoulli-mle}
+Fix $0<a<1/2$, take $\Theta=[a,1-a]$, and let $X_1,\dots,X_n$ be iid
+$\operatorname{Bernoulli}(p_0)$ with $p_0\in\Theta$. Verify the
+hypotheses of Proposition~\ref{prop:asymptotic-mle-consistency}
+explicitly and deduce consistency of the MLE on $\Theta$, including at
+the boundary $p_0=a$. Now consider the redundant parametrization
+$P_q=\operatorname{Bernoulli}(q^2)$ on the compact set
+$\Theta=[-1/2,-1/4]\cup[1/4,1/2]$ at $q_0=1/2$: verify that
+positivity, continuity, and the log-likelihood envelope hold while
+identifiability fails, and describe the asymptotic behavior of the
+maximizing set $\argmax_{q\in\Theta}L_{X^{(n)}}(q)$.
+\end{exercise}
+
+\begin{exercise}[Consistency to the set of minimizers]
+\label{exer:asymptotic-m-set-consistency}
+Let $(\Theta,d)$ be a nonempty compact metric space, and assume the
+hypotheses of Proposition~\ref{prop:asymptotic-compact-m-consistency}
+hold without assuming that the minimizer of $M$ is unique. Set
+$M_*=\min_{\theta\in\Theta}M(\theta)$ and
+$\Theta_0=\{\theta\in\Theta:M(\theta)=M_*\}$. Prove that $\Theta_0$ is
+nonempty and compact. For any $\delta>0$, define
+$d(\theta,\Theta_0):=\inf_{u\in\Theta_0}d(\theta,u)$ and
+$K_\delta=\{\theta\in\Theta:d(\theta,\Theta_0)\geq\delta\}$. Show that
+if $K_\delta\ne\emptyset$ then
+$\eta_\delta:=\inf_{\theta\in K_\delta}(M(\theta)-M_*)>0$, and prove
+that any sequence of $\mathcal B(\Theta)$-measurable maps
+$\widehat\theta_n$ satisfying
+$M_n(\widehat\theta_n)\leq\inf_{\theta\in\Theta}M_n(\theta)+R_n$ with
+$R_n\xrightarrow{\mathbb P}0$ satisfies
+$d(\widehat\theta_n,\Theta_0)\xrightarrow{\mathbb P}0$.
+\end{exercise}
+
+\begin{exercise}[Vanishing regularization penalty]
+\label{exer:asymptotic-m-ridge-regularized}
+Under the hypotheses of
+Proposition~\ref{prop:asymptotic-compact-m-consistency} with unique
+minimizer $\theta_0\in\Theta$, let $\Omega:\Theta\to[0,\infty)$ be a
+bounded continuous penalty and let $(\lambda_n)$ be nonnegative constants
+with $\lambda_n\to0$. Let $\widehat\theta_n$ be a measurable minimizer
+of $M_n(\theta)+\lambda_n\Omega(\theta)$ over $\Theta$. Show that
+\eqref{eq:asymptotic-approx-minimizer} holds with
+$R_n=\lambda_n\sup_{\theta\in\Theta}\Omega(\theta)$, and deduce
+$d(\widehat\theta_n,\theta_0)\xrightarrow{\mathbb P}0$. Apply this to
+ridge regression
+$n^{-1}\sum_{i=1}^n(Y_i-\theta^\top Z_i)^2+\lambda_n\|\theta\|^2$ on
+the compact ball of Example~\ref{ex:asymptotic-m-linear-least-squares}.
+\end{exercise}
+
+\begin{exercise}[Huber location M-estimator]
+\label{exer:asymptotic-m-huber-location}
+Fix $c>0$ and $R>0$. Define the Huber loss $\rho_c:\R\to[0,\infty)$ by
+$\rho_c(u)=\frac12 u^2$ for $|u|\leq c$ and $\rho_c(u)=c|u|-\frac12 c^2$
+for $|u|>c$. Set $\Theta=[-R,R]$ and $m(x,\theta)=\rho_c(x-\theta)-\rho_c(x)$.
+Show that $\rho_c$ is continuously differentiable with derivative
+$\rho_c'(u)=\max\{-c,\min\{c,u\}\}$, so $|m(x,\theta)-m(x,\vartheta)|\leq c|\theta-\vartheta|$
+and $|m(x,\theta)|\leq cR$ for all $x\in\R$ and $\theta,\vartheta\in\Theta$.
+Assuming $P$ is any probability law on $\R$ such that
+$P(|X-\theta|<c)>0$ for every $\theta\in[-R,R]$, show that
+$M(\theta)=\mathbb E_P[m(X,\theta)]$ is differentiable with strictly
+increasing derivative $M'(\theta)=-\mathbb E_P[\rho_c'(X-\theta)]$ on
+$[-R,R]$, so $M$ has a unique minimizer $\theta_0\in[-R,R]$. Deduce
+consistency of any measurable approximate minimizer of
+$n^{-1}\sum_{i=1}^n\rho_c(X_i-\theta)$ over $[-R,R]$, with no moment
+assumption on $P$.
+\end{exercise}
+
+\begin{exercise}[A unique minimizer that is not well separated]
+\label{exer:asymptotic-m-noncompact-escape}
+On the non-compact set $\Theta=[0,\infty)$, define
+$M(\theta)=\theta^2/(1+\theta^4)$ and the deterministic perturbation
+\[
+M_n(\theta)=M(\theta)-\frac{2}{n}\max\{0,1-|\theta-n|\}
+\qquad(n\geq1).
+\]
+Show that $\theta_0=0$ is the unique global minimizer of $M$ on
+$[0,\infty)$, that $\eta_\delta=0$ for every $\delta>0$, and that
+$\sup_{\theta\geq0}|M_n(\theta)-M(\theta)|=2/n\to0$. Prove nevertheless
+that for every $n\geq1$, every minimizer $\widehat\theta_n$ of $M_n$ on
+$[0,\infty)$ satisfies $\widehat\theta_n>n-1$, so
+$\widehat\theta_n\to\infty$.
+\end{exercise}
+
+\begin{exercise}[Convex M-estimators on all of $\R^d$]
+\label{exer:asymptotic-m-noncompact-convex}
+Let $\Theta=\R^d$ with Euclidean distance. Suppose for every $n\geq1$
+and every sample $(x_1,\dots,x_n)\in\mathsf X^n$ that
+$\theta\mapsto M_n(\theta)$ is convex on $\R^d$, and suppose
+$M:\R^d\to\R$ is continuous with a unique global minimizer
+$\theta_0\in\R^d$. Assume that for every $r>0$,
+$D_{n,r}:=\sup_{\|\theta-\theta_0\|\leq r}|M_n(\theta)-M(\theta)|$ is
+$\mathcal A^{\otimes n}$-measurable and converges to zero in probability
+under $P^{\otimes n}$. Fix $\delta>0$ and let
+$S_\delta=\{\theta\in\R^d:\|\theta-\theta_0\|=\delta\}$. Prove that
+$\eta_\delta:=\min_{\theta\in S_\delta}(M(\theta)-M(\theta_0))>0$.
+Using convexity along the segment from $\theta_0$ to $\theta$, show that
+on the event $\{2D_{n,\delta}<\eta_\delta\}$ one has
+$M_n(\theta)>M_n(\theta_0)$ for every $\theta\in\R^d$ with
+$\|\theta-\theta_0\|\geq\delta$. Conclude that any sequence of Borel
+measurable exact minimizers $\widehat\theta_n\in\operatorname{argmin}_{\theta\in\R^d}M_n(\theta)$
+satisfies $\|\widehat\theta_n-\theta_0\|\xrightarrow{\mathbb P}0$
+(with no compactness restriction on $\Theta$).
+\end{exercise}
+
+\begin{exercise}[Misspecified exponential MLE and KL projection]
+\label{exer:asymptotic-m-exponential-mle-misspecified}
+Let $X_1,\dots,X_n$ be iid positive observations from any law $P$ on
+$(0,\infty)$ with finite mean $\mu=\mathbb E_P[X]\in[a,b]$, where
+$0<a<b<\infty$. Consider the exponential model $P_\lambda=\operatorname{Exp}(\lambda)$
+with density $f_\lambda(x)=\lambda e^{-\lambda x}$ on $(0,\infty)$ and
+compact parameter set $\Theta=[1/b,1/a]$. Set
+$m(x,\lambda)=-\log f_\lambda(x)=\lambda x-\log\lambda$. Verify the
+Lipschitz condition \eqref{eq:asymptotic-ulln-lipschitz} with
+$L(x)=x+b$, show that $\lambda_0=1/\mu$ uniquely minimizes
+$M(\lambda)=\mathbb E_P[m(X,\lambda)]$ on $\Theta$, and prove that the
+clipped MLE $\widehat\lambda_n=\min\{1/a,\max\{1/b,1/\bar X_n\}\}$
+converges in probability to $1/\mu$. When $P$ has a Lebesgue density
+with finite differential entropy, use
+Proposition~\ref{prop:relative-entropy-cross-entropy} to interpret
+$P_{\lambda_0}$ as the unique minimizer of $D(P\|P_\lambda)$ over
+$\lambda\in\Theta$.
+\end{exercise}
+
 % BEGIN NOTATION INDEX
 \chapter*{Notation index}
 \label{chap:notation-index}
