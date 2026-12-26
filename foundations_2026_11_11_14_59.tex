@@ -13869,6 +13869,569 @@ Example~\ref{ex:asymptotic-consistency-bernoulli} and
 Example~\ref{ex:asymptotic-ulln-rademacher-counterexample}.
 \end{exercise}
 
+\subsection{Continuous families with an integrable envelope}
+\label{subsec:asymptotic-ulln-continuous}
+
+Continue the setting of Definition~\ref{def:asymptotic-ulln}, with a
+fixed observation law $P\in\Prob(\mathsf X,\mathcal A)$ and iid
+observations $X_1,\dots,X_n$ having joint law $P^{\otimes n}$ on
+$(\mathsf X^n,\mathcal A^{\otimes n})$. Here $(\Theta,d)$ is a nonempty
+compact metric space, and $m:\mathsf X\times\Theta\to\R$ satisfies that
+$x\mapsto m(x,\theta)$ is $\mathcal A$-measurable for every
+$\theta\in\Theta$. Instead of the global Lipschitz factor in
+\eqref{eq:asymptotic-ulln-lipschitz}, we assume continuity in $\theta$
+together with a single $P$-integrable envelope.
+
+\begin{remark}[Assumed probability fact]
+We use the dominated convergence theorem without proof: if
+$f_k,f:\mathsf X\to\R$ are $\mathcal A$-measurable,
+$f_k(x)\to f(x)$ for every $x\in\mathsf X$ (or for $P$-almost every
+$x$), and $|f_k(x)|\leq H(x)$ for every $k\geq1$ and an
+$\mathcal A$-measurable $P$-integrable function $H:\mathsf X\to[0,\infty)$,
+then $f$ is $P$-integrable and
+$\int_{\mathsf X} f_k(x)\,P(dx)\to\int_{\mathsf X} f(x)\,P(dx)$.
+We also continue to use the weak law of large numbers stated in the
+previous subsection.
+\end{remark}
+
+\begin{definition}[Local oscillation]
+\label{def:asymptotic-ulln-local-oscillation}
+\indexnotation{B(\vartheta,r),\ \Delta_r(x,\vartheta)}{Open ball of radius \(r\) at \(\vartheta\), and local oscillation of \(m(x,\cdot)\).}
+For $\vartheta\in\Theta$ and $r>0$, let
+$B(\vartheta,r)=\{\theta\in\Theta:d(\theta,\vartheta)<r\}$ be the open
+ball centered at $\vartheta$, and define the \emph{local oscillation}
+\[
+\Delta_r(x,\vartheta)
+=\sup_{\theta\in B(\vartheta,r)}|m(x,\theta)-m(x,\vartheta)|
+\qquad(x\in\mathsf X).
+\]
+\end{definition}
+
+Since $\vartheta\in B(\vartheta,r)$, we have
+$\Delta_r(x,\vartheta)\geq0$. Moreover, $B(\vartheta,r)\subseteq B(\vartheta,r')$
+for $0<r\leq r'$, so $r\mapsto\Delta_r(x,\vartheta)$ is nondecreasing on
+$(0,\infty)$ for every $x\in\mathsf X$ and $\vartheta\in\Theta$. Using
+open balls ensures that the intersection with any dense subset of
+$\Theta$ remains dense in the ball.
+
+\begin{proposition}[Measurability, continuity, and vanishing oscillation]
+\label{prop:asymptotic-ulln-oscillation}
+Let $(\Theta,d)$ be a nonempty compact metric space. Suppose
+$x\mapsto m(x,\theta)$ is $\mathcal A$-measurable for every
+$\theta\in\Theta$, $\theta\mapsto m(x,\theta)$ is continuous on $\Theta$
+for every $x\in\mathsf X$, and there exists an $\mathcal A$-measurable
+$P$-integrable function $G:\mathsf X\to[0,\infty)$ such that
+\begin{equation}
+|m(x,\theta)|\leq G(x)
+\qquad\text{for all }x\in\mathsf X\text{ and }\theta\in\Theta.
+\label{eq:asymptotic-ulln-envelope}
+\end{equation}
+Then:
+\begin{enumerate}
+\item For every $\theta\in\Theta$, $m(\cdot,\theta)$ is $P$-integrable,
+and $M(\theta)=\mathbb E_P[m(X,\theta)]$ is continuous on $\Theta$.
+\item For every $n\geq1$, $\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$
+is $\mathcal A^{\otimes n}$-measurable.
+\item For every $\vartheta\in\Theta$ and $r>0$,
+$x\mapsto\Delta_r(x,\vartheta)$ is $\mathcal A$-measurable and satisfies
+$0\leq\Delta_r(x,\vartheta)\leq 2G(x)$ for all $x\in\mathsf X$.
+In particular, $\mu_r(\vartheta):=\mathbb E_P[\Delta_r(X,\vartheta)]$ is
+finite and satisfies $\mu_r(\vartheta)\to0$ as $r\downarrow0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Integrability of $m(\cdot,\theta)$ follows directly from
+\eqref{eq:asymptotic-ulln-envelope}. If $\theta_k\to\vartheta$ in
+$\Theta$, then $m(x,\theta_k)\to m(x,\vartheta)$ for every
+$x\in\mathsf X$ and $|m(x,\theta_k)|\leq G(x)$, so dominated convergence
+gives $M(\theta_k)\to M(\vartheta)$. This proves part~(1).
+
+For part~(2), as in the proof of
+Proposition~\ref{prop:asymptotic-ulln-net-bound}, choose a finite
+$(1/k)$-net $F_k\subseteq\Theta$ for each $k\geq1$ and set
+$D=\bigcup_{k=1}^\infty F_k$, which is countable and dense in $\Theta$.
+At every record $(x_1,\dots,x_n)\in\mathsf X^n$, the finite average
+$M_n(\theta)$ is continuous in $\theta$, and $M(\theta)$ is continuous by
+part~(1), so $\theta\mapsto|M_n(\theta)-M(\theta)|$ is continuous on
+$\Theta$. Hence
+\[
+\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|
+=\sup_{\theta\in D}|M_n(\theta)-M(\theta)|,
+\]
+which is a countable supremum of $\mathcal A^{\otimes n}$-measurable
+functions and therefore $\mathcal A^{\otimes n}$-measurable.
+
+For part~(3), fix $\vartheta\in\Theta$ and $r>0$. Because
+$B(\vartheta,r)$ is open and $D$ is dense in $\Theta$, the intersection
+$D\cap B(\vartheta,r)$ is nonempty and dense in $B(\vartheta,r)$: for any
+$\theta\in B(\vartheta,r)$ there exists a sequence $\theta_k\in D$
+converging to $\theta$, and eventually $d(\theta_k,\vartheta)<r$. By
+continuity of $\theta\mapsto|m(x,\theta)-m(x,\vartheta)|$,
+\[
+\Delta_r(x,\vartheta)
+=\sup_{\theta\in D\cap B(\vartheta,r)}|m(x,\theta)-m(x,\vartheta)|.
+\]
+As a countable supremum of $\mathcal A$-measurable functions,
+$\Delta_r(\cdot,\vartheta)$ is $\mathcal A$-measurable. By
+\eqref{eq:asymptotic-ulln-envelope} and the triangle inequality,
+$0\leq\Delta_r(x,\vartheta)\leq 2G(x)$ for all $x\in\mathsf X$, so
+$\mu_r(\vartheta)\leq 2\mathbb E_P[G(X)]<\infty$.
+
+Fix $x\in\mathsf X$ and $\gamma>0$. Continuity of $m(x,\cdot)$ at
+$\vartheta$ yields $\rho>0$ such that $d(\theta,\vartheta)<\rho$ implies
+$|m(x,\theta)-m(x,\vartheta)|\leq\gamma$. For every integer $k>1/\rho$,
+we then have $0\leq\Delta_{1/k}(x,\vartheta)\leq\gamma$. Thus
+$\Delta_{1/k}(x,\vartheta)\to0$ as $k\to\infty$ for every
+$x\in\mathsf X$. Since $0\leq\Delta_{1/k}(x,\vartheta)\leq 2G(x)$,
+dominated convergence yields $\mu_{1/k}(\vartheta)\to0$ as $k\to\infty$.
+Because $r\mapsto\Delta_r(x,\vartheta)$ is nondecreasing, so is
+$r\mapsto\mu_r(\vartheta)$; hence for any $\eta>0$ choosing $k$ with
+$\mu_{1/k}(\vartheta)<\eta$ gives $0\leq\mu_r(\vartheta)<\eta$ for all
+$0<r\leq1/k$. Therefore $\mu_r(\vartheta)\to0$ as $r\downarrow0$.
+\end{proof}
+
+\begin{proposition}[Approximation over a finite open cover]
+\label{prop:asymptotic-ulln-subcover-bound}
+Under the hypotheses of Proposition~\ref{prop:asymptotic-ulln-oscillation},
+let $F\subseteq\Theta$ be a nonempty finite set and let
+$\{r_u>0:u\in F\}$ satisfy $\Theta=\bigcup_{u\in F}B(u,r_u)$. For each
+$u\in F$, put
+\[
+\bar\Delta_{n,r_u}(u)=\frac1n\sum_{i=1}^n \Delta_{r_u}(X_i,u),
+\qquad
+\mu_{r_u}(u)=\mathbb E_P[\Delta_{r_u}(X,u)].
+\]
+Then for every $n\geq1$ and every record $(x_1,\dots,x_n)\in\mathsf X^n$,
+\begin{equation}
+\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|
+\leq \max_{u\in F}|M_n(u)-M(u)|
++\max_{u\in F}|\bar\Delta_{n,r_u}(u)-\mu_{r_u}(u)|
++2\max_{u\in F}\mu_{r_u}(u).
+\label{eq:asymptotic-ulln-subcover-bound}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $\theta\in\Theta$ and choose $u\in F$ with $\theta\in B(u,r_u)$.
+Then $|m(x,\theta)-m(x,u)|\leq\Delta_{r_u}(x,u)$ for every
+$x\in\mathsf X$. Averaging over $X_1,\dots,X_n$ yields
+$|M_n(\theta)-M_n(u)|\leq\bar\Delta_{n,r_u}(u)$, and integrating against
+$P$ yields $|M(u)-M(\theta)|\leq\mu_{r_u}(u)$. By the triangle
+inequality,
+\begin{align*}
+|M_n(\theta)-M(\theta)|
+&\leq |M_n(\theta)-M_n(u)|+|M_n(u)-M(u)|+|M(u)-M(\theta)| \\
+&\leq |M_n(u)-M(u)|+\bar\Delta_{n,r_u}(u)+\mu_{r_u}(u) \\
+&= |M_n(u)-M(u)|+\bigl(\bar\Delta_{n,r_u}(u)-\mu_{r_u}(u)\bigr)
++2\mu_{r_u}(u) \\
+&\leq \max_{v\in F}|M_n(v)-M(v)|
++\max_{v\in F}|\bar\Delta_{n,r_v}(v)-\mu_{r_v}(v)|
++2\max_{v\in F}\mu_{r_v}(v).
+\end{align*}
+Taking the supremum over $\theta\in\Theta$ proves
+\eqref{eq:asymptotic-ulln-subcover-bound}.
+\end{proof}
+
+\begin{theorem}[Compact continuous uniform law of large numbers]
+\label{thm:asymptotic-ulln-continuous}
+Let $(\Theta,d)$ be a nonempty compact metric space. Suppose
+$x\mapsto m(x,\theta)$ is $\mathcal A$-measurable for every
+$\theta\in\Theta$, $\theta\mapsto m(x,\theta)$ is continuous on $\Theta$
+for every $x\in\mathsf X$, and there exists an $\mathcal A$-measurable
+$P$-integrable function $G:\mathsf X\to[0,\infty)$ satisfying
+\eqref{eq:asymptotic-ulln-envelope}. Then $m(\cdot,\theta)$ is
+$P$-integrable for every $\theta\in\Theta$, $M$ is continuous on
+$\Theta$, $\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$ is
+$\mathcal A^{\otimes n}$-measurable for every $n\geq1$, and
+\begin{equation}
+\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|\xrightarrow{\mathbb P}0.
+\label{eq:asymptotic-ulln-continuous-limit}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:asymptotic-ulln-oscillation} gives
+$P$-integrability of each $m(\cdot,\theta)$, continuity of $M$ on
+$\Theta$, and $\mathcal A^{\otimes n}$-measurability of
+$D_n=\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$.
+
+Fix $\varepsilon>0$. By part~(3) of
+Proposition~\ref{prop:asymptotic-ulln-oscillation}, for each
+$\vartheta\in\Theta$ there exists $r_\vartheta>0$ such that
+$\mu_{r_\vartheta}(\vartheta)\leq\varepsilon/6$. The open balls
+$\{B(\vartheta,r_\vartheta):\vartheta\in\Theta\}$ cover the compact
+space $\Theta$, so there exists a nonempty finite subset
+$F\subseteq\Theta$ such that $\Theta=\bigcup_{u\in F}B(u,r_u)$. Then
+$2\max_{u\in F}\mu_{r_u}(u)\leq\varepsilon/3$, so
+\eqref{eq:asymptotic-ulln-subcover-bound} gives
+\[
+D_n\leq \max_{u\in F}|M_n(u)-M(u)|
++\max_{u\in F}|\bar\Delta_{n,r_u}(u)-\mu_{r_u}(u)|
++\frac{\varepsilon}{3}.
+\]
+On the event where both maxima on the right are at most $\varepsilon/3$,
+we have $D_n\leq\varepsilon$. Taking complements and using subadditivity
+yields
+\begin{align*}
+P^{\otimes n}(D_n>\varepsilon)
+&\leq P^{\otimes n}\!\left\{
+\max_{u\in F}|M_n(u)-M(u)|>\frac{\varepsilon}{3}
+\right\} \\
+&\qquad+P^{\otimes n}\!\left\{
+\max_{u\in F}|\bar\Delta_{n,r_u}(u)-\mu_{r_u}(u)|>\frac{\varepsilon}{3}
+\right\}.
+\end{align*}
+Since $F$ is finite and each $m(\cdot,u)$ and $\Delta_{r_u}(\cdot,u)$ is
+$\mathcal A$-measurable and $P$-integrable, applying
+Proposition~\ref{prop:asymptotic-ulln-finite} to the finite families
+$\{m(\cdot,u):u\in F\}$ and $\{\Delta_{r_u}(\cdot,u):u\in F\}$ shows
+that both terms tend to zero as $n\to\infty$. This proves
+\eqref{eq:asymptotic-ulln-continuous-limit}.
+\end{proof}
+
+\begin{remark}[Relation to the Lipschitz theorem and null sets]
+Theorem~\ref{thm:asymptotic-ulln-lipschitz} is a special case of
+Theorem~\ref{thm:asymptotic-ulln-continuous}: the Lipschitz bound
+\eqref{eq:asymptotic-ulln-lipschitz} implies continuity of
+$\theta\mapsto m(x,\theta)$ for every $x$, and the proof of
+Theorem~\ref{thm:asymptotic-ulln-lipschitz} supplies the integrable
+envelope $G(x)=|m(x,\theta_0)|+R\,L(x)$. However,
+Theorem~\ref{thm:asymptotic-ulln-lipschitz} gives the explicit
+finite-net bound \eqref{eq:asymptotic-ulln-net-bound} and quantitative
+rates (as in Exercise~\ref{exer:asymptotic-ulln-chebyshev-rate}),
+whereas Theorem~\ref{thm:asymptotic-ulln-continuous} allows the radii
+$r_u$ to adapt to $\vartheta$ and requires no Lipschitz or H\"older
+factor.
+
+If continuity of $\theta\mapsto m(x,\theta)$ and the bound
+\eqref{eq:asymptotic-ulln-envelope} hold only for $x$ in a measurable
+set $\mathsf X_0\in\mathcal A$ with $P(\mathsf X_0)=1$, put
+$\widetilde m(x,\theta)=m(x,\theta)\mathbf 1_{\mathsf X_0}(x)$ and
+$\widetilde G(x)=G(x)\mathbf 1_{\mathsf X_0}(x)$.
+Theorem~\ref{thm:asymptotic-ulln-continuous} applies to $\widetilde m$;
+its expectation equals $M(\theta)$ identically, and its empirical
+average equals $M_n(\theta)$ for all $\theta\in\Theta$ on the event
+$\mathsf X_0^n$, which satisfies $P^{\otimes n}(\mathsf X_0^n)=1$
+(Exercise~\ref{exer:asymptotic-ulln-continuous-as}).
+\end{remark}
+
+\begin{example}[Empirical fractional moments without a H\"older bound]
+\label{ex:asymptotic-ulln-fractional-moments}
+Let $\mathsf X=(0,1]$ with its Borel sets, $\Theta=[0,1]$ with
+Euclidean distance, and $m(x,\theta)=x^\theta=e^{\theta\log x}$. For
+every $x\in(0,1]$, $\theta\mapsto m(x,\theta)$ is continuous on $[0,1]$
+and satisfies $0<m(x,\theta)\leq1$. Taking the constant envelope
+$G(x)\equiv1$, Theorem~\ref{thm:asymptotic-ulln-continuous} yields
+\[
+\sup_{\theta\in[0,1]}
+\left|\frac1n\sum_{i=1}^n X_i^\theta-\mathbb E_P[X^\theta]\right|
+\xrightarrow{\mathbb P}0
+\]
+for every probability law $P$ on $(0,1]$, with no assumption on
+$\log X$.
+
+To see that no $P$-integrable H\"older factor exists in general, let
+$S$ be a positive random variable with tail $P(S>s)=(1+s)^{-1}$ for
+$s\geq0$, put $T=e^S>1$, and let $P$ be the law of
+$X=e^{-T}\in(0,e^{-1})$. Fix any $\alpha\in(0,1]$, and suppose
+$L:(0,1]\to[0,\infty)$ is measurable and satisfies
+$|x^\theta-x^\vartheta|\leq L(x)|\theta-\vartheta|^\alpha$ for all
+$x\in(0,e^{-1})$ and $\theta,\vartheta\in[0,1]$. At $x=e^{-T}$, setting
+$\theta=1/T\in(0,1)$ and $\vartheta=0$ gives
+\[
+1-e^{-1}=|x^0-x^{1/T}|\leq L(x)\,T^{-\alpha},
+\]
+so $L(X)\geq(1-e^{-1})e^{\alpha S}$ everywhere. For every integer
+$k\geq1$,
+\[
+\mathbb E_P[L(X)]
+\geq(1-e^{-1})e^{\alpha k}P(S>k)
+=(1-e^{-1})\frac{e^{\alpha k}}{k+1}\longrightarrow\infty
+\qquad(k\to\infty),
+\]
+so $\mathbb E_P[L(X)]=\infty$. Thus neither
+Theorem~\ref{thm:asymptotic-ulln-lipschitz} nor its H\"older extension
+(Exercise~\ref{exer:asymptotic-ulln-holder}) applies to this law.
+\end{example}
+
+\begin{example}[Empirical moment generating function on a compact interval]
+\label{ex:asymptotic-ulln-mgf}
+Let $\mathsf X=[0,\infty)$ with its Borel sets, fix $a>0$, take
+$\Theta=[0,a]$, and set $m(x,\theta)=e^{\theta x}$. For every
+$x\geq0$, $\theta\mapsto e^{\theta x}$ is continuous on $[0,a]$ and
+satisfies $0<e^{\theta x}\leq e^{ax}$. Whenever $\mathbb E_P[e^{aX}]<\infty$,
+Theorem~\ref{thm:asymptotic-ulln-continuous} with envelope
+$G(x)=e^{ax}$ gives
+\[
+\sup_{\theta\in[0,a]}
+\left|\frac1n\sum_{i=1}^n e^{\theta X_i}-\mathbb E_P[e^{\theta X}]\right|
+\xrightarrow{\mathbb P}0.
+\]
+By contrast, differentiating in $\theta$ gives the natural Lipschitz
+bound $xe^{ax}$, which requires the strictly stronger condition
+$\mathbb E_P[Xe^{aX}]<\infty$. Indeed, let $P$ have Lebesgue density
+$f(x)=ce^{-ax}(1+x)^{-2}$ on $[0,\infty)$, where
+$c=(\int_0^\infty e^{-ax}(1+x)^{-2}\,dx)^{-1}\in[1,\infty)$. Then
+$\mathbb E_P[e^{aX}]=c\int_0^\infty(1+x)^{-2}\,dx=c<\infty$. Yet if
+$L:[0,\infty)\to[0,\infty)$ is measurable and satisfies
+$|e^{\theta x}-e^{\vartheta x}|\leq L(x)|\theta-\vartheta|$ on $[0,a]$,
+then for every $x\geq\max\{1,1/a\}$, choosing $\theta=a$ and
+$\vartheta=a-1/(x+1)\in(0,a)$ yields
+\[
+L(x)\geq(x+1)e^{ax}\bigl(1-e^{-x/(x+1)}\bigr)
+\geq(1-e^{-1/2})(x+1)e^{ax},
+\]
+because $x/(x+1)\geq1/2$. Consequently
+$\mathbb E_P[L(X)]\geq c(1-e^{-1/2})\int_{\max\{1,1/a\}}^\infty(1+x)^{-1}\,dx=\infty$.
+\end{example}
+
+\begin{example}[Empirical characteristic function with no moment assumption]
+\label{ex:asymptotic-ulln-characteristic-function}
+Let $P$ be any probability law on $\R$ with its Borel sets, fix $T>0$,
+and let $\Theta=[-T,T]$. Applying
+Theorem~\ref{thm:asymptotic-ulln-continuous} with the constant envelope
+$G(x)\equiv1$ to $m_1(x,\theta)=\cos(\theta x)$ and to
+$m_2(x,\theta)=\sin(\theta x)$ gives uniform convergence in probability
+of both real and imaginary parts of the empirical characteristic
+function $\widehat\varphi_n(\theta)=n^{-1}\sum_{j=1}^n e^{i\theta X_j}$
+to $\varphi_P(\theta)=\mathbb E_P[e^{i\theta X}]$:
+\[
+\sup_{\theta\in[-T,T]}|\widehat\varphi_n(\theta)-\varphi_P(\theta)|
+\leq\sup_{\theta\in[-T,T]}|\operatorname{Re}(\widehat\varphi_n(\theta)-\varphi_P(\theta))|
++\sup_{\theta\in[-T,T]}|\operatorname{Im}(\widehat\varphi_n(\theta)-\varphi_P(\theta))|
+\xrightarrow{\mathbb P}0.
+\]
+No moment assumption on $P$ is needed; in particular, the limit holds
+for a standard Cauchy law. On the other hand, if $\mathbb E_P[|X|]=\infty$
+and $L:\R\to[0,\infty)$ satisfies
+$|\cos(\theta x)-\cos(\vartheta x)|\leq L(x)|\theta-\vartheta|$ for all
+$\theta,\vartheta\in[-T,T]$, then taking $\theta=1/x\in[-T,T]$ and
+$\vartheta=0$ for $|x|\geq1/T$ gives $L(x)\geq(1-\cos1)|x|$, so
+$\mathbb E_P[L(X)]=\infty$. Thus
+Theorem~\ref{thm:asymptotic-ulln-lipschitz} does not apply directly to
+heavy-tailed laws, while compactness of $[-T,T]$ remains essential by
+Example~\ref{ex:asymptotic-ulln-noncompact-cosine}.
+\end{example}
+
+\begin{example}[Pointwise convergence insufficient for an argmin argument]
+\label{ex:asymptotic-ulln-pointwise-argmin-failure}
+Let $\mathsf X=\{1,2,\dots\}$ with all subsets measurable and law
+$P(\{k\})=p_k=\frac{1}{k(k+1)}$ for $k\geq1$, so $\sum_{k=1}^\infty p_k=1$
+and $P(X>m)=\sum_{k=m+1}^\infty(\frac1k-\frac{1}{k+1})=\frac{1}{m+1}$
+for every integer $m\geq1$. Take the compact parameter space
+$\Theta=[0,1]$. For each $k\geq1$, define the open interval
+$(a_k,b_k)\subset(1/2,1)$ with
+\[
+a_k=\frac12+\frac{1}{2(k+1)},\qquad
+b_k=\frac12+\frac{1}{2k},\qquad
+c_k=\frac{a_k+b_k}{2},\qquad
+w_k=\frac{b_k-a_k}{2}=\frac{1}{4k(k+1)},
+\]
+and the continuous tent function
+$\phi_k(\theta)=\max\{0,1-|\theta-c_k|/w_k\}$ on $[0,1]$. The open
+intervals $(a_k,b_k)$ are pairwise disjoint subsets of $(1/2,1)$,
+$\phi_k(c_k)=1$, and $\phi_k(\theta)=0$ for all
+$\theta\in[0,1]\setminus(a_k,b_k)$. Put $h_k=\frac14 k^{3/2}$ and define
+\[
+m(k,\theta)=\theta^2-h_k\phi_k(\theta),
+\qquad k\geq1,\ \theta\in[0,1].
+\]
+For every $k\geq1$, $\theta\mapsto m(k,\theta)$ is continuous on
+$[0,1]$, so every realization of $M_n(\theta)$ is continuous and attains
+its minimum on $[0,1]$. Also
+\[
+0<p_k h_k=\frac{\sqrt k}{4(k+1)}\leq\frac18
+\qquad\text{and}\qquad
+p_k h_k\leq\frac{1}{4\sqrt k}\longrightarrow0
+\quad(k\to\infty),
+\]
+using $(k+1)^2-4k=(k-1)^2\geq0$ for the first inequality. For each
+fixed $\theta\in[0,1]$, at most one term $\phi_k(\theta)$ is nonzero, so
+$\mathbb E_P[|m(X,\theta)|]\leq\theta^2+\frac18<\infty$; by the weak law
+of large numbers, $M_n(\theta)\xrightarrow{\mathbb P}M(\theta)$
+pointwise on $[0,1]$, where
+\[
+M(\theta)=\theta^2-\sum_{k=1}^\infty p_k h_k\phi_k(\theta).
+\]
+The limit function $M$ is continuous on $[0,1]$: on $[0,1/2]$ it equals
+$\theta^2$; every $\theta_0\in(1/2,1]$ has a neighborhood meeting at most
+two intervals $(a_k,b_k)$, on which the tents vanish at the shared
+endpoint; and as $\theta\downarrow1/2$, any index $k$ with
+$\theta\in(a_k,b_k)$ satisfies $1/(2k)>\theta-1/2$ and
+$1/(2(k+1))<\theta-1/2$, forcing $k\to\infty$ and
+$0\leq p_k h_k\phi_k(\theta)\leq\frac{1}{4\sqrt k}\to0$. Moreover,
+$M(0)=0$, $M(\theta)=\theta^2>0$ on $(0,1/2]$, and
+$M(\theta)\geq\theta^2-\frac18>\frac18$ on $(1/2,1]$. Hence $\theta_0=0$
+is the unique strict global minimizer of $M$ on $[0,1]$.
+
+However, the integrable envelope condition
+\eqref{eq:asymptotic-ulln-envelope} fails: for every $k\geq1$,
+$\sup_{\theta\in[0,1]}|m(k,\theta)|\geq|m(k,c_k)|\geq h_k-1=\frac14k^{3/2}-1$,
+and $p_k h_k\geq\frac{1}{8\sqrt k}$ (since $k+1\leq2k$), so
+$\mathbb E_P[\sup_{\theta\in[0,1]}|m(X,\theta)|]=\infty$. Now let
+$K_n=\max_{1\leq i\leq n}X_i$ and set $m_n=\lfloor n^{4/5}\rfloor$.
+Because $n^{4/5}<m_n+1\leq2n^{4/5}$ for all $n\geq1$, the elementary
+bound $1-t\leq e^{-t}$ gives
+\[
+P^{\otimes n}(K_n\leq m_n)
+=\left(1-\frac{1}{m_n+1}\right)^n
+\leq\exp\!\left(-\frac{n}{m_n+1}\right)
+\leq\exp\!\left(-\frac12 n^{1/5}\right)\longrightarrow0.
+\]
+On the event $\{K_n>m_n\}$ we have $K_n>n^{4/5}$; since the intervals
+$(a_k,b_k)$ are disjoint and at least one observation equals $K_n$,
+\[
+M_n(c_{K_n})
+=c_{K_n}^2-\frac1n\sum_{i=1}^n h_{K_n}\mathbf 1_{\{X_i=K_n\}}
+\leq c_{K_n}^2-\frac{h_{K_n}}{n}
+<1-\frac{K_n^{3/2}}{4n}
+<1-\frac14 n^{1/5}.
+\]
+Meanwhile, $M_n(\theta)=\theta^2\geq0$ for every $\theta\in[0,1/2]$.
+Thus for every $n>4^5=1024$, on $\{K_n>m_n\}$ we have
+$M_n(c_{K_n})<0\leq\min_{\theta\in[0,1/2]}M_n(\theta)$. Consequently,
+for any measurable choice
+$\widehat\theta_n\in\operatorname{argmin}_{\theta\in[0,1]}M_n(\theta)$,
+\[
+P^{\otimes n}\!\left(\widehat\theta_n>\frac12\right)
+\geq P^{\otimes n}(K_n>m_n)
+\geq1-\exp\!\left(-\frac12 n^{1/5}\right)\longrightarrow1,
+\]
+so $\widehat\theta_n$ fails to converge in probability to $\theta_0=0$.
+In fact, $\min_{\theta\in[0,1]}M_n(\theta)\xrightarrow{\mathbb P}-\infty$
+while $\min_{\theta\in[0,1]}M(\theta)=0$. Pointwise convergence alone
+does not control $M_n(\widehat\theta_n)-M(\widehat\theta_n)$ at a
+data-dependent minimizer, which is why the uniform law is needed for
+M-estimator consistency in the next section.
+\end{example}
+
+\begin{exercise}[Laplace transform with no moment assumption]
+\label{exer:asymptotic-ulln-laplace-no-moment}
+For any probability law $P$ on $[0,\infty)$ and any $b>0$, apply
+Theorem~\ref{thm:asymptotic-ulln-continuous} to $m(x,\theta)=e^{-\theta x}$
+on $\Theta=[0,b]$ to obtain the ULLN with no moment assumption on $P$,
+strengthening the first part of
+Exercise~\ref{exer:asymptotic-ulln-laplace-transform}. When
+$\mathbb E_P[X]=\infty$, prove that no measurable $P$-integrable
+$L:[0,\infty)\to[0,\infty)$ satisfies
+\eqref{eq:asymptotic-ulln-lipschitz} on $[0,b]$ by comparing
+$\theta=1/x$ and $\vartheta=0$ for $x\geq1/b$.
+\end{exercise}
+
+\begin{exercise}[Almost-sure continuity and envelope]
+\label{exer:asymptotic-ulln-continuous-as}
+Suppose $\mathsf X_0\in\mathcal A$ satisfies $P(\mathsf X_0)=1$,
+$\theta\mapsto m(x,\theta)$ is continuous on compact $\Theta$ for every
+$x\in\mathsf X_0$, and $|m(x,\theta)|\leq G(x)$ for all
+$x\in\mathsf X_0$ and $\theta\in\Theta$, where $G:\mathsf X\to[0,\infty)$
+is $\mathcal A$-measurable and $P$-integrable. Verify the details of the
+modification $\widetilde m(x,\theta)=m(x,\theta)\mathbf 1_{\mathsf X_0}(x)$:
+show that $M(\theta)=\mathbb E_P[\widetilde m(X,\theta)]$ is continuous
+on $\Theta$, that $P^{\otimes n}(\mathsf X_0^n)=1$, and that on
+$\mathsf X_0^n$ the supremum
+$\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$ equals the
+$\mathcal A^{\otimes n}$-measurable supremum for $\widetilde m$ and
+therefore converges to zero in probability.
+\end{exercise}
+
+\begin{exercise}[A one-sided bracketing proof]
+\label{exer:asymptotic-ulln-one-sided-bracketing}
+Under the hypotheses of Proposition~\ref{prop:asymptotic-ulln-oscillation},
+define for $\vartheta\in\Theta$ and $r>0$
+\[
+u_r(x,\vartheta)=\sup_{\theta\in B(\vartheta,r)}m(x,\theta),
+\qquad
+\ell_r(x,\vartheta)=\inf_{\theta\in B(\vartheta,r)}m(x,\theta).
+\]
+Show that $u_r(\cdot,\vartheta)$ and $\ell_r(\cdot,\vartheta)$ are
+$\mathcal A$-measurable with absolute value bounded by $G(x)$, and that
+$\mathbb E_P[u_r(X,\vartheta)]\to M(\vartheta)$ and
+$\mathbb E_P[\ell_r(X,\vartheta)]\to M(\vartheta)$ as $r\downarrow0$.
+Derive Theorem~\ref{thm:asymptotic-ulln-continuous} from finite open
+covers using the empirical averages of $u_{r_u}(\cdot,u)$ and
+$\ell_{r_u}(\cdot,u)$ directly, without invoking $\Delta_r$.
+\end{exercise}
+
+\begin{exercise}[General $L_p$ prediction loss on a compact ball]
+\label{exer:asymptotic-ulln-power-loss-range}
+Let $X=(Z,Y)\in\R^d\times\R$ have law $P$, fix $p\in(0,\infty)$ and
+$R>0$, and take $\Theta=\{\theta\in\R^d:\|\theta\|\leq R\}$ with
+Euclidean distance. Assume $\mathbb E_P[|Y|^p]<\infty$ and
+$\mathbb E_P[\|Z\|^p]<\infty$. Prove that
+$(a+b)^p\leq 2^{\max\{0,p-1\}}(a^p+b^p)$ for all $a,b\geq0$, construct
+a $P$-integrable envelope for $m((z,y),\theta)=|y-\theta^\top z|^p$,
+and apply Theorem~\ref{thm:asymptotic-ulln-continuous} to obtain the
+ULLN on $\Theta$.
+\end{exercise}
+
+\begin{exercise}[A bounded discontinuous counterexample for argmin]
+\label{exer:asymptotic-ulln-bounded-argmin-failure}
+Let $P=\operatorname{Unif}[0,1]$ and take the compact set
+$\Theta=\{0,1/2\}\cup\{1/2+1/(k+1):k\geq1\}\subset\R$. Using the
+Rademacher functions $r_k$ of
+Example~\ref{ex:asymptotic-ulln-rademacher-counterexample}, set
+$m(x,0)=0$, $m(x,1/2)=1/2$, and $m(x,1/2+1/(k+1))=1/2+r_k(x)$ for
+$k\geq1$. Show that $|m(x,\theta)|\leq3/2$, that pointwise convergence
+holds uniformly over $\theta\in\Theta$, and that $\theta_0=0$ is the
+unique strict minimizer of $M$ on $\Theta$. Prove nevertheless that
+for every $n\geq1$, $P^{\otimes n}\{\min_{\theta\in\Theta}M_n(\theta)=-1/2\}=1$
+and every minimizer of $M_n$ lies in $(1/2,1]$. Identify which
+hypothesis of Theorem~\ref{thm:asymptotic-ulln-continuous} fails.
+\end{exercise}
+
+\begin{exercise}[Consistency of the minimum value and a unique minimizer]
+\label{exer:asymptotic-ulln-uniform-minimizer}
+Under the hypotheses of Theorem~\ref{thm:asymptotic-ulln-continuous},
+show that both $\min_{\theta\in\Theta}M_n(\theta)$ and
+$\min_{\theta\in\Theta}M(\theta)$ are attained, that
+$\min_{\theta\in\Theta}M_n(\theta)$ is $\mathcal A^{\otimes n}$-measurable,
+and that $\min_{\theta\in\Theta}M_n(\theta)\xrightarrow{\mathbb P}\min_{\theta\in\Theta}M(\theta)$.
+Suppose further that $M$ has a unique minimizer $\theta_0\in\Theta$, and
+fix $\delta>0$. Setting $K_\delta=\{\theta\in\Theta:d(\theta,\theta_0)\geq\delta\}$,
+show that if $K_\delta$ is nonempty then
+$\eta_\delta=\inf_{\theta\in K_\delta}(M(\theta)-M(\theta_0))>0$.
+Prove that any measurable selection
+$\widehat\theta_n\in\operatorname{argmin}_{\theta\in\Theta}M_n(\theta)$
+satisfies
+\[
+P^{\otimes n}\{d(\widehat\theta_n,\theta_0)\geq\delta\}
+\leq P^{\otimes n}\!\left\{
+\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|\geq\frac{\eta_\delta}{2}
+\right\}\longrightarrow0
+\]
+whenever $K_\delta\ne\emptyset$ (and zero otherwise).
+\end{exercise}
+
+\begin{exercise}[Two-component Gaussian mixture log-likelihood]
+\label{exer:asymptotic-ulln-gaussian-mixture-loglik}
+Let $\varphi(t)=(2\pi)^{-1/2}e^{-t^2/2}$ be the standard normal density.
+For fixed $A>0$, take the compact parameter space
+$\Theta=[0,1]\times[-A,A]^2$ and the per-observation log-likelihood
+\[
+m(x,(\alpha,\mu_1,\mu_2))
+=\log\bigl(\alpha\varphi(x-\mu_1)+(1-\alpha)\varphi(x-\mu_2)\bigr).
+\]
+Show that $|m(x,(\alpha,\mu_1,\mu_2))|\leq\frac12\log(2\pi)+x^2+A^2$
+for all $x\in\R$ and $(\alpha,\mu_1,\mu_2)\in\Theta$, and deduce the
+ULLN on $\Theta$ for any real law $P$ with $\mathbb E_P[X^2]<\infty$.
+\end{exercise}
+
+\begin{exercise}[Exhaustion by compact sets]
+\label{exer:asymptotic-ulln-exhaustion-compact}
+Let $(\Theta,d)$ be a nonempty separable metric space. Suppose
+$x\mapsto m(x,\theta)$ is $\mathcal A$-measurable for every
+$\theta\in\Theta$, $\theta\mapsto m(x,\theta)$ is continuous on $\Theta$
+for every $x\in\mathsf X$, and $|m(x,\theta)|\leq G(x)$ for an
+$\mathcal A$-measurable $P$-integrable function $G:\mathsf X\to[0,\infty)$.
+Suppose there exist nonempty compact subsets
+$K_1\subseteq K_2\subseteq\cdots\subseteq\Theta$ such that
+$H_j(x):=\sup_{\theta\in\Theta\setminus K_j}|m(x,\theta)|$ (taken to be
+$0$ if $K_j=\Theta$) satisfies $\mathbb E_P[H_j(X)]\to0$ as $j\to\infty$.
+Prove that $\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$ is
+$\mathcal A^{\otimes n}$-measurable and converges to zero in probability
+under $P$. Apply this with $K_j=[0,j]$ to obtain the ULLN of the
+empirical Laplace transform $m(x,\theta)=e^{-\theta x}$ on all of
+$\Theta=[0,\infty)$ for any probability law $P$ on $(0,\infty)$.
+\end{exercise}
+
 % BEGIN NOTATION INDEX
 \chapter*{Notation index}
 \label{chap:notation-index}
