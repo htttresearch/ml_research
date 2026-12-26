@@ -9,15 +9,26 @@
 \pagestyle{plain}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{3}
 \setlist[itemize]{leftmargin=1.5em,itemsep=1pt,topsep=3pt}
 \newcounter{planchapter}
 \newcommand{\PlanPart}[2]{\Needspace{18\baselineskip}\section*{Part #1. #2}\addcontentsline{toc}{section}{Part #1. #2}}
-\newcommand{\PlanChapter}[2]{\Needspace{14\baselineskip}\refstepcounter{planchapter}\subsection*{\theplanchapter. #2}\label{plan:#1}}
+\newcommand{\PlanChapter}[2]{%
+  \Needspace{14\baselineskip}%
+  \refstepcounter{planchapter}%
+  \subsection*{\theplanchapter. #2}\label{plan:#1}%
+  \addcontentsline{toc}{subsection}{\protect\numberline{\theplanchapter}#2}}
+\newcounter{plansection}[planchapter]
+\renewcommand{\theplansection}{\theplanchapter.\arabic{plansection}}
+\newcommand{\PlanSection}[2]{%
+  \Needspace{5\baselineskip}%
+  \refstepcounter{plansection}%
+  \subsubsection*{\theplansection\enspace #2}\label{plan:#1}%
+  \addcontentsline{toc}{subsubsection}{\protect\numberline{\theplansection}#2}}
 \newenvironment{Outline}{\begin{enumerate}[label=\theplanchapter.\arabic*,leftmargin=2.8em,itemsep=1pt,topsep=2pt]}{\end{enumerate}}
 \newcommand{\Target}[1]{\textit{Principal target.} #1\par}
 \newcommand{\Examples}[1]{\textit{Examples.} #1\par}
-\title{Mathematical Foundations of Statistics and Learning\\[6pt]\large Book plan: the route to transformers and language models}
+\title{Mathematical Foundations of Statistics and Learning\\[6pt]\large Book plan}
 \author{Working plan}
 \date{11 November 2026}
 
@@ -35,14 +46,31 @@
 \textbf{First overall goal.} Develop a mathematical account of autoregressive
 transformers and language models: statistical interpretation, architecture,
 training objectives, differentiation, inference algorithms, and conditional
-theoretical guarantees. The proposal contains eight parts and 34 chapters.
-Titles and numbering remain provisional.
+theoretical guarantees. Parts I--IX lead to the first capstone in
+Chapter~\ref{plan:capstone}.
+
+\textbf{Mathematical foundations.} Part IV develops information geometry
+after Fisher information and differentiation, and optimal transport after
+joint laws and convex duality. These results support natural gradients
+in model training and transport flows in generative modeling.
+
+\textbf{Further goals.} Parts X--XIII develop planning and reinforcement
+learning, causal inference and experimental design, diffusion and flow
+matching, and program synthesis. Part XIV develops automated ML research,
+multi-agent coordination, and recursive self-improvement, culminating in
+the automated discovery of optimization algorithms. Titles and numbering
+remain provisional.
 
 \textbf{Agreed background.} Standard measure-theoretic probability, including
 its core measure theory, may be assumed. State imported results with exact
 hypotheses when used. Specialized statistics, information theory, optimization,
 and learning theory are developed in the text. Record borderline imports
 explicitly.
+
+\textbf{Categorical formulations.} Add categorical formulations alongside the
+statistical and analytic development where they clarify composition,
+invariance, or universal properties. Assume basic category theory and state
+standard categorical results as needed, without proof.
 
 \textbf{Additional background proposed for discussion.} Elementary
 finite-dimensional linear algebra, real analysis, and multivariable calculus.
@@ -64,9 +92,8 @@ neural training is not assumed to attain global optima.
 
 \textbf{Breadth and order.} Classical inference, kernels, and latent-variable
 methods retain a place even where they are not direct transformer prerequisites.
-The dependency graph records what each result needs. The project may eventually
-span several volumes; the eight-part structure is a mathematical organization,
-not a promise of a short physical book.
+The dependency graph records what each result needs. The project may span
+several volumes. The dependency order for the later parts appears below.
 
 \mainmatter
 \chapter*{Proposed contents}
@@ -235,7 +262,62 @@ from global optimization.}
 Give adaptive methods only the guarantees actually established.}
 \Examples{Noisy quadratics; finite-sum losses; biased gradients; unsuitable step sizes.}
 
-\PlanPart{IV}{Statistical learning theory}
+\PlanPart{IV}{Mathematical foundations of statistical geometry and transport}
+
+\PlanChapter{information-geometry}{Fisher geometry and natural gradients}
+\PlanSection{fisher-simplex}{The categorical simplex and the Fisher metric}
+Define tangent vectors on the open simplex. Derive the metric from
+the second-order expansion of relative entropy and prove its
+transformation under smooth coordinate changes.
+
+\PlanSection{fisher-distance}{Square-root coordinates and Fisher--Rao distance}
+Prove the isometry with the positive orthant of the radius-two
+sphere in its induced metric. Derive the distance from the
+short great-circle arc.
+
+\PlanSection{natural-gradient}{Natural gradients and invariance}
+Derive the natural gradient from the constrained local steepest-descent
+problem. Prove that the resulting tangent vector transforms correctly
+under reparametrization.
+
+\PlanSection{categorical-natural-gradient}{A next-token distribution in probability and logit coordinates}
+Compute the natural gradient for three tokens. Treat the redundancy
+of a common logit shift using coordinates with one logit fixed.
+
+\textit{Prerequisites.} Relative entropy, Fisher information,
+and differentiation (Chapters~\ref{plan:information}, \ref{plan:estimation},
+and \ref{plan:differentiation}). Develop the required tangent and metric
+constructions on the simplex first.
+\Target{Work out the geometry and natural gradient of a three-token
+distribution in probability and logit coordinates.}
+\textit{Reference.} Amari~\cite{amari-natural-gradient}.
+
+\PlanChapter{optimal-transport}{Couplings and Wasserstein distances}
+\PlanSection{finite-couplings}{Couplings and finite transport}
+Define couplings and the Kantorovich problem. Work out the feasible
+transport plans for two small discrete laws.
+
+\PlanSection{transport-duality}{Duality and certificates for transport plans}
+Derive the finite linear programming dual. Certify optimality by
+checking a feasible plan and dual potentials with equal objectives.
+
+\PlanSection{wasserstein-line}{Wasserstein distance and quantile matching on the line}
+Define the Wasserstein objective for a metric cost raised to a power.
+Prove the squared-cost sorted matching theorem and extend it to the
+quantile formula for laws with finite second moment.
+
+\PlanSection{entropic-transport}{Entropic regularization and Sinkhorn scaling}
+Derive the scaling updates for positive marginals and finite costs.
+Prove convergence in this setting and compare the limit as regularization
+vanishes with the original transport problem.
+
+\textit{Prerequisites.} Joint laws, convex duality, and real analysis
+(Chapters~\ref{plan:models} and \ref{plan:convexity}).
+\Target{Compute the transport cost of two empirical laws by matching and
+by a dual certificate. Compare that cost with the entropic approximation.}
+\textit{Reference.} Peyr\'e and Cuturi~\cite{computational-ot}.
+
+\PlanPart{V}{Statistical learning theory}
 
 \PlanChapter{learning}{Prediction and empirical risk minimization}
 \begin{Outline}
@@ -281,7 +363,7 @@ measurability and function-class restrictions.}
 bound under stated sampling assumptions.}
 \Examples{Ridge; logistic classification; finite model selection; validation overfitting.}
 
-\PlanPart{V}{Classical models and representations}
+\PlanPart{VI}{Classical models and representations}
 
 \PlanChapter{linear-models}{Linear models and regularized regression}
 \begin{Outline}
@@ -327,7 +409,7 @@ derive bounds in a specified smoothness class.}
 distinguish monotonic improvement from global optimality.}
 \Examples{Gaussian mixtures; local minima; singular covariance and unbounded likelihood.}
 
-\PlanPart{VI}{Neural networks}
+\PlanPart{VII}{Neural networks}
 
 \PlanChapter{neural-maps}{Neural maps and architectural structure}
 \begin{Outline}
@@ -363,7 +445,7 @@ results in explicit settings, such as deep linear models.}
 \Examples{Linear versus nonlinear networks; interpolation; redundancy;
 valid but uninformative capacity bounds.}
 
-\PlanPart{VII}{Sequences and transformers}
+\PlanPart{VIII}{Sequences and transformers}
 
 \PlanChapter{sequences}{Sequence distributions and language modeling}
 \begin{Outline}
@@ -412,7 +494,7 @@ for the specified deterministic architecture in exact arithmetic.}
 \Examples{A one-block decoder; pre- versus post-normalization;
 cache shapes; leakage from an incorrect mask.}
 
-\PlanPart{VIII}{Language-model training, inference, and theory}
+\PlanPart{IX}{Language-model training, inference, and theory}
 
 \PlanChapter{lm-training}{Language-model estimation and training objectives}
 \begin{Outline}
@@ -424,6 +506,8 @@ cache shapes; leakage from an incorrect mask.}
 \Target{Derive the teacher-forced likelihood and gradients; distinguish
 token-weighted and document-weighted risks.}
 \Examples{Padded batches; packed documents; unequal lengths; contaminated evaluation data.}
+The categorical calculation in Section~\ref{plan:categorical-natural-gradient}
+gives a natural gradient for a single next-token distribution.
 
 \PlanChapter{decoding}{Decoding and inference algorithms}
 \begin{Outline}
@@ -447,8 +531,8 @@ identify procedures that alter the target distribution.}
 support, normalization, and modeling assumptions.}
 \Examples{Finite response sets; low-rank updates; misspecified preferences;
 a failed support assumption.}
-General sequential reinforcement learning and PPO belong to the later agent
-extension; this chapter treats the stated single-decision objectives.
+The sequential setting begins in Chapter~\ref{plan:finite-planning},
+with finite-horizon control.
 
 \PlanChapter{transformer-theory}{Transformer expressivity and theoretical limits}
 \begin{Outline}
@@ -474,11 +558,421 @@ and proved properties refer to the preceding development.}
 \Examples{A symbolic small-vocabulary model; end-to-end shapes, likelihood,
 gradients, cache, and sampling calculations.}
 
+\PlanPart{X}{Agents, planning, and reinforcement learning}
+
+\PlanChapter{finite-planning}{Finite-horizon control and planning}
+\begin{Outline}
+\item Define finite states and actions, the horizon, transition kernels,
+the initial law, and bounded rewards. Construct trajectory laws for
+history-dependent randomized policies by iterating kernels.
+\item Derive Bellman evaluation and optimality by backward induction.
+Prove that a deterministic Markov policy attains the optimal value
+over all history-dependent policies in this model.
+\item Prove the finite-horizon performance-difference identity: the
+optimality gap equals the expected sum, along the given policy's
+trajectories, of $V_t^\star(S_t)-Q_t^\star(S_t,A_t)$.
+\end{Outline}
+\textit{Prerequisites.} Kernels and risk (Chapter~\ref{plan:decisions}),
+finite conditional laws (Chapter~\ref{plan:information}), and induction.
+Use finite sums throughout the first model.
+\Target{Compute exact values and a policy gap in a controlled environment.
+At the initial state, a safe action pays $1/2$ and leaves no further
+reward. A risky action pays zero immediately and leads to a final
+reward of one with probability $3/4$. A policy choosing risk with
+probability $q$ has gap $(1-q)/4$.}
+\Examples{A greedy immediate-reward choice, an optimal policy with ties,
+and a policy whose loss arises only at a later reachable state.}
+
+\PlanChapter{finite-rl}{Learning transitions and evaluating an agent}
+\begin{Outline}
+\item With known bounded rewards and unknown transitions, estimate each
+transition row from independent simulator queries. Prove a simultaneous
+row-error bound by concentration and a simulation lemma by backward
+recursion. Combine them to bound the queries needed for an
+$\varepsilon$-optimal policy with probability at least $1-\delta$.
+\item Change the data to resettable episodes starting from a fixed
+initial law. Derive an episode bound under an explicit coverage
+condition on an exploration policy, using visitation counts and
+conditional transition laws. Give a pair of models indistinguishable
+under an inadequate data-collection policy.
+\item Prove an interaction lower bound in a two-action submodel by
+relating identification of the better action to testing under adaptive
+data collection. Track the observed trajectory likelihood and the
+number of transitions used.
+\item Specify a decoder policy by encoding histories and mapping output
+tokens to legal actions with a normalized distribution. Evaluate it
+in the known environment by summing the trajectory law or recursing
+on finite histories. Compare its expected return with the Bellman optimum.
+\end{Outline}
+\textit{Prerequisites.} Chapter~\ref{plan:finite-planning},
+concentration and testing lower bounds (Chapters~\ref{plan:concentration}
+and~\ref{plan:lower-bounds}). The decoder comparison uses
+Chapter~\ref{plan:capstone}.
+\Target{Reuse the safe-or-risky environment with an unknown success
+probability. Derive an interaction bound for deciding which action is
+better, then evaluate the decoder policy in the original known model.
+Report simulator queries and episodes in their respective access models.}
+\textit{References.} Sutton and Barto~\cite{sutton-barto} for finite MDPs
+and dynamic programming. Domingues et al.~\cite{episodic-lower-bounds}
+for lower bounds in episodic models. Partial observation, policy gradients,
+and learned world models can follow this finite development~\cite{dreamer}.
+
+\PlanPart{XI}{Causality and experimental design}
+
+\PlanChapter{causal-identification}{Interventions and causal identification}
+\begin{Outline}
+\item Define finite acyclic structural causal models, exogenous variables,
+and the intervention $\operatorname{do}(A=a)$ by replacement of the
+treatment equation. Use a topological ordering to construct each law
+and define $Y(a)$ by evaluating the modified equations on the same
+exogenous variables.
+\item Define identification relative to the observed variables and a
+specified model class. Construct two observationally equivalent models
+with different intervention laws and positive mass at every observed pair.
+\item Derive the adjustment formula for $\mathbb E[Y(a)]$ under
+consistency, conditional exchangeability given a finite pretreatment
+covariate $Z$, and positivity on its support. Derive truncated
+factorization for fully observed acyclic models with independent
+exogenous variables and justify adjustment in a finite confounder graph.
+\end{Outline}
+\textit{Prerequisites.} Identifiability (Chapter~\ref{plan:models}),
+conditional laws (Chapter~\ref{plan:information}), and elementary
+directed acyclic graphs. Develop the graph facts used in the proofs.
+\Target{Let $U$ be a fair bit and $E$ an independent Bernoulli$(1/4)$
+bit. Set $A=U$ in both models. Compare $Y=A\oplus E$ with
+$Y=U\oplus E$. The observed $(A,Y)$ laws agree, while the mean
+effects of setting $A$ from zero to one are $1/2$ and zero.
+Prove that a randomized intervention distinguishes the two models.}
+\Examples{A measured common cause, conditioning on a collider, and
+a covariate stratum without treatment overlap.}
+
+\PlanChapter{experimental-design}{Randomization, estimation, and inference}
+\begin{Outline}
+\item Define a fixed finite population, two potential outcomes per unit,
+and no interference. Specify complete and stratified randomization
+as distributions on assignments.
+\item Prove unbiasedness of the difference in means under complete
+randomization. Derive its exact variance, including the term involving
+unit-level treatment effects. Derive the weighted analogue for
+independent randomization within strata.
+\item Prove the level guarantee for an exact randomization test under
+the sharp null. Determine what the design identifies about an average
+effect and which variance terms are inaccessible from one assignment.
+\end{Outline}
+\textit{Prerequisites.} Sampling, finite-sample estimation, and tests
+(Chapters~\ref{plan:models}, \ref{plan:estimation}, and \ref{plan:testing}).
+Use elementary counting and indicator covariances.
+\Target{Enumerate every assignment in a four-unit experiment with two
+treated units. Compute the sampling distribution, bias, variance,
+and sharp-null randomization test. Connect the effect to the
+intervention estimand in Chapter~\ref{plan:causal-identification}.}
+\textit{References.} Pearl~\cite{pearl-causal} for intervention semantics
+and Imbens~\cite{imbens-neyman} for finite-population randomization inference.
+
+\PlanPart{XII}{Generative models beyond autoregression}
+
+\PlanChapter{gaussian-diffusion}{Gaussian noising and exact reverse sampling}
+\begin{Outline}
+\item Define a finite Gaussian forward chain with
+$X_t=\sqrt{\alpha_t}X_{t-1}+\sqrt{1-\alpha_t}\,\xi_t$,
+$0<\alpha_t<1$, and independent standard Gaussian noise. Derive
+the conditional law given $X_0$ and the time marginals for Gaussian data.
+\item Derive the reverse conditionals for Gaussian data by Gaussian
+conditioning. For a general data law, prove that the forward path
+law factors in reverse using the actual reverse kernels, and that
+starting at the exact terminal marginal recovers the data law.
+\item Start instead at a standard Gaussian in the same example.
+Compute the resulting error in the recovered mean and covariance.
+\end{Outline}
+\textit{Prerequisites.} Kernel products, Bayes conditioning, Gaussian
+conditioning, and the Markov property (Chapters~\ref{plan:bayes},
+\ref{plan:linear-models}, and \ref{plan:sequences}). Derive the Gaussian
+conditioning formula if the earlier treatment has only scalar results.
+\Target{Work out the two-step chain with $X_0\sim N(0,4)$ and
+$\alpha_1=\alpha_2=1/2$. Compute the intermediate variance $5/2$,
+the terminal variance $7/4$, both reverse kernels, and the recovered
+variances $4$ and $148/49$ under exact and standard-Gaussian initialization.}
+
+\PlanChapter{diffusion-learning}{Denoising objectives and generative error}
+\begin{Outline}
+\item Derive the squared-error population minimizer for predicting the
+aggregated Gaussian noise from $(X_t,t)$ as its conditional mean.
+Differentiate the Gaussian convolution to relate this mean to the
+score $\nabla\log p_t(x)$ of the noised marginal.
+\item Derive the tractable conditional law of $X_{t-1}$ given
+$(X_t,X_0)$ and use it to express the reverse conditional mean.
+Compute the exact reverse law in a two-component data model where
+the conditional law given $X_t$ is a mixture.
+\item Derive the discrete-time variational likelihood bound and the
+Gaussian mean-matching terms with their stated variance choices
+and time weights. State when a simplified denoising objective
+changes those weights.
+\item Use the path-space KL chain rule and data processing under
+explicit absolute-continuity hypotheses to bound $D(P_{\mathrm{data}}\Vert
+P_{\mathrm{model}})$ by terminal mismatch and per-step reverse-kernel
+errors averaged under the forward path law. Relate the
+population objective to its empirical approximation and fitted model.
+\end{Outline}
+\textit{Prerequisites.} Chapter~\ref{plan:gaussian-diffusion},
+conditional square loss, differentiation under the integral, KL and
+data processing, and variational identities
+(Chapters~\ref{plan:decisions}, \ref{plan:information}, and
+\ref{plan:latent-models}).
+\Target{Compare a two-component diffusion sampler and a finite-vocabulary
+autoregressive decoder on their respective sample spaces. For each,
+specify the factorization, population training objective, and exact
+sampler for the stated law. For diffusion, compute where a Gaussian
+reverse family or an approximate terminal law introduces error.}
+\textit{Reference.} Ho, Jain, and Abbeel~\cite{ddpm} for the discrete-time
+diffusion and denoising formulation. Continuous-time limits and
+discretization bounds require a later development.
+
+\PlanChapter{transport-flows}{Transport of probability laws and flow matching}
+\PlanSection{continuity-equation}{ODE flows and the weak continuity equation}
+Derive the continuity equation for laws transported by regular ODE
+flows. Establish when a velocity field and initial law determine the
+path of laws.
+
+\PlanSection{displacement-interpolation}{Displacement interpolation in one dimension}
+Construct the interpolation induced by an optimal coupling.
+Compute its velocity and time marginals for two Gaussian laws
+with positive variances.
+
+\PlanSection{flow-matching-objective}{Conditional velocities and flow matching}
+Derive the population regression target by conditional expectation
+under squared loss. Compare two choices of endpoint coupling
+and their induced probability paths.
+
+\PlanSection{gaussian-flow-sampler}{Exact Gaussian sampling by transport and diffusion}
+Solve the Gaussian flow and verify its terminal distribution.
+Compare the construction with the exact reverse-diffusion sampler in
+Chapter~\ref{plan:gaussian-diffusion}.
+
+\textit{Prerequisites.} Chapter~\ref{plan:optimal-transport},
+conditional expectations and squared loss, and elementary ODEs.
+Develop the ODE and weak differentiation results needed for the selected
+examples.
+\Target{Compute an exact Gaussian transport flow, derive the velocity
+learned at the population optimum, and compare its sampling law with
+the finite reverse diffusion construction in
+Chapter~\ref{plan:gaussian-diffusion}.}
+\textit{Reference.} Lipman et al.~\cite{flow-matching}.
+
+\PlanPart{XIII}{Formal reasoning and program synthesis}
+
+\PlanChapter{typed-expressions}{Syntax, semantics, and type safety}
+\begin{Outline}
+\item Define finite Boolean and product types, typed input variables,
+constants, constructors, and conditionals. Specify abstract syntax
+trees, typing contexts, values, and a decidable type checker.
+\item Define deterministic small-step evaluation for closed terms and
+evaluation on inputs by substitution of typed values. Prove type
+checking sound and complete for the typing rules, then prove
+preservation, progress, and termination for the chosen language.
+\item Define the interpretation of terms as functions on typed inputs.
+Prove that evaluation computes this interpretation. Work out one
+complete derivation, including an ill-typed term the checker rejects.
+\end{Outline}
+\textit{Prerequisites.} Finite sets, relations, trees, structural and
+rule induction, and algorithms (Chapter~\ref{plan:computation}).
+Develop the proof rules and any substitution lemma used.
+\Target{Prove that a well-typed expression under every well-typed
+input evaluates to a value of its declared type.}
+
+\PlanChapter{bounded-synthesis}{Bounded synthesis and checked learned search}
+\begin{Outline}
+\item Fix a finite context and grammar, including finite choices of
+constants and type annotations, and define size by tree nodes.
+Give an exact specification as a finite truth table and construct
+a terminating checker over the full input domain.
+\item Enumerate expressions by size and result type. Prove by
+structural induction that enumeration covers every well-typed
+expression within the bound. Prove termination, soundness of
+returned solutions, and completeness within that bound.
+\item Define a learned score for candidates or search nodes. Prove
+the guarantees for a search order that still visits every
+admissible candidate in the finite space. Analyze the extra
+conditions for certifying minimum size when sizes are interleaved.
+\end{Outline}
+\textit{Prerequisites.} Chapter~\ref{plan:typed-expressions}, finite
+enumeration and cost accounting. A decoder score is optional
+and uses Chapter~\ref{plan:capstone}.
+\Target{Synthesize exclusive OR from its four-row truth table.
+Use the Boolean sublanguage with inputs $a,b$, Boolean constants,
+and conditionals. Give a solution of size seven and prove that no
+expression of size at most three solves the specification. Compare
+two search orders using the number of candidates checked.}
+\textit{Reference.} \emph{Software Foundations}~\cite{software-foundations}
+for progress and preservation. Functions, binding, and proof-term
+synthesis form a subsequent extension.
+
+\PlanPart{XIV}{Automated ML research and recursive self-improvement}
+
+\PlanChapter{ml-discovery}{Search over learning algorithms}
+\PlanSection{candidate-rules}{Task families and candidate learning rules}
+Specify the task distribution, the learning-rule interface, and a bounded
+grammar for deterministic updates. Count training steps, evaluation calls,
+and total search cost.
+
+\PlanSection{quadratic-polynomials}{Sharp one- and two-step bounds on quadratics}
+Reduce fixed first-order updates to residual polynomials on the Hessian
+spectrum. Derive the minimax degree-one and degree-two polynomials
+normalized at zero. Realize them with one and two gradient evaluations.
+
+\PlanSection{performance-certificates}{Performance estimation for smooth convex objectives}
+Derive the Gram matrix formulation from interpolation conditions.
+Check an upper certificate and construct a matching worst-case objective
+in a tractable instance.
+
+\PlanSection{discovery-case-studies}{Symbolic search and learned update rules}
+Compare configuration search, symbolic program search, and learned update
+rules. Use AutoML-Zero, Lion, and DiscoRL to examine the search spaces,
+evaluation budgets, and evidence of transfer.
+
+\textit{Prerequisites.} Linear algebra, convex duality, first-order optimization,
+and bounded synthesis (Chapters~\ref{plan:linear-models},
+\ref{plan:convexity}, \ref{plan:deterministic-optimization}, and
+\ref{plan:bounded-synthesis}).
+\Target{Derive an optimizer from a search criterion and certify its
+performance over an explicit family of objectives.}
+\textit{References.} Performance estimation~\cite{performance-estimation}
+and discoveries of learning rules~\cite{automl-zero,lion,discorl}.
+
+\PlanChapter{adaptive-ml-research}{Automated experiments and adaptive inference}
+\PlanSection{research-protocol}{Research runs and experimental estimands}
+Formalize proposal, experiment, observation, replication, and reporting.
+Specify the target comparison between two learning rules on a population
+of tasks.
+
+\PlanSection{algorithm-selection}{Algorithm selection across tasks}
+Prove a finite-class selection bound from independent problem instances.
+Distinguish sampling additional tasks from repeating random seeds
+within a task.
+
+\PlanSection{experiment-allocation}{Experiment budgets and early stopping}
+Prove a successive-halving guarantee under a stated learning-curve
+model. Use crossing curves to exhibit a failure of early ranking.
+
+\PlanSection{adaptive-validation}{Sequential inference and validation reuse}
+Derive a confidence sequence for a fixed comparison. Control errors
+for adaptively proposed comparisons using fresh evidence and a
+prespecified error budget. Construct a counterexample to repeated
+selection on a shared validation set.
+
+\PlanSection{research-transfer}{Replication, transfer, and benchmark evidence}
+Define which tasks and training regimes enter development and final
+evaluation. Specify the evidence needed for a claim about fresh
+tasks and trace one research run through a reproducible report.
+
+\textit{Prerequisites.} Testing, concentration, model selection, and
+experimental design (Chapters~\ref{plan:testing}, \ref{plan:concentration},
+\ref{plan:regularization}, and \ref{plan:experimental-design}).
+\Target{Give an evaluation protocol for the discovery of a learning rule,
+with a proof for its error guarantee and a worked case of selection bias.}
+\textit{References.} Algorithm selection~\cite{pac-algorithm-selection},
+resource allocation~\cite{hyperband}, sequential inference~\cite{confidence-sequences},
+adaptive reuse~\cite{adaptive-holdout}, and research workflows and
+benchmarks~\cite{ai-scientist,airs-bench}.
+
+\PlanChapter{multi-agent-research}{Multi-agent search and research coordination}
+\PlanSection{team-search-model}{Observations, messages, and search budgets}
+Specify local observations, shared state, a common objective, and a
+finite search model with a limit on concurrent experiments.
+
+\PlanSection{parallel-search-baselines}{Independent attempts and disjoint allocations}
+Compute discovery probabilities for independent attempts, duplicated
+attempts, and disjoint allocations in finite search spaces.
+
+\PlanSection{sharing-results}{Sharing partial results under communication costs}
+Prove a discovery bound in a finite model with informative intermediate
+results. Construct a case where paying to communicate reduces the
+probability of success at a fixed budget.
+
+\PlanSection{coordination-comparison}{Comparing search organizations}
+Compare a single worker, independent parallel workers, a central
+scheduler, and workers that exchange candidates. Match total compute
+including coordination and report wall-clock time.
+
+\textit{Prerequisites.} Conditional probability, finite planning, search,
+and cost accounting (Chapters~\ref{plan:finite-planning},
+\ref{plan:computation}, and \ref{plan:ml-discovery}).
+\Target{State conditions under which coordination improves the probability
+of finding a better learning rule by a deadline. Test the corresponding predictions in the capstone.}
+\textit{References.} Cooperative bandits~\cite{cooperative-bandits}
+for mathematical models and agent architecture comparisons~\cite{agent-scaling}
+for empirical evidence.
+
+\PlanChapter{research-rsi}{Recursive self-improvement of research agents}
+\PlanSection{recursive-revision}{Task solvers and revision proposers}
+Define an editable solver, a procedure that proposes revisions, and an
+evaluation protocol. Specify what a successor inherits and how the revised
+agent can propose later revisions. Describe the corresponding setup when
+the revision changes model training.
+
+\PlanSection{exact-acceptance}{Finite revision systems with exact scores}
+Prove monotonicity and a bound on accepted revisions under strict
+acceptance with a fixed evaluator. Construct a finite example in which
+a higher score leads to a worse distribution over later improvements.
+
+\PlanSection{noisy-acceptance}{Noisy acceptance and sequential error control}
+Use Section~\ref{plan:adaptive-validation} to bound the probability
+of ever accepting a true degradation under a specified evaluation
+protocol.
+
+\PlanSection{measuring-recursion}{Measuring subsequent improvement at fixed cost}
+Compare revised and frozen proposers from the same initial solver.
+Include a baseline that spends the revision budget directly on tasks.
+Estimate final performance on fresh tasks across independent runs,
+charging for proposals and candidate evaluations.
+
+\PlanSection{rsi-evidence}{Proof-based revisions and empirical agent rewrites}
+Study the conditions of the G\"odel machine result and the evidence from
+agent rewrites. Identify the measured effects on solving tasks and on
+proposing subsequent revisions.
+
+\textit{Prerequisites.} Chapters~\ref{plan:adaptive-ml-research}
+and~\ref{plan:multi-agent-research}.
+\Target{Test whether a revised proposer produces better subsequent
+research agents at the same total cost on fresh tasks.}
+\textit{References.} Proof-based self-modification~\cite{goedel-machine},
+agent evolution~\cite{darwin-goedel}, and the outer-loop comparison in
+AIDE$^2$~\cite{aide-two}.
+
+\PlanChapter{optimizer-discovery-capstone}{Capstone: automated discovery of optimizers}
+\PlanSection{capstone-calibration}{Quadratic problems and exact calibration}
+Use $\mu I\preceq H\preceq LI$ with $0<\mu<L$. Apply
+Section~\ref{plan:quadratic-polynomials} to recover the constant step
+$2/(L+\mu)$ and the optimal normalized degree-two residual polynomial.
+Check the resulting updates on small instances.
+
+\PlanSection{capstone-discovery}{Rule discovery, certification, and transfer}
+Search the grammar from Section~\ref{plan:candidate-rules}.
+Certify the worst-case contraction of rules admitting a spectral analysis.
+Evaluate separately on fresh tasks with varied spectra, noise, and horizons,
+using Section~\ref{plan:research-transfer}.
+
+\PlanSection{capstone-coordination}{Single and coordinated searches}
+Run the comparisons in Section~\ref{plan:coordination-comparison}
+on the same tasks. Record gradient calls, candidate evaluations, agent
+compute, and the quality of the returned rules.
+
+\PlanSection{capstone-rsi}{Revising the search and evaluating its successors}
+Use Section~\ref{plan:measuring-recursion} to compare revised and frozen
+proposers, with the full revision cost charged to the experiment.
+Use the decoder from Chapter~\ref{plan:capstone} as a proposer in
+a later comparison.
+
+\Target{Produce a learning rule with a mathematical certificate in a
+tractable class and estimate whether the system that finds such rules
+improves its own research efficiency.}
+\textit{Prerequisites.} Chapters~\ref{plan:ml-discovery}--\ref{plan:research-rsi}.
+The decoder experiment uses Chapter~\ref{plan:capstone}.
+
 \chapter*{The first unit and the dependency spine}
 \addcontentsline{toc}{chapter}{The first unit and the dependency spine}
 
 \section*{Opening unit: Section 1.1}
-Plan only the opening unit to subsection depth for now:
+The opening unit has the following subsection plan.
 \begin{enumerate}[label=1.1.\arabic*,leftmargin=3.4em]
 \item Observation spaces and data values.
 \item Statistical models as collections of probability laws.
@@ -501,28 +995,58 @@ quantities attached to a law from quantities attached to parameter labels.
 Formal identifiability follows in Section 1.3.
 
 \section*{Logical dependencies}
-These edges describe the main route, not a requirement to finish every preceding
-chapter before any later chapter.
 \begin{itemize}
-\item Models and decisions (1--2), with information (3), support estimation
-and prediction (5, 15), then learning guarantees (16--18).
-\item Computation and differentiation (10--11), with convex analysis (12),
-support optimization (13--14), then neural training (25, 30).
-\item Linear and categorical predictors (19--20) connect statistical losses
-to neural maps (23) and sequence conditionals (26).
-\item Neural maps and differentiation (23, 11), with sequence and position
-conventions (26--27), support attention (28) and transformers (29).
-\item Information (3), sequences (26), and transformers (29) support
-language-model estimation (30), decoding (31), and adaptation (32).
-\item The capstone (34) assembles these constructions and cites only the
-learning and optimization guarantees whose assumptions actually apply.
+\item Models, decisions, and information
+(Chapters~\ref{plan:models}--\ref{plan:information}) support estimation
+and prediction (Chapters~\ref{plan:estimation} and \ref{plan:learning}),
+followed by learning guarantees
+(Chapters~\ref{plan:concentration}--\ref{plan:regularization}).
+\item Computation, differentiation, and convex analysis
+(Chapters~\ref{plan:computation}--\ref{plan:convexity}) support
+optimization and neural training
+(Chapters~\ref{plan:deterministic-optimization},
+\ref{plan:stochastic-optimization}, and \ref{plan:neural-learning}).
+\item Fisher information and differentiation support Fisher geometry
+(Chapter~\ref{plan:information-geometry}). Joint laws and convex duality
+support optimal transport (Chapter~\ref{plan:optimal-transport}).
+\item Linear and categorical predictors
+(Chapters~\ref{plan:linear-models} and \ref{plan:exponential-families})
+connect statistical losses to neural maps and sequence conditionals
+(Chapters~\ref{plan:neural-maps} and \ref{plan:sequences}).
+\item Neural maps, differentiation, sequences, and position conventions
+support attention and transformers
+(Chapters~\ref{plan:attention} and \ref{plan:transformers}).
+Information theory and the decoder then support training, decoding, and
+adaptation (Chapters~\ref{plan:lm-training}--\ref{plan:adaptation}).
+\item The transformer capstone (Chapter~\ref{plan:capstone}) assembles
+the model, objective, and sampling procedure using the results cited there.
 \end{itemize}
-Sufficiency, testing, Bayesian inference, asymptotics, lower bounds, kernels,
-and latent models supply the broader statistical foundation. Their full
-development need not block independent sections on the direct transformer route.
-Advanced expressivity (33) is not required merely to define the model.
 
-\section*{Capstone completion criteria}
+\section*{Dependencies for generative modeling and automated research}
+\begin{itemize}
+\item Convex duality and first-order methods
+(Chapters~\ref{plan:convexity}--\ref{plan:stochastic-optimization})
+supply the analysis of candidate learning rules. Bounded synthesis
+(Chapter~\ref{plan:bounded-synthesis}) supplies their grammar and enumeration.
+Their first joint application is Section~\ref{plan:quadratic-polynomials}.
+\item Tests, concentration, model selection, and experimental design
+(Chapters~\ref{plan:testing}, \ref{plan:concentration},
+\ref{plan:regularization}, and \ref{plan:experimental-design})
+support the evaluation of adaptive comparisons
+(Sections~\ref{plan:algorithm-selection}--\ref{plan:research-transfer}).
+\item The trajectory and policy model of Chapter~\ref{plan:finite-planning}
+supports coordination (Chapter~\ref{plan:multi-agent-research}).
+Adaptive evaluation supports noisy revision acceptance
+(Section~\ref{plan:noisy-acceptance}). The optimizer capstone
+(Chapter~\ref{plan:optimizer-discovery-capstone}) uses these results in
+finite search and later compares with a decoder proposer.
+\item Optimal transport (Chapter~\ref{plan:optimal-transport}) supplies
+the couplings for flow matching (Chapter~\ref{plan:transport-flows}).
+Exact reverse diffusion (Chapter~\ref{plan:gaussian-diffusion}) supplies
+the Gaussian sampler used in the comparison.
+\end{itemize}
+
+\section*{Transformer capstone completion criteria}
 \begin{enumerate}[leftmargin=1.8em]
 \item Specify a decoder with finite vocabulary, explicit context and termination
 conventions, and every map's domain, codomain, and dimensions.
@@ -541,36 +1065,48 @@ in an explicit cost model.
 performance, and unresolved capability explanations.
 \end{enumerate}
 
-\chapter*{Extensions beyond the first milestone}
-\addcontentsline{toc}{chapter}{Extensions beyond the first milestone}
+\chapter*{Entry points for the later goals}
+\addcontentsline{toc}{chapter}{Entry points for the later goals}
 
-These later branches extend the scope; they are not opening prerequisites
-or a universal ranking of AI methods.
+The transformer capstone in Chapter~\ref{plan:capstone} remains the first
+overall milestone. Each entry problem can be studied once its local
+prerequisites are available.
 
-\section*{A. Learning and decision-making agents}
-\begin{enumerate}[leftmargin=1.8em]
-\item Markov decision processes and dynamic programming.
-\item Partial observation, belief states, and planning.
-\item Bandits, exploration, regret, and reinforcement learning.
-\item Learned world models, model error, and control.
-\item Language-model policies, tools, memory, and interactive tasks.
-\end{enumerate}
-\textit{Later destination:} a specified agent that learns and acts under
-uncertainty, with guarantees in restricted environments. World-model
-reinforcement learning gives a concrete research connection~\cite{dreamer}.
+\begin{itemize}
+\item \textbf{Planning and reinforcement learning.} Solve the two-step
+safe-or-risky problem and compute the gap for a randomized policy.
+Then estimate the risky transition and bound how often an inferred
+policy chooses the worse action
+(Chapters~\ref{plan:finite-planning}--\ref{plan:finite-rl}).
+\item \textbf{Causality and design.} Tabulate the joint observational
+law and the two intervention laws in the binary example. Work out
+which effect is identified after randomizing treatment or under
+the stated adjustment assumptions
+(Chapters~\ref{plan:causal-identification}--\ref{plan:experimental-design}).
+\item \textbf{Diffusion and flow matching.} Compute the exact reverse
+kernels of a Gaussian chain and quantify the error from changing its
+starting law. Compare the reverse chain with an exact transport flow
+(Chapters~\ref{plan:gaussian-diffusion}--\ref{plan:transport-flows}).
+\item \textbf{Formal reasoning and synthesis.} Check a typing derivation
+and prove correctness of bounded expression search for a finite truth
+table. Compare candidate orders by their cost on the same search space
+(Chapters~\ref{plan:typed-expressions}--\ref{plan:bounded-synthesis}).
+\item \textbf{Automated ML research and recursive self-improvement.}
+Derive the best constant step on a quadratic class, then use the
+exact answer to evaluate a search. Measure whether workers sharing
+results and successive revisions improve that search on fresh tasks
+(Chapters~\ref{plan:ml-discovery}--\ref{plan:optimizer-discovery-capstone}).
+\end{itemize}
 
-\section*{B. Causality, adaptation, and general learning}
-Structural causal models; interventions and identification; experimental
-design; distribution shift; online and continual learning; multi-agent learning.
+Each chapter will have worked examples, counterexamples, and exercises
+attached to the results it develops.
 
-\section*{C. Other generative models and modalities}
-Graphical models and inference; variational autoencoders; normalizing flows;
-score and diffusion models; multimodal learning; graph and geometric models.
-
-\section*{D. Computation and formal reasoning}
-Automata, computability, and complexity; formal languages and program semantics;
-search and planning; program synthesis; proof-guided learning. These support
-longer-term goals involving reasoning and algorithm discovery.
+\textit{Further topics.} Distribution shift and online and continual learning
+can build on the decision and identification chapters.
+Graphical models, variational autoencoders, and multimodal,
+graph, and geometric learning can extend the generative development.
+Automata, computability, complexity, and proof-guided search can extend
+the synthesis development.
 
 \chapter*{Source checks and open choices}
 \addcontentsline{toc}{chapter}{Source checks and open choices}
@@ -617,8 +1153,84 @@ Your Language Model is Secretly a Reward Model} (2023).
 \bibitem{yun} C. Yun et al. \textit{Are Transformers Universal Approximators
 of Sequence-to-Sequence Functions?} (2020).
 \href{https://arxiv.org/abs/1912.10077}{arXiv:1912.10077}.
+\bibitem{sutton-barto} R. S. Sutton and A. G. Barto.
+\textit{Reinforcement Learning: An Introduction}, 2nd ed. (2018).
+\href{https://mitpress.mit.edu/9780262039246/reinforcement-learning/}{MIT Press}.
+\bibitem{episodic-lower-bounds} O. D. Domingues, P. M\'enard,
+E. Kaufmann, and M. Valko. \textit{Episodic Reinforcement Learning
+in Finite MDPs: Minimax Lower Bounds Revisited} (2021).
+\href{https://proceedings.mlr.press/v132/domingues21a.html}{PMLR 132}.
+\bibitem{pearl-causal} J. Pearl. \textit{A Causal Calculus for
+Statistical Research} (1995).
+\href{https://proceedings.mlr.press/r0/pearl95a.html}{PMLR R0}.
+\bibitem{imbens-neyman} G. W. Imbens. \textit{Neymanian Inference
+in Randomized Experiments}.
+\href{https://arxiv.org/abs/2409.12498}{arXiv:2409.12498}.
+\bibitem{ddpm} J. Ho, A. Jain, and P. Abbeel. \textit{Denoising
+Diffusion Probabilistic Models} (2020).
+\href{https://arxiv.org/abs/2006.11239}{arXiv:2006.11239}.
+\bibitem{software-foundations} \textit{Software Foundations},
+Vol.~2, \textit{Programming Language Foundations}.
+\href{https://softwarefoundations.cis.upenn.edu/plf-current/StlcProp.html}{Properties of STLC}.
 \bibitem{dreamer} D. Hafner et al. \textit{Mastering Diverse Domains through
 World Models} (2023).
 \href{https://arxiv.org/abs/2301.04104}{arXiv:2301.04104}.
+\bibitem{performance-estimation} A. B. Taylor, J. M. Hendrickx, and
+F. Glineur. \textit{Smooth Strongly Convex Interpolation and Exact
+Worst-case Performance of First-order Methods}.
+\href{https://arxiv.org/abs/1502.05666}{arXiv:1502.05666}.
+\bibitem{automl-zero} E. Real, C. Liang, D. So, and Q. Le.
+\textit{AutoML-Zero: Evolving Machine Learning Algorithms From Scratch} (2020).
+\href{https://proceedings.mlr.press/v119/real20a.html}{PMLR 119}.
+\bibitem{lion} X. Chen et al. \textit{Symbolic Discovery of Optimization
+Algorithms} (2023). \href{https://arxiv.org/abs/2302.06675}{arXiv:2302.06675}.
+\bibitem{discorl} J. Oh et al. \textit{Discovering state-of-the-art
+reinforcement learning algorithms}.
+\href{https://doi.org/10.1038/s41586-025-09761-x}{Nature}.
+\bibitem{pac-algorithm-selection} R. Gupta and T. Roughgarden.
+\textit{A PAC Approach to Application-Specific Algorithm Selection}.
+\href{https://arxiv.org/abs/1511.07147}{arXiv:1511.07147}.
+\bibitem{hyperband} L. Li, K. Jamieson, G. DeSalvo, A. Rostamizadeh,
+and A. Talwalkar. \textit{Hyperband: A Novel Bandit-Based Approach to
+Hyperparameter Optimization} (2018).
+\href{https://www.jmlr.org/papers/v18/16-558.html}{JMLR 18}.
+\bibitem{confidence-sequences} S. R. Howard, A. Ramdas, J. McAuliffe,
+and J. Sekhon. \textit{Time-uniform, nonparametric, nonasymptotic
+confidence sequences} (2021).
+\href{https://arxiv.org/abs/1810.08240}{arXiv:1810.08240}.
+\bibitem{adaptive-holdout} C. Dwork et al. \textit{Generalization in
+Adaptive Data Analysis and Holdout Reuse} (2015).
+\href{https://arxiv.org/abs/1506.02629}{arXiv:1506.02629}.
+\bibitem{ai-scientist} C. Lu et al. \textit{Towards end-to-end automation of
+AI research} (2026). \href{https://doi.org/10.1038/s41586-026-10265-5}{Nature}.
+\bibitem{airs-bench} A. Lupidi et al. \textit{AIRS-Bench: a Suite of Tasks
+for Frontier AI Research Science Agents} (2026).
+\href{https://arxiv.org/abs/2602.06855}{arXiv:2602.06855}.
+\bibitem{cooperative-bandits} P. Landgren, V. Srivastava, and
+N. E. Leonard. \textit{Distributed Cooperative Decision Making in
+Multi-agent Multi-armed Bandits}.
+\href{https://arxiv.org/abs/2003.01312}{arXiv:2003.01312}.
+\bibitem{agent-scaling} Y. Kim et al. \textit{Towards a Science of
+Scaling Agent Systems}.
+\href{https://arxiv.org/abs/2512.08296}{arXiv:2512.08296}.
+\bibitem{goedel-machine} J. Schmidhuber. \textit{Goedel Machines:
+Self-Referential Universal Problem Solvers Making Provably Optimal
+Self-Improvements}.
+\href{https://arxiv.org/abs/cs/0309048}{arXiv:cs/0309048}.
+\bibitem{darwin-goedel} J. Zhang, S. Hu, C. Lu, R. Lange, and J. Clune.
+\textit{Darwin G\"odel Machine: Open-Ended Evolution of Self-Improving
+Agents}. \href{https://arxiv.org/abs/2505.22954}{arXiv:2505.22954}.
+\bibitem{aide-two} D. Srikanth, B. Zhao, D. Xu, Y. Wu, and Z. Jiang.
+\textit{Recursive self-improvement of AI research agents} (2026).
+\href{https://arxiv.org/abs/2609.26457}{arXiv:2609.26457}.
+\bibitem{amari-natural-gradient} S. Amari. \textit{Natural Gradient Works
+Efficiently in Learning} (1998).
+\href{https://doi.org/10.1162/089976698300017746}{Neural Computation 10}.
+\bibitem{computational-ot} G. Peyr\'e and M. Cuturi.
+\textit{Computational Optimal Transport} (2019).
+\href{https://arxiv.org/abs/1803.00567}{arXiv:1803.00567}.
+\bibitem{flow-matching} Y. Lipman, R. T. Q. Chen, H. Ben-Hamu,
+M. Nickel, and M. Le. \textit{Flow Matching for Generative Modeling}.
+\href{https://arxiv.org/abs/2210.02747}{arXiv:2210.02747}.
 \end{thebibliography}
 \end{document}
