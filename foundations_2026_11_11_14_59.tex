@@ -13430,6 +13430,445 @@ derivative and the limiting law at scale $\sqrt n$. At $\theta=0$
 find the exact law of $n\|\bar X_n\|^2$.
 \end{exercise}
 
+\section{Uniform laws of large numbers on compact sets}
+\label{sec:asymptotic-ulln}
+
+\subsection{Finite families and Lipschitz uniform laws}
+\label{subsec:asymptotic-ulln-lipschitz}
+
+Fix a single observation law $P\in\Prob(\mathsf X,\mathcal A)$. For each
+$n\geq1$, let $X_1,\dots,X_n$ be iid observations with law $P$, so their
+joint law is $P^{\otimes n}$ on $(\mathsf X^n,\mathcal A^{\otimes n})$.
+Let $\Theta$ be a nonempty index set, and let $m:\mathsf X\times\Theta\to\R$
+be a function such that $x\mapsto m(x,\theta)$ is $\mathcal A$-measurable
+for every $\theta\in\Theta$.
+
+\begin{definition}[Uniform law of large numbers in probability]
+\label{def:asymptotic-ulln}
+\indexnotation{M_n(\theta),\ M(\theta)}{Empirical average and population mean of \(m(x,\theta)\).}
+Suppose $m(\cdot,\theta)$ is $P$-integrable for every $\theta\in\Theta$,
+and put
+\[
+M_n(\theta)=\frac1n\sum_{i=1}^n m(X_i,\theta),
+\qquad
+M(\theta)=\mathbb E_P[m(X,\theta)]=\int_{\mathsf X} m(x,\theta)\,P(dx).
+\]
+When the map $(x_1,\dots,x_n)\mapsto\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$
+is $\mathcal A^{\otimes n}$-measurable for every $n\geq1$, the family
+$\{m(\cdot,\theta):\theta\in\Theta\}$ satisfies a \emph{uniform law of
+large numbers in probability} under $P$ (abbreviated \emph{ULLN}) if
+\[
+\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|\xrightarrow{\mathbb P}0,
+\]
+that is,
+\[
+P^{\otimes n}\!\left\{\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|>\varepsilon\right\}
+\longrightarrow0
+\qquad\text{for every }\varepsilon>0.
+\]
+\end{definition}
+
+Keep this uniformity distinct from uniform consistency in
+Definition~\ref{def:asymptotic-consistency}. There the sampling law
+$P_{n,\theta}$ varies with $\theta\in S$, and the supremum stands outside
+the probability:
+$\sup_{\theta\in S}P_{n,\theta}\{|\widehat g_n-g(\theta)|>\varepsilon\}\to0$.
+Here a single sampling law $P$ is fixed, the index $\theta$ varies over a
+family of functions evaluated on the same sample, and the supremum stands
+inside $P^{\otimes n}$. This stronger control bounds
+$|M_n(\widehat\theta_n)-M(\widehat\theta_n)|$ when $\widehat\theta_n$ is
+selected from the data.
+
+\begin{remark}[Assumed probability fact]
+For iid real random variables $Y_1,\dots,Y_n$ with $\mathbb E|Y_1|<\infty$,
+the weak law of large numbers gives
+$n^{-1}\sum_{i=1}^n Y_i\xrightarrow{\mathbb P}\mathbb E Y_1$.
+We use this result without proof.
+\end{remark}
+
+\begin{proposition}[Uniform law for a finite family]
+\label{prop:asymptotic-ulln-finite}
+If $\Theta$ is nonempty and finite, and each $m(\cdot,\theta)$ is
+$P$-integrable, then $\max_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$ is
+$\mathcal A^{\otimes n}$-measurable and satisfies
+\begin{equation}
+P^{\otimes n}\!\left\{\max_{\theta\in\Theta}|M_n(\theta)-M(\theta)|>\varepsilon\right\}
+\leq \sum_{\theta\in\Theta}P^{\otimes n}\{|M_n(\theta)-M(\theta)|>\varepsilon\}
+\label{eq:asymptotic-ulln-union}
+\end{equation}
+for every $\varepsilon>0$. In particular, the family satisfies the ULLN
+under $P$. If $\sigma^2(\theta)=\operatorname{Var}_P(m(X,\theta))<\infty$
+for every $\theta\in\Theta$, the right side of
+\eqref{eq:asymptotic-ulln-union} is at most
+$(n\varepsilon^2)^{-1}\sum_{\theta\in\Theta}\sigma^2(\theta)$.
+\end{proposition}
+\begin{proof}
+A maximum of finitely many measurable functions is measurable. The event
+that the maximum exceeds $\varepsilon$ is the union over $\theta\in\Theta$
+of $\{|M_n(\theta)-M(\theta)|>\varepsilon\}$, so subadditivity yields
+\eqref{eq:asymptotic-ulln-union}. By the weak law of large numbers, each
+summand tends to zero as $n\to\infty$; since $\Theta$ is finite, their sum
+tends to zero. Under finite variances, Chebyshev's inequality bounds the
+$\theta$-summand by $\sigma^2(\theta)/(n\varepsilon^2)$.
+\end{proof}
+
+\begin{definition}[Finite $\delta$-net]
+\label{def:asymptotic-delta-net}
+Let $(\Theta,d)$ be a nonempty metric space and let $\delta>0$. A finite
+subset $F\subseteq\Theta$ is a \emph{finite $\delta$-net} of $\Theta$ if
+for every $\theta\in\Theta$ there exists $\vartheta\in F$ such that
+$d(\theta,\vartheta)\leq\delta$.
+\end{definition}
+
+Every nonempty compact metric space $(\Theta,d)$ admits a finite
+$\delta$-net for every $\delta>0$: the open balls
+$\{\vartheta\in\Theta:d(\vartheta,\theta)<\delta\}$ cover $\Theta$ as
+$\theta$ ranges over $\Theta$, so compactness yields a finite subcover
+whose centers form a finite $\delta$-net.
+
+\begin{proposition}[Approximation over a finite net]
+\label{prop:asymptotic-ulln-net-bound}
+Let $(\Theta,d)$ be a nonempty metric space, and suppose $m(\cdot,\theta)$
+is $P$-integrable for every $\theta\in\Theta$. Suppose there exists an
+$\mathcal A$-measurable $P$-integrable function $L:\mathsf X\to[0,\infty)$
+such that
+\begin{equation}
+|m(x,\theta)-m(x,\vartheta)|\leq L(x)\,d(\theta,\vartheta)
+\qquad\text{for all }x\in\mathsf X\text{ and }\theta,\vartheta\in\Theta.
+\label{eq:asymptotic-ulln-lipschitz}
+\end{equation}
+Put $\bar L_n=n^{-1}\sum_{i=1}^n L(X_i)$ and $\bar L=\mathbb E_P[L(X)]$.
+Then:
+\begin{enumerate}
+\item For all $\theta,\vartheta\in\Theta$,
+$|M(\theta)-M(\vartheta)|\leq \bar L\,d(\theta,\vartheta)$ and
+$|M_n(\theta)-M_n(\vartheta)|\leq \bar L_n\,d(\theta,\vartheta)$.
+\item If $\Theta$ is separable (in particular, if $\Theta$ is compact),
+then $\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$ is
+$\mathcal A^{\otimes n}$-measurable for every $n\geq1$.
+\item For every $\delta>0$ and every finite $\delta$-net $F\subseteq\Theta$,
+\begin{equation}
+\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|
+\leq \max_{\vartheta\in F}|M_n(\vartheta)-M(\vartheta)|
++(\bar L_n+\bar L)\delta .
+\label{eq:asymptotic-ulln-net-bound}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Integrating \eqref{eq:asymptotic-ulln-lipschitz} against $P$ gives
+$|M(\theta)-M(\vartheta)|\leq\mathbb E_P|m(X,\theta)-m(X,\vartheta)|
+\leq \bar L\,d(\theta,\vartheta)$, and averaging over $X_1,\dots,X_n$
+gives $|M_n(\theta)-M_n(\vartheta)|\leq \bar L_n\,d(\theta,\vartheta)$.
+
+At every realized record $(x_1,\dots,x_n)$, both $\bar L_n$ and $\bar L$
+are finite, so the reverse triangle inequality and part~(1) show that
+$\theta\mapsto|M_n(\theta)-M(\theta)|$ is continuous on $\Theta$ with
+Lipschitz constant $\bar L_n+\bar L$. If $D\subseteq\Theta$ is countable
+and dense, continuity gives
+\[
+\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|
+=\sup_{\theta\in D}|M_n(\theta)-M(\theta)|.
+\]
+As a countable supremum of $\mathcal A^{\otimes n}$-measurable functions,
+this is $\mathcal A^{\otimes n}$-measurable. When $\Theta$ is compact,
+choosing a finite $(1/k)$-net $F_k$ for each $k\geq1$ yields the countable
+dense subset $D=\bigcup_{k=1}^\infty F_k$.
+
+For part~(3), fix $\theta\in\Theta$ and choose $\vartheta\in F$ with
+$d(\theta,\vartheta)\leq\delta$. By the triangle inequality and part~(1),
+\begin{align*}
+|M_n(\theta)-M(\theta)|
+&\leq |M_n(\theta)-M_n(\vartheta)|
++|M_n(\vartheta)-M(\vartheta)|
++|M(\vartheta)-M(\theta)| \\
+&\leq \max_{u\in F}|M_n(u)-M(u)|+(\bar L_n+\bar L)\delta .
+\end{align*}
+Taking the supremum over $\theta\in\Theta$ proves
+\eqref{eq:asymptotic-ulln-net-bound}.
+\end{proof}
+
+\begin{theorem}[Compact Lipschitz uniform law of large numbers]
+\label{thm:asymptotic-ulln-lipschitz}
+Let $(\Theta,d)$ be a nonempty compact metric space. Suppose
+$x\mapsto m(x,\theta)$ is $\mathcal A$-measurable for every
+$\theta\in\Theta$ and $P$-integrable for at least one $\theta_0\in\Theta$.
+Suppose there exists an $\mathcal A$-measurable $P$-integrable function
+$L:\mathsf X\to[0,\infty)$ satisfying
+\eqref{eq:asymptotic-ulln-lipschitz}. Then $m(\cdot,\theta)$ is
+$P$-integrable for every $\theta\in\Theta$, $M$ is continuous on $\Theta$,
+and
+\begin{equation}
+\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|\xrightarrow{\mathbb P}0.
+\label{eq:asymptotic-ulln-lipschitz-limit}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $F_1$ be a finite $1$-net of $\Theta$, and set
+$R=1+\max_{\vartheta\in F_1}d(\vartheta,\theta_0)<\infty$. Every
+$\theta\in\Theta$ lies within distance $1$ of some $\vartheta\in F_1$, so
+$d(\theta,\theta_0)\leq R$. Thus
+$|m(x,\theta)|\leq|m(x,\theta_0)|+R\,L(x)$ for all $x\in\mathsf X$ and
+$\theta\in\Theta$, so $m(\cdot,\theta)$ is $P$-integrable for every
+$\theta\in\Theta$. Proposition~\ref{prop:asymptotic-ulln-net-bound} then
+gives continuity of $M$ on $\Theta$ and $\mathcal A^{\otimes n}$-measurability
+of $D_n=\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|$.
+
+Fix $\varepsilon>0$ and set
+\[
+\delta=\frac{\varepsilon}{2(2\bar L+1)}>0,
+\]
+where $\bar L_n=n^{-1}\sum_{i=1}^n L(X_i)$ and $\bar L=\mathbb E_P[L(X)]\geq0$. Let $F\subseteq\Theta$ be a finite
+$\delta$-net of $\Theta$. On the event
+$\{\max_{\vartheta\in F}|M_n(\vartheta)-M(\vartheta)|\leq\varepsilon/2\}
+\cap\{\bar L_n-\bar L\leq1\}$, we have $\bar L_n+\bar L\leq2\bar L+1$, so
+\eqref{eq:asymptotic-ulln-net-bound} gives
+\[
+D_n\leq \frac{\varepsilon}{2}+(2\bar L+1)\delta=\varepsilon .
+\]
+Taking complements yields
+\[
+P^{\otimes n}(D_n>\varepsilon)
+\leq P^{\otimes n}\!\left\{
+\max_{\vartheta\in F}|M_n(\vartheta)-M(\vartheta)|>\frac{\varepsilon}{2}
+\right\}
++P^{\otimes n}(\bar L_n-\bar L>1).
+\]
+The first term tends to zero by Proposition~\ref{prop:asymptotic-ulln-finite}.
+The second is bounded above by $P^{\otimes n}(|\bar L_n-\bar L|>1)$,
+which tends to zero by the weak law of large numbers applied to
+$L(X_1),\dots,L(X_n)$. This proves
+\eqref{eq:asymptotic-ulln-lipschitz-limit}.
+\end{proof}
+
+\begin{example}[Squared prediction error on a compact ball]
+\label{ex:asymptotic-ulln-linear-quadratic}
+Let $X=(Z,Y)\in\R^d\times\R$ have law $P$ with
+$\mathbb E_P[\|Z\|^2]<\infty$ and $\mathbb E_P[Y^2]<\infty$. Take
+$\Theta=\{\theta\in\R^d:\|\theta\|\leq R\}$ for fixed $R>0$ with Euclidean
+distance, and set $m((z,y),\theta)=(y-\theta^\top z)^2$. For
+$\theta,\vartheta\in\Theta$,
+\begin{align*}
+|m((z,y),\theta)-m((z,y),\vartheta)|
+&=|(\theta-\vartheta)^\top z|\,|2y-(\theta+\vartheta)^\top z| \\
+&\leq \|\theta-\vartheta\|\,\|z\|\bigl(2|y|+2R\|z\|\bigr).
+\end{align*}
+Take $L(z,y)=2\|z\|(|y|+R\|z\|)$. Since
+$2|y|\|z\|\leq y^2+\|z\|^2$, we have
+$L(z,y)\leq y^2+(2R+1)\|z\|^2$, which is $P$-integrable. Also
+$m((z,y),0)=y^2$ is $P$-integrable. By
+Theorem~\ref{thm:asymptotic-ulln-lipschitz}, the empirical squared risk
+$n^{-1}\sum_{i=1}^n(Y_i-\theta^\top Z_i)^2$ converges in probability to
+$\mathbb E_P[(Y-\theta^\top Z)^2]$ uniformly over $\|\theta\|\leq R$.
+\end{example}
+
+\begin{example}[Normal log-likelihood on a compact rectangle]
+\label{ex:asymptotic-ulln-normal-loglik}
+Let $X_1,\dots,X_n$ be iid real observations from any law $P$ with
+$\mathbb E_P[X^2]<\infty$; $P$ need not be normal. Fix $A>0$ and
+$0<\sigma_0<\sigma_1<\infty$, and let
+$\Theta=[-A,A]\times[\sigma_0,\sigma_1]$ with metric
+$d((\mu,\sigma),(\mu',\sigma'))=|\mu-\mu'|+|\sigma-\sigma'|$.
+Consider the per-observation normal log-likelihood
+\[
+m(x,(\mu,\sigma))
+=-\frac12\log(2\pi)-\log\sigma-\frac{(x-\mu)^2}{2\sigma^2}.
+\]
+On $\Theta$, its partial derivatives satisfy
+\[
+\left|\frac{\partial m}{\partial\mu}\right|
+=\frac{|x-\mu|}{\sigma^2}
+\leq\frac{|x|+A}{\sigma_0^2},
+\qquad
+\left|\frac{\partial m}{\partial\sigma}\right|
+=\left|-\frac{1}{\sigma}+\frac{(x-\mu)^2}{\sigma^3}\right|
+\leq\frac{1}{\sigma_0}+\frac{(|x|+A)^2}{\sigma_0^3}.
+\]
+Since $\Theta$ is convex, the mean value theorem along the line segment
+joining $(\mu,\sigma)$ and $(\mu',\sigma')$ gives
+\eqref{eq:asymptotic-ulln-lipschitz} with
+\[
+L(x)=\frac{1}{\sigma_0}+\frac{|x|+A}{\sigma_0^2}
++\frac{(|x|+A)^2}{\sigma_0^3}.
+\]
+Because $(|x|+A)^2\leq2x^2+2A^2$, both $L(X)$ and $m(X,(0,\sigma_0))$ are
+$P$-integrable. Theorem~\ref{thm:asymptotic-ulln-lipschitz} therefore gives a ULLN for the
+average normal log-likelihood on $\Theta$. Bounding $\sigma$ away from zero
+is essential: on $[-A,A]\times(0,\sigma_1]$,
+\[
+M_n(0,\sigma)-M(0,\sigma)
+=-\frac{1}{2\sigma^2}\!\left(\frac1n\sum_{i=1}^n X_i^2-\mathbb E_P[X^2]\right),
+\]
+whose supremum over $\sigma\in(0,\sigma_1]$ is infinite whenever
+$n^{-1}\sum_{i=1}^n X_i^2\ne\mathbb E_P[X^2]$.
+\end{example}
+
+\begin{example}[Uniform pointwise convergence without a uniform law]
+\label{ex:asymptotic-ulln-rademacher-counterexample}
+Let $P=\operatorname{Unif}[0,1]$ and take the compact countable parameter
+set $\Theta=\{0\}\cup\{1/k:k\geq1\}\subset\R$. For each integer $k\geq1$,
+define the $k$-th binary digit $b_k(x)=\lfloor 2^k x\rfloor\bmod 2$ and
+put $r_k(x)=2b_k(x)-1\in\{-1,1\}$. Set $m(x,1/k)=r_k(x)$ and $m(x,0)=0$.
+Then $|m(x,\theta)|\leq1$, $M(\theta)=0$, and
+$\operatorname{Var}_P(m(X,\theta))\leq1$ for every $\theta\in\Theta$.
+By Chebyshev's inequality,
+\[
+\sup_{\theta\in\Theta}P^{\otimes n}\{|M_n(\theta)-M(\theta)|>\varepsilon\}
+\leq\frac{1}{n\varepsilon^2}\longrightarrow0
+\qquad\text{for every }\varepsilon>0.
+\]
+Thus the supremum outside the probability vanishes. However, for any fixed
+$n\geq1$ and $K\geq1$, the map $x\mapsto(b_1(x),\dots,b_K(x))$ assigns each
+binary tuple to a dyadic interval of length $2^{-K}$ on $[0,1)$, so the
+$nK$ bits $\{b_k(X_i):1\leq i\leq n,\ 1\leq k\leq K\}$ are independent
+$\operatorname{Bernoulli}(1/2)$ random variables under $P^{\otimes n}$.
+The events $E_k=\{r_k(X_1)=\cdots=r_k(X_n)=1\}$ ($1\leq k\leq K$) are
+therefore independent with $P^{\otimes n}(E_k)=2^{-n}$. On $E_k$ we have
+$M_n(1/k)=1$, while $|M_n(\theta)|\leq1$ everywhere. Hence
+\[
+P^{\otimes n}\!\left\{\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|<1\right\}
+\leq P^{\otimes n}\!\left(\bigcap_{k=1}^K E_k^c\right)
+=(1-2^{-n})^K\longrightarrow0
+\qquad(K\to\infty).
+\]
+Consequently $P^{\otimes n}\{\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|=1\}=1$
+for every $n\geq1$. Despite compactness of $\Theta$ and uniform boundedness
+of $m$, continuity in $\theta$ fails at $\theta=0$, and the ULLN fails.
+\end{example}
+
+\begin{example}[A bounded $1$-Lipschitz family on a non-compact set]
+\label{ex:asymptotic-ulln-noncompact-cosine}
+Let $P=\operatorname{Unif}[0,1]$, $\Theta=\R$, and
+$m(x,\theta)=\cos(\theta x)$. For all $x\in[0,1]$ and $\theta,\vartheta\in\R$,
+$|m(x,\theta)|\leq1$ and $|m(x,\theta)-m(x,\vartheta)|\leq|x|\,|\theta-\vartheta|
+\leq|\theta-\vartheta|$, so \eqref{eq:asymptotic-ulln-lipschitz} holds
+globally with $L(x)\equiv1$. By Proposition~\ref{prop:asymptotic-ulln-net-bound}
+and separability of $\R$, $\sup_{\theta\in\R}|M_n(\theta)-M(\theta)|$ is
+measurable, and Theorem~\ref{thm:asymptotic-ulln-lipschitz} yields the ULLN
+on every compact interval $[-T,T]$. Over all of $\R$, however,
+$M(\theta)=(\sin\theta)/\theta$ for $\theta\ne0$, so $|M(\theta)|\leq1/|\theta|$.
+Fix $n\geq1$, any record $(x_1,\dots,x_n)\in[0,1]^n$, any integer
+$Q\geq4$, and any $R>0$. For $k=0,1,\dots,Q^n$, let $u_k\in[0,1)^n$ have
+coordinates
+\[
+u_{k,j}=\frac{kRx_j}{2\pi}-\left\lfloor\frac{kRx_j}{2\pi}\right\rfloor,
+\qquad j=1,\dots,n.
+\]
+Partition $[0,1)^n$ into $Q^n$ half-open cubes of side $1/Q$. By the
+pigeonhole principle, there exist $0\leq k_1<k_2\leq Q^n$ with
+$|u_{k_2,j}-u_{k_1,j}|<1/Q$ for all $j=1,\dots,n$. Put
+$\theta=(k_2-k_1)R\geq R$. Then for each $j$, $\theta x_j$ differs from an
+integer multiple of $2\pi$ by less than $2\pi/Q$, giving
+$\cos(\theta x_j)\geq\cos(2\pi/Q)$ and hence $M_n(\theta)\geq\cos(2\pi/Q)$.
+Since $|M(\theta)|\leq1/R$,
+\[
+\sup_{u\in\R}|M_n(u)-M(u)|\geq \cos(2\pi/Q)-\frac1R.
+\]
+Letting $Q\to\infty$ and $R\to\infty$ shows
+$\sup_{\theta\in\R}|M_n(\theta)-M(\theta)|\geq1$ for every record and every
+$n\geq1$. Compactness of $\Theta$ cannot be dropped even for uniformly
+bounded, uniformly $1$-Lipschitz families.
+\end{example}
+
+\begin{exercise}[An explicit Chebyshev rate on a compact interval]
+\label{exer:asymptotic-ulln-chebyshev-rate}
+Let $\Theta=[a,b]\subset\R$ with $b>a$, and assume
+\eqref{eq:asymptotic-ulln-lipschitz} holds with $\bar L=\mathbb E_P[L(X)]<\infty$,
+$\operatorname{Var}_P(L(X))\leq v_L<\infty$, and
+$\sup_{\theta\in[a,b]}\operatorname{Var}_P(m(X,\theta))\leq v<\infty$.
+Construct an explicit finite $\delta$-net of $[a,b]$ of cardinality at most
+$\lceil(b-a)/(2\delta)\rceil$. Combine
+Proposition~\ref{prop:asymptotic-ulln-finite} and
+\eqref{eq:asymptotic-ulln-net-bound} with Chebyshev's inequality to obtain
+an explicit $O(1/n)$ upper bound on
+$P^{\otimes n}\{\sup_{\theta\in[a,b]}|M_n(\theta)-M(\theta)|>\varepsilon\}$
+for each fixed $\varepsilon>0$.
+\end{exercise}
+
+\begin{exercise}[A uniform law under a H\"older condition]
+\label{exer:asymptotic-ulln-holder}
+Suppose $(\Theta,d)$ is a nonempty compact metric space and
+\eqref{eq:asymptotic-ulln-lipschitz} is weakened to
+$|m(x,\theta)-m(x,\vartheta)|\leq L(x)\,d(\theta,\vartheta)^\alpha$ for a
+fixed $\alpha\in(0,1]$ and an $\mathcal A$-measurable $P$-integrable
+$L:\mathsf X\to[0,\infty)$. Prove the corresponding net bound and deduce
+the ULLN under $P$ assuming $m(\cdot,\theta_0)$ is $P$-integrable for some
+$\theta_0\in\Theta$.
+\end{exercise}
+
+\begin{exercise}[Bernoulli log-likelihood on compact and open ranges]
+\label{exer:asymptotic-ulln-bernoulli-loglik}
+Let $X_1,\dots,X_n$ be iid from a law $P$ on $\{0,1\}$ with
+$p_0=P(\{1\})\in(0,1)$, and set
+$m(x,p)=x\log p+(1-x)\log(1-p)$. Fix $0<a<1/2$, find an explicit integrable
+Lipschitz bound on $\Theta=[a,1-a]$, and apply
+Theorem~\ref{thm:asymptotic-ulln-lipschitz}. On the open interval $(0,1)$,
+express $M_n(p)-M(p)$ in terms of $\bar X_n-p_0$ and show that
+$\sup_{p\in(0,1)}|M_n(p)-M(p)|=\infty$ on the event $\{\bar X_n\ne p_0\}$.
+\end{exercise}
+
+\begin{exercise}[Logistic loss under a first-moment condition]
+\label{exer:asymptotic-ulln-logistic-loss}
+Let $X=(Z,Y)\in\R^d\times\{-1,1\}$ have law $P$ with
+$\mathbb E_P[\|Z\|]<\infty$, and let
+$\Theta=\{\theta\in\R^d:\|\theta\|\leq R\}$ with Euclidean distance.
+For the logistic loss $m((z,y),\theta)=\log(1+e^{-y\theta^\top z})$, show
+that $|m((z,y),\theta)-m((z,y),\vartheta)|\leq\|z\|\,\|\theta-\vartheta\|$
+for all $\theta,\vartheta\in\R^d$. Deduce the ULLN on $\Theta$ and compare
+the moment condition with Example~\ref{ex:asymptotic-ulln-linear-quadratic}.
+\end{exercise}
+
+\begin{exercise}[Empirical Laplace transform without a moment assumption]
+\label{exer:asymptotic-ulln-laplace-transform}
+Let $P$ be any probability law on $[0,\infty)$ and set
+$m(x,\theta)=e^{-\theta x}$. Show that $L(x)=x$ yields the ULLN on $[0,b]$
+($b>0$) whenever $\mathbb E_P[X]<\infty$. For $0<a<b$, prove that
+$\sup_{x\geq0}xe^{-ax}=(ae)^{-1}$ and deduce that the ULLN holds on $[a,b]$
+with no moment assumption on $P$.
+\end{exercise}
+
+\begin{exercise}[An unbounded linear family on the real line]
+\label{exer:asymptotic-ulln-unbounded-linear}
+Take $P=N(0,1)$, $\Theta=\R$, and $m(x,\theta)=\theta x$. Verify that
+\eqref{eq:asymptotic-ulln-lipschitz} holds globally with $L(x)=|x|$, deduce
+the ULLN on every compact interval $[-R,R]$, and compute
+$P^{\otimes n}\{\sup_{\theta\in\R}|M_n(\theta)-M(\theta)|=\infty\}$ for
+every $n\geq1$.
+\end{exercise}
+
+\begin{exercise}[Convergence of the empirical minimum value]
+\label{exer:asymptotic-ulln-minimum-convergence}
+For real functions $f,g$ on a nonempty set $\Theta$ with
+$\sup_{\theta\in\Theta}|f(\theta)-g(\theta)|<\infty$ and finite infima,
+prove that
+\[
+\left|\inf_{\theta\in\Theta}f(\theta)-\inf_{\theta\in\Theta}g(\theta)\right|
+\leq\sup_{\theta\in\Theta}|f(\theta)-g(\theta)|.
+\]
+Under the hypotheses of Theorem~\ref{thm:asymptotic-ulln-lipschitz}, show
+that both $\min_{\theta\in\Theta}M_n(\theta)$ and
+$\min_{\theta\in\Theta}M(\theta)$ are attained and that
+$\min_{\theta\in\Theta}M_n(\theta)\xrightarrow{\mathbb P}\min_{\theta\in\Theta}M(\theta)$.
+\end{exercise}
+
+\begin{exercise}[Comparing uniformity over functions and over sampling laws]
+\label{exer:asymptotic-ulln-two-uniformities}
+For $p\in[0,1]$, let $P_p=\operatorname{Bernoulli}(p)$ and consider
+$m(x,\theta)=(\theta-x)^2$ on $\Theta=[0,1]$, with expectation
+$M_p(\theta)=\mathbb E_{P_p}[m(X,\theta)]$. Simplify $M_n(\theta)-M_p(\theta)$
+for $x\in\{0,1\}$ and prove both the ULLN at each fixed $p$ and the doubly
+uniform bound
+\[
+\sup_{p\in[0,1]}P_p^{\otimes n}\!\left\{
+\sup_{\theta\in[0,1]}|M_n(\theta)-M_p(\theta)|>\varepsilon
+\right\}\longrightarrow0
+\qquad\text{for every }\varepsilon>0.
+\]
+Contrast the quantifier positions here with
+Example~\ref{ex:asymptotic-consistency-bernoulli} and
+Example~\ref{ex:asymptotic-ulln-rademacher-counterexample}.
+\end{exercise}
+
 % BEGIN NOTATION INDEX
 \chapter*{Notation index}
 \label{chap:notation-index}
