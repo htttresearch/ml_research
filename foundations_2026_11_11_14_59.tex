@@ -14964,6 +14964,558 @@ $P_{\lambda_0}$ as the unique minimizer of $D(P\|P_\lambda)$ over
 $\lambda\in\Theta$.
 \end{exercise}
 
+\subsection{Asymptotic normality of regular M-estimators}
+\label{subsec:asymptotic-m-normality}
+
+For a matrix $A\in\R^{d\times d}$, write
+$\|A\|_{\mathrm{op}}:=\sup_{\|v\|=1}\|Av\|$ for its Euclidean operator
+norm and $\|A\|_{\mathrm{F}}:=\bigl(\sum_{j,\ell=1}^d A_{j\ell}^2\bigr)^{1/2}$
+for its Frobenius norm. By Cauchy--Schwarz,
+$|A_{j\ell}|\leq\|A\|_{\mathrm{op}}\leq\|A\|_{\mathrm{F}}$ and
+$\|AB\|_{\mathrm{op}}\leq\|A\|_{\mathrm{op}}\|B\|_{\mathrm{op}}$. We say
+that random matrices $A_n$ converge in probability to $A_0$
+($A_n\xrightarrow{\mathbb P}A_0$) when
+$\|A_n-A_0\|_{\mathrm{F}}\xrightarrow{\mathbb P}0$ (equivalently, each
+entry converges in probability).
+
+\begin{proposition}[Invertibility and continuity of matrix inversion]
+\label{prop:asymptotic-matrix-inverse-limit}
+\indexnotation{\|A\|_{\mathrm{op}},\ \|A\|_{\mathrm{F}}}{Operator norm and Frobenius norm of a real matrix \(A\).}
+Let $A_n$ be $\mathcal A^{\otimes n}$-measurable random $d\times d$
+matrices and let $A_0\in\R^{d\times d}$ be invertible. Suppose
+$A_n\xrightarrow{\mathbb P}A_0$ under $P^{\otimes n}$. Put
+$G_n:=\{A_n\text{ is invertible}\}=\{\det A_n\ne0\}$ and define
+$A_n^\dagger:=A_n^{-1}$ on $G_n$ and $A_n^\dagger:=0$ on $G_n^c$. Then
+$G_n\in\mathcal A^{\otimes n}$, $P^{\otimes n}(G_n)\to1$, $A_n^\dagger$
+is $\mathcal A^{\otimes n}$-measurable, and
+$A_n^\dagger\xrightarrow{\mathbb P}A_0^{-1}$.
+\end{proposition}
+\begin{proof}
+Because the determinant is a polynomial in the entries and matrix
+inversion is continuous on $\{\det\ne0\}$, both $G_n$ and $A_n^\dagger$
+are measurable. Put $c:=\|A_0^{-1}\|_{\mathrm{op}}>0$. For every
+$v\in\R^d$, $\|v\|=\|A_0^{-1}A_0 v\|\leq c\|A_0 v\|$, so
+$\|A_0 v\|\geq c^{-1}\|v\|$. On the event
+$\{\|A_n-A_0\|_{\mathrm{op}}\leq(2c)^{-1}\}$, we therefore have
+\[
+\|A_n v\|
+\geq\|A_0 v\|-\|A_n-A_0\|_{\mathrm{op}}\|v\|
+\geq\frac{1}{2c}\|v\|
+\qquad\text{for all }v\in\R^d.
+\]
+Hence $A_n$ has trivial kernel and is invertible (so this event is
+contained in $G_n$), and substituting $v=A_n^{-1}w$ yields
+$\|A_n^{-1}\|_{\mathrm{op}}\leq2c$. From
+$A_n^{-1}-A_0^{-1}=A_n^{-1}(A_0-A_n)A_0^{-1}$ we obtain
+\[
+\|A_n^\dagger-A_0^{-1}\|_{\mathrm{op}}
+\leq\|A_n^{-1}\|_{\mathrm{op}}\|A_n-A_0\|_{\mathrm{op}}\|A_0^{-1}\|_{\mathrm{op}}
+\leq 2c^2\|A_n-A_0\|_{\mathrm{op}}
+\leq 2c^2\|A_n-A_0\|_{\mathrm{F}}.
+\]
+Since $\|A_n-A_0\|_{\mathrm{op}}\leq\|A_n-A_0\|_{\mathrm{F}}\xrightarrow{\mathbb P}0$,
+both $P^{\otimes n}(G_n)\to1$ and
+$\|A_n^\dagger-A_0^{-1}\|_{\mathrm{F}}
+\leq\sqrt d\,\|A_n^\dagger-A_0^{-1}\|_{\mathrm{op}}\xrightarrow{\mathbb P}0$
+follow.
+\end{proof}
+
+Now fix a nonempty set $\Theta\subseteq\R^d$, a point $\theta_0$ in the
+interior of $\Theta$, and $r_0>0$ such that the closed Euclidean ball
+$\overline B(\theta_0,r_0):=\{\theta\in\R^d:\|\theta-\theta_0\|\leq r_0\}$
+is contained in $\Theta$. Let $m:\mathsf X\times\Theta\to\R$ satisfy
+that $x\mapsto m(x,\theta)$ is $\mathcal A$-measurable for every
+$\theta\in\Theta$ and $\theta\mapsto m(x,\theta)$ is twice continuously
+differentiable on an open neighborhood $U\subseteq\Theta$ of
+$\overline B(\theta_0,r_0)$ for every $x\in\mathsf X$. Denote its
+gradient and symmetric Hessian by
+\[
+\psi(x,\theta):=\nabla_\theta m(x,\theta)\in\R^d,
+\qquad
+H(x,\theta):=\nabla_\theta^2 m(x,\theta)\in\R^{d\times d},
+\]
+and set
+\[
+\Psi_n(\theta):=\frac1n\sum_{i=1}^n\psi(X_i,\theta),
+\qquad
+H_n(\theta):=\frac1n\sum_{i=1}^n H(X_i,\theta).
+\]
+For each fixed $\theta\in U$, every coordinate of $\psi(x,\theta)$ and
+every entry of $H(x,\theta)$ is $\mathcal A$-measurable as a pointwise
+limit of difference quotients along steps $1/k$.
+
+\begin{theorem}[Asymptotic normality of regular M-estimators]
+\label{thm:asymptotic-m-normality}
+\indexnotation{\psi(x,\theta),\ H(x,\theta)}{Parameter gradient and Hessian of \(m(x,\theta)\).}
+\indexnotation{H_0,\ V_0}{Population Hessian and gradient covariance at \(\theta_0\).}
+In the setting above, assume:
+\begin{enumerate}
+\item \emph{Centered gradient:} $\mathbb E_P[\|\psi(X,\theta_0)\|^2]<\infty$
+and $\mathbb E_P[\psi(X,\theta_0)]=0$. Put
+\[
+V_0:=\mathbb E_P\bigl[\psi(X,\theta_0)\psi(X,\theta_0)^\top\bigr].
+\]
+\item \emph{Hessian envelope and invertibility:} there exists an
+$\mathcal A$-measurable $P$-integrable function $G_H:\mathsf X\to[0,\infty)$
+such that $\|H(x,\theta)\|_{\mathrm{op}}\leq G_H(x)$ for all
+$x\in\mathsf X$ and $\theta\in\overline B(\theta_0,r_0)$, and
+$H_0:=\mathbb E_P[H(X,\theta_0)]$ is invertible.
+\item \emph{Consistency and score equation:} $(\widehat\theta_n)$ is a
+sequence of $\mathcal B(\Theta)$-measurable maps with
+$\widehat\theta_n\xrightarrow{\mathbb P}\theta_0$ under $P^{\otimes n}$,
+and there exist events $E_n\in\mathcal A^{\otimes n}$ with
+$E_n\subseteq\{\widehat\theta_n\in\overline B(\theta_0,r_0)\}$ and
+$P^{\otimes n}(E_n)\to1$ such that
+\begin{equation}
+S_n:=\sqrt n\,\Psi_n(\widehat\theta_n)\mathbf 1_{E_n}
+\xrightarrow{\mathbb P}0.
+\label{eq:asymptotic-score-equation}
+\end{equation}
+\end{enumerate}
+Then the remainder
+$R_n:=\sqrt n(\widehat\theta_n-\theta_0)+H_0^{-1}\sqrt n\,\Psi_n(\theta_0)$
+satisfies $R_n\xrightarrow{\mathbb P}0$, and
+\begin{equation}
+\sqrt n(\widehat\theta_n-\theta_0)
+\Rightarrow N\!\left(0,\,H_0^{-1}V_0H_0^{-1}\right)
+\qquad\text{under }P^{\otimes n}.
+\label{eq:asymptotic-sandwich}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $H(\theta):=\mathbb E_P[H(X,\theta)]$ for
+$\theta\in\overline B(\theta_0,r_0)$. Since
+$|H_{j\ell}(x,\theta)|\leq\|H(x,\theta)\|_{\mathrm{op}}\leq G_H(x)$
+and $\theta\mapsto H_{j\ell}(x,\theta)$ is continuous on the compact
+ball $\overline B(\theta_0,r_0)$, applying
+Theorem~\ref{thm:asymptotic-ulln-continuous} and
+Proposition~\ref{prop:asymptotic-ulln-oscillation} to each of the $d^2$
+entries shows that $H(\theta)$ is continuous on $\overline B(\theta_0,r_0)$
+and that
+$U_n:=\sup_{u\in\overline B(\theta_0,r_0)}\|H_n(u)-H(u)\|_{\mathrm{F}}$
+is $\mathcal A^{\otimes n}$-measurable with $U_n\xrightarrow{\mathbb P}0$.
+
+Define $\bar H_n:\mathsf X^n\times\Theta\to\R^{d\times d}$ by
+\[
+\bar H_n(\theta):=\int_0^1 H_n\bigl(\theta_0+t(\theta-\theta_0)\bigr)\,dt
+\quad\text{for }\theta\in\overline B(\theta_0,r_0),
+\]
+and $\bar H_n(\theta):=H_0$ otherwise. On $\overline B(\theta_0,r_0)$,
+each entry of $\bar H_n$ is continuous in $\theta$ and measurable in the
+sample (as a limit of Riemann sums), so
+$A_n:=\bar H_n(\widehat\theta_n)$ is $\mathcal A^{\otimes n}$-measurable.
+We claim that $A_n\xrightarrow{\mathbb P}H_0$. Fix $\varepsilon>0$. By
+continuity of $H$ at $\theta_0$, choose $r\in(0,r_0]$ such that
+$\|H(u)-H_0\|_{\mathrm{F}}\leq\varepsilon/2$ for all
+$u\in\overline B(\theta_0,r)$. Whenever $\|\widehat\theta_n-\theta_0\|\leq r$,
+every point $u_t=\theta_0+t(\widehat\theta_n-\theta_0)$ ($t\in[0,1]$)
+lies in $\overline B(\theta_0,r)$, so
+\begin{align*}
+\|A_n-H_0\|_{\mathrm{F}}
+&\leq\int_0^1\|H_n(u_t)-H_0\|_{\mathrm{F}}\,dt \\
+&\leq\int_0^1\bigl(\|H_n(u_t)-H(u_t)\|_{\mathrm{F}}
++\|H(u_t)-H_0\|_{\mathrm{F}}\bigr)\,dt
+\leq U_n+\frac{\varepsilon}{2}.
+\end{align*}
+Hence
+\[
+P^{\otimes n}(\|A_n-H_0\|_{\mathrm{F}}>\varepsilon)
+\leq P^{\otimes n}(\|\widehat\theta_n-\theta_0\|>r)
++P^{\otimes n}\!\left(U_n>\frac{\varepsilon}{2}\right)\longrightarrow0,
+\]
+proving $A_n\xrightarrow{\mathbb P}H_0$.
+
+By the fundamental theorem of calculus applied to
+$t\mapsto\Psi_n(\theta_0+t(\theta-\theta_0))$, we have
+$\Psi_n(\theta)-\Psi_n(\theta_0)=\bar H_n(\theta)(\theta-\theta_0)$ for
+all $\theta\in\overline B(\theta_0,r_0)$. Multiplying by $\sqrt n$ on
+$E_n$ gives
+\[
+A_n\sqrt n(\widehat\theta_n-\theta_0)=-\sqrt n\,\Psi_n(\theta_0)+S_n.
+\]
+Let $G_n=\{A_n\text{ is invertible}\}$ and $A_n^\dagger=A_n^{-1}\mathbf 1_{G_n}$
+as in Proposition~\ref{prop:asymptotic-matrix-inverse-limit}, so
+$P^{\otimes n}(G_n)\to1$ and $A_n^\dagger\xrightarrow{\mathbb P}H_0^{-1}$.
+On $E_n\cap G_n$, solving for $\sqrt n(\widehat\theta_n-\theta_0)$ yields
+\[
+R_n
+=\sqrt n(\widehat\theta_n-\theta_0)+H_0^{-1}\sqrt n\,\Psi_n(\theta_0)
+=-(A_n^\dagger-H_0^{-1})\sqrt n\,\Psi_n(\theta_0)+A_n^\dagger S_n,
+\]
+and therefore
+\[
+\|R_n\|
+\leq\|A_n^\dagger-H_0^{-1}\|_{\mathrm{op}}\,\|\sqrt n\,\Psi_n(\theta_0)\|
++\|A_n^\dagger\|_{\mathrm{op}}\,\|S_n\|.
+\]
+By the finite-dimensional iid central limit theorem,
+$\sqrt n\,\Psi_n(\theta_0)\Rightarrow Z\sim N(0,V_0)$, so
+$\|\sqrt n\,\Psi_n(\theta_0)\|$ is bounded in probability by
+Proposition~\ref{prop:asymptotic-delta-tightness}. Likewise
+$\|A_n^\dagger\|_{\mathrm{op}}\leq\|H_0^{-1}\|_{\mathrm{op}}
++\|A_n^\dagger-H_0^{-1}\|_{\mathrm{op}}$ is bounded in probability.
+Since $\|A_n^\dagger-H_0^{-1}\|_{\mathrm{op}}\xrightarrow{\mathbb P}0$
+and $\|S_n\|\xrightarrow{\mathbb P}0$,
+Proposition~\ref{prop:asymptotic-delta-tightness} implies that both
+terms in the bound for $\|R_n\|$ converge to zero in probability. As
+$P^{\otimes n}((E_n\cap G_n)^c)\to0$, we obtain
+$R_n\xrightarrow{\mathbb P}0$.
+
+Finally, symmetry of each $H(x,\theta_0)$ implies symmetry of $H_0$,
+so $(-H_0^{-1})V_0(-H_0^{-1})^\top=H_0^{-1}V_0H_0^{-1}$. Continuity of
+linear maps gives
+$-H_0^{-1}\sqrt n\,\Psi_n(\theta_0)\Rightarrow N(0,H_0^{-1}V_0H_0^{-1})$.
+Applying Slutsky's theorem to
+$\sqrt n(\widehat\theta_n-\theta_0)=-H_0^{-1}\sqrt n\,\Psi_n(\theta_0)+R_n$
+yields \eqref{eq:asymptotic-sandwich}.
+\end{proof}
+
+When $\widehat\theta_n$ is a local minimizer (or maximizer) of $M_n$ on
+the open ball $B(\theta_0,r_0)$ and $\widehat\theta_n\xrightarrow{\mathbb P}\theta_0$,
+the event $E_n=\{\widehat\theta_n\in B(\theta_0,r_0)\}$ automatically
+satisfies $P^{\otimes n}(E_n)\to1$ and $\Psi_n(\widehat\theta_n)=0$ on
+$E_n$, so \eqref{eq:asymptotic-score-equation} holds with $S_n=0$. The
+matrix $H_0^{-1}V_0H_0^{-1}$ is called the \emph{sandwich covariance}.
+
+For a family of densities $(f_\theta)_{\theta\in\Theta}$ relative to a
+common $\sigma$-finite measure $\mu$ on $(\mathsf X,\mathcal A)$ with
+$\theta\in\Theta\subseteq\R^d$, when $f_\theta(x)>0$ and
+$\theta\mapsto f_\theta(x)$ is differentiable at $\theta_0$, the
+\emph{score vector} and \emph{Fisher information matrix} at $\theta_0$
+are
+\[
+s_{\theta_0}(x):=\nabla_\theta\log f_{\theta_0}(x)\in\R^d,
+\qquad
+I(\theta_0):=\mathbb E_{\theta_0}\bigl[s_{\theta_0}(X)s_{\theta_0}(X)^\top\bigr]\in\R^{d\times d},
+\]
+generalizing Definition~\ref{def:fisher-score-information} from $d=1$ to
+$\R^d$.
+
+\begin{proposition}[Asymptotic normality of regular MLEs]
+\label{prop:asymptotic-mle-normality}
+Let $(P_\theta)_{\theta\in\Theta}$ have densities $f_\theta$ relative to
+a common $\sigma$-finite measure $\mu$, with $\theta_0$ in the interior
+of $\Theta\subseteq\R^d$ and $\overline B(\theta_0,r_0)\subseteq\Theta$.
+Assume:
+\begin{enumerate}
+\item \emph{Common support and smoothness:} there exists
+$\mathsf X_0\in\mathcal A$ such that for all
+$\theta\in\overline B(\theta_0,r_0)$, $P_\theta(\mathsf X_0)=1$, and
+for every $x\in\mathsf X_0$, $f_\theta(x)>0$ and
+$\theta\mapsto f_\theta(x)$ is twice continuously differentiable on an
+open neighborhood $U\subseteq\Theta$ of $\overline B(\theta_0,r_0)$.
+\item \emph{Dominated density derivatives:} there exist
+$\mu$-integrable functions $h_1,h_2:\mathsf X\to[0,\infty)$ such that
+$\|\nabla_\theta f_\theta(x)\|\leq h_1(x)$ and
+$\|\nabla_\theta^2 f_\theta(x)\|_{\mathrm{op}}\leq h_2(x)$ for all
+$x\in\mathsf X_0$ and $\theta\in\overline B(\theta_0,r_0)$.
+\item \emph{Information matrix:} $\mathbb E_{\theta_0}[\|s_{\theta_0}(X)\|^2]<\infty$
+and $I(\theta_0)$ is invertible (hence positive definite).
+\item \emph{Log-Hessian envelope:} there exists an
+$\mathcal A$-measurable $P_{\theta_0}$-integrable function
+$G_H:\mathsf X\to[0,\infty)$ such that
+$\|\nabla_\theta^2\log f_\theta(x)\|_{\mathrm{op}}\leq G_H(x)$ for all
+$x\in\mathsf X_0$ and $\theta\in\overline B(\theta_0,r_0)$.
+\item \emph{Consistent score solution:} $(\widehat\theta_n)$ are
+$\mathcal B(\Theta)$-measurable maps with
+$\widehat\theta_n\xrightarrow{\mathbb P}\theta_0$ under
+$P_{\theta_0}^{\otimes n}$ satisfying
+$\sqrt n\,\nabla_\theta\ell_n(\widehat\theta_n)\mathbf 1_{E_n}\xrightarrow{\mathbb P}0$
+on measurable events $E_n\subseteq\mathsf X_0^n\cap\{\widehat\theta_n\in\overline B(\theta_0,r_0)\}$
+such that $P_{\theta_0}^{\otimes n}(E_n)\to1$, where
+$\ell_n(\theta):=n^{-1}\sum_{i=1}^n\log f_\theta(X_i)$.
+\end{enumerate}
+Then, under $P_{\theta_0}^{\otimes n}$,
+$R_n:=\sqrt n(\widehat\theta_n-\theta_0)-I(\theta_0)^{-1}n^{-1/2}\sum_{i=1}^n s_{\theta_0}(X_i)
+\xrightarrow{\mathbb P}0$ and
+\begin{equation}
+\sqrt n(\widehat\theta_n-\theta_0)
+\Rightarrow N\!\left(0,\,I(\theta_0)^{-1}\right).
+\label{eq:asymptotic-mle-normal}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $\widetilde m(x,\theta):=-\log f_\theta(x)\,\mathbf 1_{\mathsf X_0}(x)$.
+For every $x\in\mathsf X$, $\theta\mapsto\widetilde m(x,\theta)$ is
+twice continuously differentiable on $U$, and on $\mathsf X_0$ we have
+$\psi(x,\theta)=-s_\theta(x)$ and
+$H(x,\theta)=-\nabla_\theta^2\log f_\theta(x)$. Note that
+$\|H(x,\theta)\|_{\mathrm{op}}\leq G_H(x)\mathbf 1_{\mathsf X_0}(x)$ on
+$\overline B(\theta_0,r_0)$.
+
+On $\mathsf X_0$, $\nabla_\theta f_\theta=s_\theta f_\theta$ and
+\[
+\partial_{\theta_j\theta_\ell}\log f_\theta
+=\frac{\partial_{\theta_j\theta_\ell}f_\theta}{f_\theta}
+-s_{\theta,j}s_{\theta,\ell}.
+\]
+Because $\int_{\mathsf X_0}f_\theta\,d\mu=1$ for all
+$\theta\in\overline B(\theta_0,r_0)$ and the first and second partial
+derivatives of $f_\theta$ are dominated by $h_1$ and $h_2$ (respectively),
+the mean value theorem and dominated convergence justify differentiating
+under the integral sign twice at $\theta_0$ (as in
+Propositions~\ref{prop:score-differentiate-expectation}
+and~\ref{prop:fisher-expected-curvature}):
+\[
+\mathbb E_{\theta_0}[s_{\theta_0}(X)]
+=\int_{\mathsf X_0}\nabla_\theta f_{\theta_0}\,d\mu=0,
+\qquad
+\int_{\mathsf X_0}\nabla_\theta^2 f_{\theta_0}\,d\mu=0.
+\]
+Hence $\mathbb E_{\theta_0}[\psi(X,\theta_0)]=0$,
+$V_0=\mathbb E_{\theta_0}[s_{\theta_0}(X)s_{\theta_0}(X)^\top]=I(\theta_0)$,
+and integrating the identity for $-\partial_{\theta_j\theta_\ell}\log f_{\theta_0}$
+against $P_{\theta_0}$ (the first term is $P_{\theta_0}$-integrable by
+$h_2$, the second by $\mathbb E_{\theta_0}[\|s_{\theta_0}(X)\|^2]<\infty$)
+gives
+\[
+H_0=-\mathbb E_{\theta_0}[\nabla_\theta^2\log f_{\theta_0}(X)]
+=I(\theta_0).
+\]
+In particular $H_0$ is invertible, and since $E_n\subseteq\mathsf X_0^n$,
+the empirical gradient of $\widetilde m$ equals $-\nabla_\theta\ell_n$
+on $E_n$. Theorem~\ref{thm:asymptotic-m-normality} applies verbatim:
+$-H_0^{-1}\sqrt n\,\Psi_n(\theta_0)=I(\theta_0)^{-1}n^{-1/2}\sum_{i=1}^n s_{\theta_0}(X_i)$,
+and $H_0^{-1}V_0H_0^{-1}=I(\theta_0)^{-1}$, yielding
+\eqref{eq:asymptotic-mle-normal}.
+\end{proof}
+
+\begin{example}[Asymptotic normality of least squares]
+\label{ex:asymptotic-m-normal-ols}
+Continue Example~\ref{ex:asymptotic-m-linear-least-squares} with the
+loss $m((z,y),\theta)=(y-\theta^\top z)^2$, assuming
+$\mathbb E_P[\|Z\|^4]<\infty$, $\mathbb E_P[Y^4]<\infty$,
+$\Sigma=\mathbb E_P[ZZ^\top]$ positive definite, and $\theta_0=\Sigma^{-1}\mathbb E_P[ZY]$ in the interior of
+$\Theta=\{\theta\in\R^d:\|\theta\|\leq R\}$. Here
+$\psi((z,y),\theta)=-2z(y-\theta^\top z)$ and
+$H((z,y),\theta)=2zz^\top$ (independent of $\theta$). We have
+$\mathbb E_P[\psi((Z,Y),\theta_0)]=-2\mathbb E_P[Z(Y-\theta_0^\top Z)]=0$,
+and
+\[
+\|\psi((z,y),\theta_0)\|^2
+=4(y-\theta_0^\top z)^2\|z\|^2
+\leq 8y^2\|z\|^2+8\|\theta_0\|^2\|z\|^4,
+\]
+which is $P$-integrable by Cauchy--Schwarz since
+$\mathbb E_P[Y^2\|Z\|^2]\leq(\mathbb E_P[Y^4]\mathbb E_P[\|Z\|^4])^{1/2}<\infty$.
+Also $\|H((z,y),\theta)\|_{\mathrm{op}}=2\|z\|^2$ is $P$-integrable,
+and $H_0=2\Sigma$ is invertible. Put
+$\Omega_0:=\mathbb E_P[(Y-\theta_0^\top Z)^2 ZZ^\top]$, so
+$V_0=4\Omega_0$. By Theorem~\ref{thm:asymptotic-m-normality},
+\[
+\sqrt n(\widehat\theta_n-\theta_0)
+\Rightarrow N\!\left(0,\,\Sigma^{-1}\Omega_0\Sigma^{-1}\right).
+\]
+If $\mathbb E_P[(Y-\theta_0^\top Z)^2\mid Z]=\sigma^2$ almost surely,
+then $\Omega_0=\sigma^2\Sigma$ and the limiting covariance simplifies to
+$\sigma^2\Sigma^{-1}$; under heteroscedasticity, the full sandwich
+matrix $\Sigma^{-1}\Omega_0\Sigma^{-1}$ is required.
+\end{example}
+
+\begin{example}[Normal location--scale MLE]
+\label{ex:asymptotic-m-normal-mle-asymptotics}
+Continue Example~\ref{ex:asymptotic-m-normal-mle} for iid
+$N(\mu_0,\sigma_0^2)$ observations, assuming $\theta_0=(\mu_0,\sigma_0)$
+lies in the interior of $\Theta=[-A,A]\times[\sigma_-,\sigma_+]$ with
+$0<\sigma_-<\sigma_+<\infty$. Pick $r_0>0$ with
+$\overline B(\theta_0,r_0)\subset(-A,A)\times(\sigma_-,\sigma_+)$. For
+$(\mu,\sigma)\in\overline B(\theta_0,r_0)$ and $x\in\R$,
+$|x-\mu|\leq|x|+A$ and $|x-\mu|\geq(|x|-A)_+:=\max\{|x|-A,0\}$, so
+\[
+f_{\mu,\sigma}(x)
+\leq(2\pi\sigma_-^2)^{-1/2}
+\exp\!\left(-\frac{((|x|-A)_+)^2}{2\sigma_+^2}\right).
+\]
+The score $s_{\mu,\sigma}(x)=((x-\mu)/\sigma^2,\ -\sigma^{-1}+(x-\mu)^2/\sigma^3)^\top$
+and the Hessian entries $\partial_{\mu\mu}\log f=-\sigma^{-2}$,
+$\partial_{\mu\sigma}\log f=-2(x-\mu)/\sigma^3$, and
+$\partial_{\sigma\sigma}\log f=\sigma^{-2}-3(x-\mu)^2/\sigma^4$ are
+bounded in norm on $\overline B(\theta_0,r_0)$ by polynomials in $|x|$
+of degree at most $2$. Thus $\|\nabla_\theta^2\log f_{\mu,\sigma}(x)\|_{\mathrm{op}}$
+has a quadratic $P_{\theta_0}$-integrable envelope $G_H(x)$, while
+$\|\nabla_\theta f_{\mu,\sigma}\|=f_{\mu,\sigma}\|s_{\mu,\sigma}\|$
+and $\|\nabla_\theta^2 f_{\mu,\sigma}\|_{\mathrm{op}}\leq
+f_{\mu,\sigma}(\|\nabla_\theta^2\log f_{\mu,\sigma}\|_{\mathrm{op}}
++\|s_{\mu,\sigma}\|^2)$ are dominated by polynomials in $|x|$ times
+$\exp\{-((|x|-A)_+)^2/(2\sigma_+^2)\}$, which are Lebesgue integrable.
+
+Writing $Z=(X-\mu_0)/\sigma_0\sim N(0,1)$, we have
+$s_{\theta_0}(X)=(\sigma_0^{-1}Z,\ \sigma_0^{-1}(Z^2-1))^\top$. Since
+$\mathbb E[Z^2]=1$, $\mathbb E[Z(Z^2-1)]=0$, and
+$\mathbb E[(Z^2-1)^2]=2$, the Fisher information matrix is
+$I(\theta_0)=\operatorname{diag}(\sigma_0^{-2},2\sigma_0^{-2})$.
+Proposition~\ref{prop:asymptotic-mle-normality} therefore gives
+\[
+\sqrt n\begin{pmatrix}\widehat\mu_n-\mu_0\\ \widehat\sigma_n-\sigma_0\end{pmatrix}
+\Rightarrow N\!\left(0,\,\begin{pmatrix}\sigma_0^2&0\\0&\sigma_0^2/2\end{pmatrix}\right),
+\]
+matching Example~\ref{ex:asymptotic-delta-normal-standard-deviation}.
+\end{example}
+
+\begin{example}[Exponential MLE under correct and incorrect specification]
+\label{ex:asymptotic-m-normal-exponential}
+Continue Exercise~\ref{exer:asymptotic-m-exponential-mle-misspecified}
+with $m(x,\lambda)=\lambda x-\log\lambda$ on $\Theta=[1/b,1/a]$
+($0<a<b<\infty$), assuming $\mu=\mathbb E_P[X]\in(a,b)$ and
+$\sigma^2=\operatorname{Var}_P(X)<\infty$. Here
+$\lambda_0=1/\mu$ lies in the interior of $\Theta$,
+$\psi(x,\lambda)=x-\lambda^{-1}$, and $H(x,\lambda)=\lambda^{-2}$
+(independent of $x$ and bounded by $b^2$ on $\Theta$). We have
+$\mathbb E_P[\psi(X,\lambda_0)]=0$, $V_0=\sigma^2$, and
+$H_0=\lambda_0^{-2}=\mu^2>0$. By Theorem~\ref{thm:asymptotic-m-normality},
+the clipped MLE $\widehat\lambda_n$ satisfies
+\[
+\sqrt n(\widehat\lambda_n-\lambda_0)
+\Rightarrow N\!\left(0,\,\frac{\sigma^2}{\mu^4}\right).
+\]
+When $P=\operatorname{Exp}(\lambda_0)$, we have $\sigma^2=\mu^2=\lambda_0^{-2}$,
+so the sandwich variance equals $\lambda_0^2=I(\lambda_0)^{-1}$. Under
+misspecification (for instance, a law with $\sigma^2=2\mu^2$), the
+asymptotic variance is $\sigma^2/\mu^4=(\sigma^2/\mu^2)I(\lambda_0)^{-1}$,
+so using the inverse Fisher information alone misstates the asymptotic
+variance by the factor $\sigma^2/\mu^2$.
+\end{example}
+
+\begin{example}[Asymptotic normality of logistic regression]
+\label{ex:asymptotic-m-normal-logistic}
+Continue Example~\ref{ex:asymptotic-m-logistic-regression} with
+$P=P_{\theta_0}$, assuming $\theta_0$ lies in the interior of
+$\Theta=\{\theta\in\R^d:\|\theta\|\leq R\}$ and
+$\mathbb E_P[\|Z\|^2]<\infty$. Recall
+$f_\theta(z,y)=\sigma(y\theta^\top z)$ relative to
+$\mu=P_Z\otimes(\delta_{-1}+\delta_1)$, with $\sigma(u)=(1+e^{-u})^{-1}$,
+$\sigma(-u)=1-\sigma(u)$, and $\sigma'(u)=\sigma(u)(1-\sigma(u))\in(0,1/4]$.
+Hence
+\[
+s_\theta(z,y)=y\bigl(1-\sigma(y\theta^\top z)\bigr)z,
+\qquad
+-\nabla_\theta^2\log f_\theta(z,y)
+=\sigma(y\theta^\top z)\bigl(1-\sigma(y\theta^\top z)\bigr)zz^\top.
+\]
+Since $0<\sigma(u)<1$ and $\sigma(u)(1-\sigma(u))\leq1/4$,
+we obtain $\|s_\theta(z,y)\|\leq\|z\|$ and
+\[
+\|\nabla_\theta^2\log f_\theta(z,y)\|_{\mathrm{op}}\leq\frac14\|z\|^2
+\]
+uniformly on $\Theta$. Because $0<f_\theta(z,y)<1$, the same bounds
+dominate $\|\nabla_\theta f_\theta\|=f_\theta\|s_\theta\|\leq\|z\|$
+and $\|\nabla_\theta^2 f_\theta\|_{\mathrm{op}}\leq\frac54\|z\|^2$,
+(which are $\mu$-integrable since
+$\int\|z\|^k\,d\mu=2\mathbb E_{P_Z}[\|Z\|^k]<\infty$ for $k=1,2$).
+At $\theta_0$, summing over $y\in\{-1,1\}$ gives
+\[
+I(\theta_0)
+=\mathbb E_{P_Z}\bigl[\sigma(\theta_0^\top Z)\bigl(1-\sigma(\theta_0^\top Z)\bigr)ZZ^\top\bigr].
+\]
+For any nonzero $v\in\R^d$,
+$v^\top I(\theta_0)v=\mathbb E_{P_Z}[\sigma(\theta_0^\top Z)(1-\sigma(\theta_0^\top Z))(v^\top Z)^2]>0$
+because $\sigma(u)(1-\sigma(u))>0$ everywhere and $P_Z(v^\top Z=0)<1$.
+Thus $I(\theta_0)$ is invertible, and
+Proposition~\ref{prop:asymptotic-mle-normality} yields
+$\sqrt n(\widehat\theta_n-\theta_0)\Rightarrow N(0,I(\theta_0)^{-1})$.
+\end{example}
+
+\begin{exercise}[Bernoulli MLE asymptotic normality]
+\label{exer:asymptotic-m-normality-bernoulli}
+Let $X_1,\dots,X_n$ be iid $\operatorname{Bernoulli}(p_0)$ with
+$p_0\in(0,1)$ and $\Theta=[a,1-a]$ containing $p_0$ in its interior.
+Verify all hypotheses of
+Proposition~\ref{prop:asymptotic-mle-normality} and deduce
+$\sqrt n(\widehat p_n-p_0)\Rightarrow N(0,p_0(1-p_0))$.
+\end{exercise}
+
+\begin{exercise}[Poisson MLE asymptotic normality]
+\label{exer:asymptotic-m-normality-poisson}
+For iid $\operatorname{Poisson}(\lambda_0)$ observations with
+$\lambda_0>0$, take $\Theta=[\lambda_-,\lambda_+]$ with
+$0<\lambda_-<\lambda_0<\lambda_+<\infty$. Verify the dominated
+derivative bounds $h_1,h_2$ with respect to counting measure on
+$\{0,1,2,\dots\}$ and the log-Hessian envelope $G_H$. Deduce
+$\sqrt n(\widehat\lambda_n-\lambda_0)\Rightarrow N(0,\lambda_0)$ for the
+MLE on $\Theta$.
+\end{exercise}
+
+\begin{exercise}[Asymptotic normality of Z-estimators]
+\label{exer:asymptotic-m-normality-z-estimator}
+Let $\psi:\mathsf X\times\Theta\to\R^d$ be a vector estimating function
+(not necessarily a gradient of a scalar criterion) that is continuously
+differentiable in $\theta$ on an open neighborhood of
+$\overline B(\theta_0,r_0)\subseteq\Theta$. Assume
+$\mathbb E_P[\psi(X,\theta_0)]=0$,
+$\mathbb E_P[\|\psi(X,\theta_0)\|^2]<\infty$,
+$\|D_\theta\psi(x,\theta)\|_{\mathrm{op}}\leq G_J(x)$ on
+$\overline B(\theta_0,r_0)$ for a $P$-integrable $G_J$, and
+$J_0:=\mathbb E_P[D_\theta\psi(X,\theta_0)]$ is invertible (not
+necessarily symmetric). Adapt the proof of
+Theorem~\ref{thm:asymptotic-m-normality} to show that any consistent
+sequence $\widehat\theta_n$ with
+$\sqrt n\,\Psi_n(\widehat\theta_n)\mathbf 1_{E_n}\xrightarrow{\mathbb P}0$
+satisfies
+$\sqrt n(\widehat\theta_n-\theta_0)\Rightarrow N(0,J_0^{-1}V_0(J_0^{-1})^\top)$.
+\end{exercise}
+
+\begin{exercise}[Consistent estimation of the sandwich covariance]
+\label{exer:asymptotic-m-normality-sandwich-consistency}
+Under the hypotheses of Theorem~\ref{thm:asymptotic-m-normality},
+assume additionally that there exists an $\mathcal A$-measurable
+$P$-integrable function $G_V:\mathsf X\to[0,\infty)$ such that
+$\|\psi(x,\theta)\|^2\leq G_V(x)$ for all $x\in\mathsf X$ and
+$\theta\in\overline B(\theta_0,r_0)$. Define
+$\widehat H_n:=H_n(\widehat\theta_n)$ and
+$\widehat V_n:=n^{-1}\sum_{i=1}^n\psi(X_i,\widehat\theta_n)\psi(X_i,\widehat\theta_n)^\top$
+on $\{\widehat\theta_n\in\overline B(\theta_0,r_0)\}$ (and zero
+otherwise). Using Theorem~\ref{thm:asymptotic-ulln-continuous} and
+Proposition~\ref{prop:asymptotic-matrix-inverse-limit}, prove that
+$\widehat H_n^\dagger\widehat V_n\widehat H_n^\dagger
+\xrightarrow{\mathbb P}H_0^{-1}V_0H_0^{-1}$.
+\end{exercise}
+
+\begin{exercise}[A parameter on the boundary]
+\label{exer:asymptotic-m-normality-boundary-failure}
+Let $X_1,\dots,X_n$ be iid $N(\mu_0,1)$ with $\mu_0$ constrained to
+$\Theta=[0,\infty)$. Show that the MLE is $\widehat\mu_n=\max\{0,\bar X_n\}$
+and that it is consistent for $\mu_0=0$. Verify which hypothesis of
+Proposition~\ref{prop:asymptotic-mle-normality} fails at $\mu_0=0$, and
+determine the exact law of $\sqrt n\widehat\mu_n$ under $P_0^{\otimes n}$.
+\end{exercise}
+
+\begin{exercise}[A singular population Hessian]
+\label{exer:asymptotic-m-normality-singular-hessian}
+Let $X_1,\dots,X_n$ be iid $N(0,1)$ and take
+$m(x,\theta)=\frac14\theta^4-\theta x$ on $\Theta=\R$. Show that
+$\theta_0=0$ uniquely minimizes $M(\theta)=\mathbb E_P[m(X,\theta)]$,
+that $\mathbb E_P[\psi(X,0)]=0$ and $\mathbb E_P[\psi(X,0)^2]=1$, while
+$H_0=0$. Find the exact minimizer $\widehat\theta_n$ of $M_n(\theta)$,
+prove that $\widehat\theta_n\xrightarrow{\mathbb P}0$, and find the
+exact limiting law of $n^{1/6}\widehat\theta_n$.
+\end{exercise}
+
+\begin{exercise}[Smooth pseudo-Huber location estimator]
+\label{exer:asymptotic-m-normality-pseudo-huber}
+Fix $c>0$ and $R>0$, and define the pseudo-Huber loss
+$\rho_c(u)=c^2\bigl(\sqrt{1+(u/c)^2}-1\bigr)$ on $\R$. Take
+$\Theta=[-R,R]$ and $m(x,\theta)=\rho_c(x-\theta)-\rho_c(x)$. Show that
+$\rho_c'(u)=u/\sqrt{1+(u/c)^2}$ and $\rho_c''(u)=(1+(u/c)^2)^{-3/2}$,
+and deduce that for any probability law $P$ on $\R$, $M(\theta)$ is
+strictly convex with a unique minimizer $\theta_0\in[-R,R]$. Assuming
+$\theta_0\in(-R,R)$, apply Theorem~\ref{thm:asymptotic-m-normality} to
+prove asymptotic normality of the M-estimator with no moment assumption
+on $P$, and give its asymptotic variance.
+\end{exercise}
+
+\begin{exercise}[Cauchy location MLE]
+\label{exer:asymptotic-m-normality-cauchy}
+Let $X_1,\dots,X_n$ be iid from the Cauchy location family with Lebesgue
+density $f_\theta(x)=\pi^{-1}(1+(x-\theta)^2)^{-1}$ and compact
+parameter space $\Theta=[-R,R]$ containing $\theta_0\in(-R,R)$. Verify
+explicitly that $|\partial_\theta\log f_\theta(x)|\leq1$ and
+$|\partial_\theta^2\log f_\theta(x)|\leq2$, construct integrable
+envelopes $h_1,h_2,G_H$, and compute
+$I(\theta_0)=\pi^{-1}\int_{-\infty}^\infty 4t^2(1+t^2)^{-3}\,dt=1/2$.
+Conclude that any consistent sequence of measurable MLEs satisfies
+$\sqrt n(\widehat\theta_n-\theta_0)\Rightarrow N(0,2)$.
+\end{exercise}
+
 % BEGIN NOTATION INDEX
 \chapter*{Notation index}
 \label{chap:notation-index}
