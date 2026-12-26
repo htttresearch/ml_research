@@ -250,19 +250,23 @@ The observation space remains $\R$ for every $\theta$, while
 $U_\theta((\theta,\infty))=0$.
 \end{example}
 
-\subsection{Indexed families and reparametrizations}
+\subsection{Parametrized statistical models and reparametrizations}
 \label{subsec:parametrizations}
 \indexnotation{\pi,\ h}{Parametrization map and bijective change of labels.}
 
-\begin{definition}[Parametrization]
+\begin{definition}[Parametrization and parametrized statistical model]
 \label{def:parametrization}
 \indexnotation{\Theta,\ \theta,\ P_\theta}{Parameter space, label, and its observation law.}
-A \emph{parametrization} of $\mathcal P$ is a surjection
+\indexnotation{(P_\theta)}{Parametrized statistical model (PSM).}
+A \emph{parametrization} of a statistical model $\mathcal P$ is a surjection
 \[
 \pi:\Theta\longrightarrow\mathcal P,\qquad \theta\longmapsto P_\theta,
 \]
 where $\Theta$ is a nonempty set, called the \emph{parameter space}.
-Thus $\mathcal P=\{P_\theta:\theta\in\Theta\}$.
+The indexed family $(P_\theta)_{\theta\in\Theta}$ is a
+\emph{parametrized statistical model} (PSM) with underlying model
+$\mathcal P=\{P_\theta:\theta\in\Theta\}$. We write $(P_\theta)$ with the
+range of the index understood from the parameter space.
 \end{definition}
 
 Injectivity, finite dimension, and measurable or topological structure on
@@ -271,9 +275,9 @@ parametrization $\Theta=\mathcal P$, $\pi(P)=P$.
 
 \begin{definition}[Reparametrization]
 \label{def:reparametrization}
-Let $(P_\theta)_{\theta\in\Theta}$ parametrize $\mathcal P$.
+Let $(P_\theta)$ be a PSM with parameter space $\Theta$.
 A \emph{reparametrization} is a bijection $h:\Lambda\to\Theta$ together with
-the indexed family
+the PSM $(\widetilde P_\lambda)$ given by
 \[
 \widetilde P_\lambda=P_{h(\lambda)},\qquad \lambda\in\Lambda.
 \]
@@ -288,23 +292,45 @@ This set may be empty.
 
 \begin{proposition}[Change of parameter]
 \label{prop:reparametrization}
-Every reparametrization represents the same model. Its inverse recovers the
-original indexed family, and compositions of reparametrizations are
-reparametrizations.
+Every reparametrization of a PSM $(P_\theta)$ preserves its underlying
+model. The inverse bijection recovers $(P_\theta)$, and successive
+reparametrizations compose.
 \end{proposition}
 \begin{proof}
-The parametrization map of the new family is $\widetilde\pi=\pi\circ h$, so
-$\widetilde\pi(\Lambda)=\pi(\Theta)=\mathcal P$. Also
+For a reparametrization with bijection $h:\Lambda\to\Theta$ and PSM
+$(\widetilde P_\lambda)$, surjectivity gives
+$\{\widetilde P_\lambda:\lambda\in\Lambda\}
+=\{P_\theta:\theta\in\Theta\}$. Also
 $\widetilde P_{h^{-1}(\theta)}=P_\theta$.
 If $g:\Gamma\to\Lambda$ is bijective, then
 $\widetilde P_{g(\gamma)}=P_{(h\circ g)(\gamma)}$ and $h\circ g$ is bijective.
 \end{proof}
 
-\begin{proposition}[Optimization over a parametrized model]
+\begin{remark}[The groupoid of parametrizations]
+The PSMs with underlying model $\mathcal P$ form a groupoid. An arrow
+$(\widetilde P_\lambda)\to(P_\theta)$ is a bijection $h:\Lambda\to\Theta$
+satisfying $\widetilde P_\lambda=P_{h(\lambda)}$ for each $\lambda$.
+Identities are identity maps, and arrows compose as functions.
+Proposition~\ref{prop:reparametrization} gives closure under composition
+and the inverse arrow $h^{-1}$.
+
+Identify each PSM with its surjection $\pi:\Theta\to\mathcal P$. In the
+slice category $\mathbf{Set}/\mathcal P$, let $\mathcal C$ be the full
+subcategory on the surjections onto $\mathcal P$. The groupoid above is the
+core of $\mathcal C$. The canonical parametrization
+$\operatorname{id}_{\mathcal P}$ is terminal in $\mathcal C$, with unique
+arrow from each $\pi$ given by $\pi$ itself. This arrow belongs to the
+groupoid exactly when $\pi$ is injective. For instance, the redundant
+Bernoulli parametrization of Example~\ref{ex:redundant-labels} has the
+automorphism $q\mapsto -q$ and lies in a different isomorphism class from the
+canonical parametrization.
+\end{remark}
+
+\begin{proposition}[Optimization over a parametrized statistical model]
 \label{prop:parametrized-optimization}
 \indexnotation{\argmax_{s\in S}f(s)}{Set of points attaining the supremum.}
-Let $\pi:\Theta\to\mathcal P$, $\pi(\theta)=P_\theta$, be a parametrization,
-and let $C:\mathcal P\to\overline{\R}$. Then
+Let $(P_\theta)$ be a PSM with underlying model $\mathcal P$, and let
+$C:\mathcal P\to\overline{\R}$. With $\pi(\theta)=P_\theta$, we have
 \begin{align}
 \sup_{\theta\in\Theta}C(P_\theta)
 &=\sup_{P\in\mathcal P}C(P), \label{eq:parametrized-supremum}\\
@@ -319,7 +345,7 @@ In particular, for a reparametrization $h:\Lambda\to\Theta$,
 \]
 \end{proposition}
 \begin{proof}
-Surjectivity gives
+Since $\mathcal P=\{P_\theta:\theta\in\Theta\}$,
 \[
 \{C(P_\theta):\theta\in\Theta\}=\{C(P):P\in\mathcal P\},
 \]
@@ -329,9 +355,9 @@ hence \eqref{eq:parametrized-supremum}. For $\theta\in\Theta$,
 \iff C(P_\theta)=\sup_{P\in\mathcal P}C(P)
 \iff P_\theta\in\argmax_{P\in\mathcal P}C(P),
 \]
-which proves \eqref{eq:parametrized-argmax}. For the last assertion, use
-$\widetilde\pi=\pi\circ h$ and
-$(\pi\circ h)^{-1}(A)=h^{-1}(\pi^{-1}(A))$ for $A\subseteq\mathcal P$.
+which proves \eqref{eq:parametrized-argmax}. The reparametrized criterion
+has the same supremum, so $\lambda$ is a maximizer exactly when
+$h(\lambda)$ maximizes the original criterion.
 \end{proof}
 
 \subsection{Worked parametrizations and exercises}
@@ -392,106 +418,225 @@ $\eta\to-\infty$ or $\eta\to+\infty$, respectively, but never attained.
 The endpoint maximizer was lost when the model was restricted.
 \end{example}
 
+\begin{example}[Categorical weights on a finite space]
+\label{ex:psm-finite-weights}
+Fix $n\geq2$. On $\{1,\ldots,n\}$ with all subsets measurable, the
+categorical PSM $(P_p)$ has parameter space $\Delta_n$ and
+$P_p(A)=\sum_{i\in A}p_i$. The uniform law has $p_i=1/n$ for every $i$.
+Alternatively, label each law by $r_i=np_i$. The new parameter space is
+$\{r\in[0,\infty)^n:\sum_i r_i=n\}$, and $h(r)=r/n$ is a bijection onto
+$\Delta_n$ with inverse $p\mapsto np$. In the new labels, the uniform law
+has $r_i=1$ for every $i$. For $n=1$, the sole label is $p=(1)$ and the
+sole law is the point mass at $1$.
+\end{example}
+
+\begin{example}[Geometric laws on a countable space]
+\label{ex:psm-geometric}
+On $\{0,1,2,\ldots\}$ with all subsets measurable, the PSM $(P_q)$ for
+$0<q<1$ has masses
+\[
+P_q(\{k\})=(1-q)q^k,\qquad k\geq0.
+\]
+They sum to one by the geometric series. The law with $q=1/2$ gives mass
+$2^{-(k+1)}$ to $k$. The label $\lambda=-\log q$ ranges over $(0,\infty)$.
+The bijection $h(\lambda)=e^{-\lambda}$ gives the reparametrization
+$\widetilde P_\lambda=P_{e^{-\lambda}}$.
+\end{example}
+
+\begin{example}[Uniform cubes parametrized by side length or volume]
+\label{ex:psm-uniform-cubes}
+For fixed $d\geq1$, take $\R^d$ with its Borel sets. The PSM $(U_a)$
+for $a>0$ has Lebesgue densities
+\[
+x\longmapsto a^{-d}\mathbf1_{[0,a]^d}(x).
+\]
+The label $a=1$ gives the uniform law on the unit cube, or the unit
+interval if $d=1$. Volume $v=a^d$ gives a reparametrization via
+$h(v)=v^{1/d}$ on $(0,\infty)$.
+\end{example}
+
+\begin{example}[Gaussian location and log scale]
+\label{ex:psm-gaussian-log-scale}
+Fix $d\geq1$. On $\R^d$ with its Borel sets, take the PSM
+$P_{\mu,\sigma}=N(\mu,\sigma^2 I_d)$ with $\mu\in\R^d$ and $\sigma>0$.
+Its Lebesgue density is
+\[
+x\longmapsto (2\pi\sigma^2)^{-d/2}
+\exp\!\left(-\frac{\|x-\mu\|^2}{2\sigma^2}\right).
+\]
+Using log scale $\eta=\log\sigma$ gives the bijection
+$h(\mu,\eta)=(\mu,e^\eta)$ from $\R^d\times\R$ onto the original
+parameter space. The standard Gaussian has labels $(0,1)$ in
+location and scale and $(0,0)$ in location and log scale.
+\end{example}
+
+\begin{example}[Finite strings with a random length]
+\label{ex:psm-finite-strings}
+Let $V$ be a finite nonempty alphabet of size $m$. On $V^*$ with all
+subsets measurable, the PSM $(P_q)$ for $0<q<1$ is obtained by drawing
+a length $k$ with probability $(1-q)q^k$ and then drawing uniformly from
+$V^k$. Each string $s$ of length $k$ has mass
+\[
+P_q(\{s\})=(1-q)q^k m^{-k}.
+\]
+The empty string has mass $1-q$. Using this mass as the label
+$r$ gives the reparametrization $\widetilde P_r=P_{1-r}$ for $0<r<1$.
+\end{example}
+
+\begin{example}[Independent token streams and log ratios]
+\label{ex:psm-token-streams}
+Let $V=\{v_1,\ldots,v_m\}$ with $m\geq2$. On $V^{\mathbb N}$ use the
+sigma algebra generated by prefix cylinders. For $p\in\Delta_m$ with
+all $p_i>0$, let $P_p$ be the countable product of the token law with
+masses $p_i$. Thus
+\[
+P_p\{\omega:\omega_1=v_{i_1},\ldots,\omega_k=v_{i_k}\}
+=\prod_{j=1}^k p_{i_j}.
+\]
+For $1\leq i<m$, use the labels $\eta_i=\log(p_i/p_m)$. The inverse
+change of labels is the bijection from $\R^{m-1}$ to the positive
+probability vectors given by
+\[
+h(\eta)=\frac{(e^{\eta_1},\ldots,e^{\eta_{m-1}},1)}
+                  {1+\sum_{i=1}^{m-1}e^{\eta_i}}.
+\]
+The label $\eta=0$ gives independent uniform tokens, including
+successive fair tosses when $V=\{0,1\}$.
+\end{example}
+
 \subsection{Exercises}
 \label{subsec:worked-examples-1-1}
 
-\begin{practiceexercise}[A die roll and an event]
+\begin{practiceexercise}[The probability of rolling a four as a parameter]
 \label{wex:die-record}
-On $\{1,\ldots,6\}$ with its power set and uniform law, distinguish record
-$4$ from the event of an even record. Compute the probability of that event.
+On $\{1,\ldots,6\}$, let $P_p$ give each even face mass $p/3$ and each
+odd face mass $(1-p)/3$, for $0\leq p\leq1$. Which $p$ gives the fair die?
+Under $P_p$, find the probabilities of rolling a four and of rolling an
+even number.
+Can the probability of rolling a four replace $p$ as a label for the PSM?
+Give its range and the inverse change of labels.
 \end{practiceexercise}
 
-\begin{practiceexercise}[Events on finite strings]
+\begin{practiceexercise}[Event probabilities as labels for a string model]
 \label{wex:prefix-event}
-Give $\varepsilon,a,ab$ masses $1/4,1/4,1/2$ on $\{a,b\}^*$. Find the
-probability of a string starting with $a$ and of a string of length at most
-one.
+On $\{a,b\}^*$, let $P_t$ give $\varepsilon,a,ab$ masses $t/2,t/2,1-t$,
+respectively, for $0\leq t\leq1$. Consider the event that the string starts
+with $a$ and the event that its length is at most one. For each event,
+determine whether its probability can replace $t$ as the parameter, and
+give the range and inverse if it can.
 \end{practiceexercise}
 
-\begin{practiceexercise}[An unordered pair as a record]
+\begin{practiceexercise}[A parametrized law for a sorted pair]
 \label{wex:unordered-pair-space}
-Draw two independent fair bits and report their values in increasing order.
-Specify the observation space and the mass of every record.
+Draw two independent bits, each with probability $p\in[0,1]$ of being
+one, and report the pair in nondecreasing order. Specify
+the observation space and the mass of each pair under $P_p$.
+Determine whether $r=P_p(\{(1,1)\})$ gives a reparametrization, and give
+its range and inverse if it does.
 \end{practiceexercise}
 
-\begin{practiceexercise}[Reporting a threshold crossing]
+\begin{practiceexercise}[The model induced by a threshold report]
 \label{wex:threshold-report-space}
-Let $U$ be uniform on $[0,1]$. Specify observation spaces and laws for the
-records $U$ and $\mathbf1_{\{U>3/4\}}$.
+For $a>0$, let $U_a$ have the uniform law on $[0,a]$ and let
+$Y_a=\mathbf1_{\{U_a>3/4\}}$. Specify the observation spaces and underlying
+models for reporting $U_a$ and for reporting $Y_a$. Find the endpoints
+$a$ that give $Y_a$ the law $\delta_0$. Determine whether using the success
+probability of $Y_a$ as its label is a reparametrization of
+$(\Law(Y_a))$ with $a>0$.
 \end{practiceexercise}
 
-\begin{practiceexercise}[Lengths as observable events]
+\begin{practiceexercise}[A string model with only length observable]
 \label{wex:length-classes}
-On $\{a,b\}^*$ compare $\delta_{ab}$ and $\delta_{ba}$ using first the sigma
-algebra of unions of length classes, then the power set. Decide in each case
-whether the laws differ.
+Let $P_s=\delta_s$ on $\{a,b\}^*$ for $s\in\{ab,ba\}$. Compare the
+underlying models when all subsets are measurable and when the measurable
+events are the unions of length classes. In each case, determine how
+many laws there are and whether the canonical parametrization is related
+to the two-label PSM by a bijective reparametrization.
 \end{practiceexercise}
 
-\begin{practiceexercise}[A record with two types of outcome]
+\begin{practiceexercise}[A sensor model with a missing outcome]
 \label{wex:sensor-status}
-A sensor reports missing with probability $1/5$ and otherwise gives a
-uniform reading on $[0,1]$. Specify a measurable observation space and
-compute the probability of missing or a reading at most $1/2$.
+A sensor reports missing with probability $p\in[0,1]$ and otherwise gives
+a uniform reading on $[0,1]$. Specify a common measurable observation space
+and the law $P_p$. Let $q$ be the probability of missing or a reading at
+most $1/2$. Find the range of $q$ and determine whether it gives a
+reparametrization.
 \end{practiceexercise}
 
-\begin{practiceexercise}[A restricted Bernoulli model]
+\begin{practiceexercise}[Rescaling a restricted Bernoulli parameter]
 \label{wex:restricted-bernoulli-model}
-Decide whether $\delta_0$ and $P_{1/2}$ belong to $\{P_p:0\le p\le1/3\}$.
-Justify your decisions using one observable event.
+Decide whether $\delta_0$ and $P_{1/2}$ belong to $\{P_p:0\leq p\leq1/3\}$,
+using one observable event. Find the range of $u=3p$, write the law at
+label $u$, and give the map from the new labels to the old ones.
 \end{practiceexercise}
 
-\begin{practiceexercise}[Comparing event probabilities]
+\begin{practiceexercise}[Which event probability can label the model?]
 \label{wex:event-categorical}
-Compare the categorical laws with vectors
+Let $P_0$ and $P_1$ be the categorical laws with vectors
 \[
 (1/8,1/8,1/4,1/2),\qquad (1/4,0,1/4,1/2).
 \]
-Compute both probabilities of $\{3,4\}$ and find an event on which the laws
-differ.
+For $0\leq t\leq1$, set $P_t=(1-t)P_0+tP_1$. Determine whether
+$P_t(\{3,4\})$ can replace $t$ as the parameter. Find a singleton whose
+probability does give a bijective change of labels and give the inverse.
 \end{practiceexercise}
 
 \begin{practiceexercise}[A simplex face]
 \label{wex:categorical-face}
-In the three-category model impose $P(\{3\})=0$. Parametrize the resulting
-family by one coordinate. Which point masses belong? Does the uniform law on
+In the three-category model impose $P(\{3\})=0$. Parametrize the
+resulting model by one coordinate and show that each law has exactly one
+label. Which point masses belong to this model? Does the uniform law on
 three categories belong?
 \end{practiceexercise}
 
-\begin{practiceexercise}[Mixing Bernoulli laws]
+\begin{practiceexercise}[Mixture weight or success probability]
 \label{wex:two-point-convex}
-Find the mass at one under $wP_{1/4}+(1-w)P_{3/4}$. Describe the model as
-$w$ varies over $[0,1]$.
+Find the mass at one under $wP_{1/4}+(1-w)P_{3/4}$ and describe the
+underlying model as $w$ varies over $[0,1]$. Decide whether the mass at
+one can replace $w$ as a label and, if so, give the inverse.
 \end{practiceexercise}
 
-\begin{practiceexercise}[A union of parameter ranges]
+\begin{practiceexercise}[Labels for a union of parameter ranges]
 \label{wex:model-union}
 Take the union of the Bernoulli submodels with $p\in[0,1/4]$ and
-$p\in[3/4,1]$. Does the union contain the equal mixture of $P_0$ and $P_1$?
-Identify that mixture.
+$p\in[3/4,1]$. Identify the equal mixture of $P_0$ and $P_1$ and decide
+whether it belongs to the union. Determine whether
+$r=|p-1/2|$ gives a reparametrization of the union. Can a bijection be
+obtained by including the sign of $p-1/2$ in the new label?
 \end{practiceexercise}
 
-\begin{practiceexercise}[Comparing two normal laws]
+\begin{practiceexercise}[A Gaussian location parameter from a tail probability]
 \label{wex:normal-mean-separation}
-Compare the probabilities of $(-\infty,0]$ under $N(0,1)$ and $N(1,1)$.
-Justify the strict comparison without numerical tables.
+For $P_\mu=N(\mu,1)$ with $\mu\in\R$, use
+$r=P_\mu((-\infty,0])$ as a proposed new label. Express $r$ in terms of
+the standard normal distribution function. Determine its range and give
+the bijection from the new labels back to $\mu$.
 \end{practiceexercise}
 
-\begin{practiceexercise}[Complementary and independent bits]
+\begin{practiceexercise}[A parameter for dependence between two bits]
 \label{wex:same-marginals-fixed-sum}
-Compare the marginals and the probability of a sum of one for $(Z,1-Z)$ with
-$Z$ a fair bit and for two independent fair bits.
+Let $Q$ be the law of $(Z,1-Z)$ for a fair bit $Z$, and let $R$ be the law
+of two independent fair bits. Set $P_w=wQ+(1-w)R$ for $0\leq w\leq1$.
+Determine whether either marginal of $P_w$ distinguishes the labels.
+Can the probability that the two bits sum to one replace $w$ as a
+parameter? Give its range and inverse if it can.
 \end{practiceexercise}
 
-\begin{practiceexercise}[A saturated measurement]
+\begin{practiceexercise}[The atom in a saturated measurement]
 \label{wex:saturated-uniform}
-For $U$ uniform on $[0,2]$, report $Y=\min(U,1)$. Compute $P(Y=1)$ and
-$P(Y\le t)$ for $0<t<1$. Identify the atom and the continuous part.
+Let $P_a$ be the law of $Y_a=\min(U_a,1)$, where $U_a$ is uniform on
+$[0,a]$ and $a>0$. Compute $P_a(\{1\})$ and $P_a([0,t])$ for $0<t<1$.
+Determine whether $P_a(\{1\})$ gives a bijective change of labels on
+$a>0$ and on the restricted range $a>1$. Does the full law determine
+$a$ on the original range?
 \end{practiceexercise}
 
-\begin{practiceexercise}[Two endpoint laws]
+\begin{practiceexercise}[Endpoint or median as a parameter]
 \label{wex:uniform-scale-separation}
-For $0<a<b$, compare $\operatorname{Unif}[0,a]$ and
-$\operatorname{Unif}[0,b]$ on $(a,b]$. Specify a common observation space.
+Specify a common observation space for the PSM
+$P_\theta=\operatorname{Unif}[0,\theta]$, $\theta>0$. For $0<a<b$,
+distinguish $P_a$ and $P_b$ using the event $(a,b]$. Find the median
+$m$ of $P_\theta$ and show that it gives a bijective change of labels.
 \end{practiceexercise}
 
 \begin{practiceexercise}[Signed labels for point masses]
