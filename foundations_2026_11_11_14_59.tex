@@ -15516,6 +15516,848 @@ Conclude that any consistent sequence of measurable MLEs satisfies
 $\sqrt n(\widehat\theta_n-\theta_0)\Rightarrow N(0,2)$.
 \end{exercise}
 
+\section{Likelihood-based asymptotic procedures and their failures}
+\label{sec:asymptotic-likelihood-procedures}
+
+\subsection{Wald, score, and likelihood ratio statistics}
+\label{subsec:asymptotic-lrt-wald-score}
+
+Continue the regular parametric setting of
+Proposition~\ref{prop:asymptotic-mle-normality}:
+$(P_\theta)_{\theta\in\Theta}$ has densities $f_\theta$ relative to a
+common $\sigma$-finite measure $\mu$ on $(\mathsf X,\mathcal A)$,
+$\theta_0$ lies in the interior of $\Theta\subseteq\R^d$ with
+$\overline B(\theta_0,r_0)\subseteq\Theta$, and hypotheses (1)--(5) of
+Proposition~\ref{prop:asymptotic-mle-normality} hold. On
+$\mathsf X_0^n$, write
+\[
+\ell_n(\theta):=\frac1n\sum_{i=1}^n\log f_\theta(X_i),
+\qquad
+\bar s_n(\theta):=\nabla_\theta\ell_n(\theta),
+\qquad
+J_n(\theta):=-\nabla_\theta^2\ell_n(\theta),
+\]
+extending all three by zero off $\mathsf X_0^n$ so that they are
+defined and $\mathcal A^{\otimes n}$-measurable everywhere on
+$\mathsf X^n$. We write $\chi^2_d$ for the chi-squared law with $d$
+degrees of freedom, namely the law of $\|Z\|^2$ for $Z\sim N(0,I_d)$.
+For testing $H_0:\theta=\theta_0$ against $H_1:\theta\ne\theta_0$, the
+three classical likelihood-based test statistics measure discrepancy
+from $\theta_0$ in parameter space, score space, and log-likelihood
+space.
+
+\begin{definition}[Wald, score, and likelihood ratio statistics]
+\label{def:asymptotic-likelihood-triad}
+\indexnotation{W_n,\ R_n,\ \Lambda_n}{Wald, score, and likelihood ratio statistics at \(\theta_0\).}
+Let $(\widehat\theta_n)$ be a sequence of $\mathcal B(\Theta)$-measurable
+estimators and let $(\widehat I_n)$ be a sequence of
+$\mathcal A^{\otimes n}$-measurable symmetric $d\times d$ matrices.
+The \emph{Wald}, \emph{Rao score}, and \emph{likelihood ratio}
+statistics at $\theta_0$ are
+\begin{align*}
+W_n(\theta_0)&:=n(\widehat\theta_n-\theta_0)^\top\widehat I_n(\widehat\theta_n-\theta_0),\\
+R_n(\theta_0)&:=n\,\bar s_n(\theta_0)^\top I(\theta_0)^{-1}\bar s_n(\theta_0),\\
+\Lambda_n(\theta_0)&:=2n\bigl(\ell_n(\widehat\theta_n)-\ell_n(\theta_0)\bigr)\mathbf 1_{\mathsf X_0^n}.
+\end{align*}
+\end{definition}
+
+When $\widehat I_n$ is chosen as a plug-in estimator of $I(\theta_0)$,
+two standard choices are the expected information $I(\widehat\theta_n)$
+and the observed information per observation
+$\widehat J_n:=J_n(\widehat\theta_n)\mathbf 1_{\{\widehat\theta_n\in\overline B(\theta_0,r_0)\}}$.
+Notice that $R_n(\theta_0)$ uses only $\theta_0$ and does not require
+computing $\widehat\theta_n$.
+
+\begin{theorem}[Asymptotic equivalence and Wilks' theorem]
+\label{thm:asymptotic-triad-wilks}
+Assume hypotheses (1)--(5) of
+Proposition~\ref{prop:asymptotic-mle-normality} hold at $\theta_0$, and
+let $(\widehat I_n)$ be any sequence of $\mathcal A^{\otimes n}$-measurable
+symmetric $d\times d$ matrices satisfying
+$\widehat I_n\xrightarrow{\mathbb P}I(\theta_0)$ under
+$P_{\theta_0}^{\otimes n}$. Then, under $P_{\theta_0}^{\otimes n}$:
+\begin{enumerate}
+\item The observed information estimator
+$\widehat J_n:=J_n(\widehat\theta_n)\mathbf 1_{\{\widehat\theta_n\in\overline B(\theta_0,r_0)\}}$
+satisfies $\widehat J_n\xrightarrow{\mathbb P}I(\theta_0)$.
+\item The three statistics are asymptotically equivalent:
+\[
+W_n(\theta_0)-R_n(\theta_0)\xrightarrow{\mathbb P}0
+\qquad\text{and}\qquad
+\Lambda_n(\theta_0)-R_n(\theta_0)\xrightarrow{\mathbb P}0.
+\]
+\item All three converge in distribution to $\chi^2_d$:
+\begin{equation}
+W_n(\theta_0)\Rightarrow\chi^2_d,\qquad
+R_n(\theta_0)\Rightarrow\chi^2_d,\qquad
+\Lambda_n(\theta_0)\Rightarrow\chi^2_d.
+\label{eq:asymptotic-triad-chisq}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $\widetilde m(x,\theta):=-\log f_\theta(x)\,\mathbf 1_{\mathsf X_0}(x)$
+and $H(x,\theta):=-\nabla_\theta^2\log f_\theta(x)\,\mathbf 1_{\mathsf X_0}(x)$
+on $\overline B(\theta_0,r_0)$. By hypothesis~(4) of
+Proposition~\ref{prop:asymptotic-mle-normality},
+$|H_{j\ell}(x,\theta)|\leq\|H(x,\theta)\|_{\mathrm{op}}\leq G_H(x)$
+with $G_H$ $P_{\theta_0}$-integrable, and $\theta\mapsto H(x,\theta)$ is
+continuous on the compact ball $\overline B(\theta_0,r_0)$ for every
+$x\in\mathsf X$. Set $J(u):=\mathbb E_{\theta_0}[H(X,u)]$. By
+Proposition~\ref{prop:asymptotic-ulln-oscillation} and
+Theorem~\ref{thm:asymptotic-ulln-continuous} applied entrywise,
+$J$ is continuous on $\overline B(\theta_0,r_0)$ and
+$U_n:=\sup_{u\in\overline B(\theta_0,r_0)}\|J_n(u)-J(u)\|_{\mathrm{F}}$
+is $\mathcal A^{\otimes n}$-measurable with $U_n\xrightarrow{\mathbb P}0$
+(since $P_{\theta_0}^{\otimes n}(\mathsf X_0^n)=1$). From the proof of
+Proposition~\ref{prop:asymptotic-mle-normality}, $J(\theta_0)=I(\theta_0)$.
+For any $\varepsilon>0$, choose $r\in(0,r_0]$ so that
+$\|J(u)-I(\theta_0)\|_{\mathrm{F}}\leq\varepsilon/2$ for all
+$u\in\overline B(\theta_0,r)$. On
+$\mathsf X_0^n\cap\{\|\widehat\theta_n-\theta_0\|\leq r\}$, we have
+$\|\widehat J_n-I(\theta_0)\|_{\mathrm{F}}\leq U_n+\varepsilon/2$, so
+\[
+P_{\theta_0}^{\otimes n}(\|\widehat J_n-I(\theta_0)\|_{\mathrm{F}}>\varepsilon)
+\leq P_{\theta_0}^{\otimes n}(\|\widehat\theta_n-\theta_0\|>r)
++P_{\theta_0}^{\otimes n}\!\left(U_n>\frac{\varepsilon}{2}\right)
+\longrightarrow0.
+\]
+This proves part~(1).
+
+Because $I(\theta_0)$ is symmetric positive definite, the spectral
+theorem provides a symmetric positive definite square root
+$I(\theta_0)^{1/2}$ with inverse $I(\theta_0)^{-1/2}$ satisfying
+$(I(\theta_0)^{-1/2})^2=I(\theta_0)^{-1}$. Since
+$\mathbb E_{\theta_0}[s_{\theta_0}(X)]=0$ and
+$\operatorname{Cov}_{\theta_0}(s_{\theta_0}(X))=I(\theta_0)$, the
+finite-dimensional central limit theorem and linearity give
+\[
+Z_n:=I(\theta_0)^{-1/2}\sqrt n\,\bar s_n(\theta_0)
+\Rightarrow Z\sim N(0,I_d).
+\]
+By continuity of $z\mapsto\|z\|^2$,
+$R_n(\theta_0)=\|Z_n\|^2\Rightarrow\|Z\|^2\sim\chi^2_d$.
+
+Put $Y_n:=\sqrt n(\widehat\theta_n-\theta_0)$ and
+$W_n^0:=Y_n^\top I(\theta_0)Y_n$. By
+Proposition~\ref{prop:asymptotic-mle-normality},
+$Y_n\Rightarrow N(0,I(\theta_0)^{-1})$, so $\|Y_n\|$ is bounded in
+probability (Proposition~\ref{prop:asymptotic-delta-tightness}), and
+$Y_n=I(\theta_0)^{-1}\sqrt n\,\bar s_n(\theta_0)+e_n$ with
+$e_n\xrightarrow{\mathbb P}0$. First,
+\[
+|W_n(\theta_0)-W_n^0|
+=|Y_n^\top(\widehat I_n-I(\theta_0))Y_n|
+\leq\|\widehat I_n-I(\theta_0)\|_{\mathrm{F}}\,\|Y_n\|^2
+\xrightarrow{\mathbb P}0
+\]
+by Proposition~\ref{prop:asymptotic-delta-tightness}. Second, writing
+$I(\theta_0)^{1/2}Y_n=Z_n+I(\theta_0)^{1/2}e_n$ gives
+\[
+|W_n^0-R_n(\theta_0)|
+=\bigl|2Z_n^\top I(\theta_0)^{1/2}e_n+\|I(\theta_0)^{1/2}e_n\|^2\bigr|
+\leq 2\|Z_n\|\,\|I(\theta_0)^{1/2}\|_{\mathrm{op}}\|e_n\|
++\|I(\theta_0)^{1/2}\|_{\mathrm{op}}^2\|e_n\|^2.
+\]
+As $\|Z_n\|$ is bounded in probability and $\|e_n\|\xrightarrow{\mathbb P}0$,
+Proposition~\ref{prop:asymptotic-delta-tightness} yields
+$W_n^0-R_n(\theta_0)\xrightarrow{\mathbb P}0$, and hence
+$W_n(\theta_0)-R_n(\theta_0)\xrightarrow{\mathbb P}0$.
+
+For $\Lambda_n(\theta_0)$, expand $\ell_n(\theta_0)$ around
+$\widehat\theta_n$ on $\overline B(\theta_0,r_0)$ using integration by
+parts on $t\mapsto\ell_n(\widehat\theta_n+t(\theta_0-\widehat\theta_n))$:
+for every sample in $\mathsf X_0^n$ with
+$\widehat\theta_n\in\overline B(\theta_0,r_0)$,
+\[
+\ell_n(\theta_0)-\ell_n(\widehat\theta_n)
+=\bar s_n(\widehat\theta_n)^\top(\theta_0-\widehat\theta_n)
+-(\theta_0-\widehat\theta_n)^\top\widetilde J_n(\widehat\theta_n)(\theta_0-\widehat\theta_n),
+\]
+where
+$\widetilde J_n(\theta):=\int_0^1(1-t)J_n(\theta+t(\theta_0-\theta))\,dt$.
+Multiplying by $-2n$ on the event $E_n$ from hypothesis~(5) gives
+\[
+\Lambda_n(\theta_0)
+=2\bigl(\sqrt n\,\bar s_n(\widehat\theta_n)\mathbf 1_{E_n}\bigr)^\top Y_n
++Y_n^\top\bigl(2\widetilde J_n(\widehat\theta_n)\bigr)Y_n.
+\]
+Since $\int_0^1 2(1-t)\,dt=1$, for any $\varepsilon>0$ and $r\in(0,r_0]$
+with $\|J(u)-I(\theta_0)\|_{\mathrm{F}}\leq\varepsilon/2$ on
+$\overline B(\theta_0,r)$, on the event
+$\mathsf X_0^n\cap\{\|\widehat\theta_n-\theta_0\|\leq r\}$ every point
+$u_t=\widehat\theta_n+t(\theta_0-\widehat\theta_n)$ ($t\in[0,1]$) lies
+in $\overline B(\theta_0,r)$, so
+\[
+\|2\widetilde J_n(\widehat\theta_n)-I(\theta_0)\|_{\mathrm{F}}
+\leq\int_0^1 2(1-t)\|J_n(u_t)-I(\theta_0)\|_{\mathrm{F}}\,dt
+\leq U_n+\frac{\varepsilon}{2}.
+\]
+Setting $A_n:=2\widetilde J_n(\widehat\theta_n)\mathbf 1_{E_n}$, we get
+$A_n\xrightarrow{\mathbb P}I(\theta_0)$ (and measurability holds via
+Riemann sums as in Theorem~\ref{thm:asymptotic-m-normality}). On $E_n$,
+\[
+|\Lambda_n(\theta_0)-W_n^0|
+\leq 2\bigl\|\sqrt n\,\bar s_n(\widehat\theta_n)\mathbf 1_{E_n}\bigr\|\,\|Y_n\|
++\|A_n-I(\theta_0)\|_{\mathrm{F}}\,\|Y_n\|^2.
+\]
+Since $\sqrt n\,\bar s_n(\widehat\theta_n)\mathbf 1_{E_n}\xrightarrow{\mathbb P}0$,
+$\|A_n-I(\theta_0)\|_{\mathrm{F}}\xrightarrow{\mathbb P}0$,
+$\|Y_n\|$ is bounded in probability, and
+$P_{\theta_0}^{\otimes n}(E_n^c)\to0$, we conclude
+$\Lambda_n(\theta_0)-W_n^0\xrightarrow{\mathbb P}0$, and hence
+$\Lambda_n(\theta_0)-R_n(\theta_0)\xrightarrow{\mathbb P}0$. This
+proves part~(2). Part~(3) follows from $R_n(\theta_0)\Rightarrow\chi^2_d$
+and Slutsky's theorem.
+\end{proof}
+
+These limits turn all three statistics into asymptotically calibrated
+tests and yield Wald confidence sets by test inversion, connecting
+directly to Section~\ref{sec:confidence-sets-test-inversion} and
+Definition~\ref{def:confidence-set-coverage}.
+
+\begin{proposition}[Asymptotic level, Wald consistency, and confidence ellipsoids]
+\label{prop:asymptotic-confidence-ellipsoid}
+Fix $\alpha\in(0,1)$ and let $q_{1-\alpha}>0$ be the $(1-\alpha)$-quantile
+of $\chi^2_d$, so $\mathbb P(Y>q_{1-\alpha})=\alpha$ for $Y\sim\chi^2_d$.
+Under the hypotheses of Theorem~\ref{thm:asymptotic-triad-wilks}:
+\begin{enumerate}
+\item For each $T_n\in\{W_n(\theta_0),R_n(\theta_0),\Lambda_n(\theta_0)\}$,
+the test rejecting $H_0:\theta=\theta_0$ when $T_n>q_{1-\alpha}$ has
+asymptotic rejection probability $\alpha$:
+$P_{\theta_0}^{\otimes n}(T_n>q_{1-\alpha})\to\alpha$.
+\item The Wald confidence ellipsoid
+$C_n(X^{(n)}):=\{\theta\in\Theta:n(\widehat\theta_n-\theta)^\top\widehat I_n(\widehat\theta_n-\theta)\leq q_{1-\alpha}\}$
+has pointwise asymptotic coverage $1-\alpha$ at $\theta_0$:
+$P_{\theta_0}^{\otimes n}(\theta_0\in C_n(X^{(n)}))\to1-\alpha$.
+\item Under any fixed alternative $\theta_1\in\Theta\setminus\{\theta_0\}$
+such that $\widehat\theta_n\xrightarrow{\mathbb P}\theta_1$ and
+$\widehat I_n\xrightarrow{\mathbb P}I_1$ under $P_{\theta_1}^{\otimes n}$
+for a symmetric positive definite matrix $I_1$, the Wald test is
+consistent: $P_{\theta_1}^{\otimes n}(W_n(\theta_0)>q_{1-\alpha})\to1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For part~(1), let $Y\sim\chi^2_d$, which has a continuous density on
+$(0,\infty)$ and hence $\mathbb P(Y=q_{1-\alpha})=0$. Given any
+$\varepsilon>0$, choose $\delta\in(0,q_{1-\alpha})$ with
+$\mathbb P(q_{1-\alpha}-\delta\leq Y\leq q_{1-\alpha}+\delta)<\varepsilon$.
+Define bounded continuous functions
+\[
+\phi_-(y):=\min\!\left\{1,\max\!\left\{0,\frac{y-q_{1-\alpha}}{\delta}\right\}\right\},
+\qquad
+\phi_+(y):=\min\!\left\{1,\max\!\left\{0,\frac{y-q_{1-\alpha}+\delta}{\delta}\right\}\right\}.
+\]
+Then $\phi_-\leq\mathbf 1_{(q_{1-\alpha},\infty)}\leq\phi_+$, with
+$\phi_-=1$ on $[q_{1-\alpha}+\delta,\infty)$ and $\phi_+=0$ on
+$(-\infty,q_{1-\alpha}-\delta]$. Since $T_n\Rightarrow Y$,
+\begin{align*}
+\liminf_{n\to\infty}P_{\theta_0}^{\otimes n}(T_n>q_{1-\alpha})
+&\geq\mathbb E[\phi_-(Y)]
+\geq\mathbb P(Y\geq q_{1-\alpha}+\delta)
+\geq\alpha-\varepsilon,\\
+\limsup_{n\to\infty}P_{\theta_0}^{\otimes n}(T_n>q_{1-\alpha})
+&\leq\mathbb E[\phi_+(Y)]
+\leq\mathbb P(Y>q_{1-\alpha}-\delta)
+\leq\alpha+\varepsilon.
+\end{align*}
+Letting $\varepsilon\downarrow0$ proves part~(1). Part~(2) follows by
+taking the complement of $\{W_n(\theta_0)>q_{1-\alpha}\}$.
+
+For part~(3), put $c:=(\theta_1-\theta_0)^\top I_1(\theta_1-\theta_0)>0$.
+Under $P_{\theta_1}^{\otimes n}$, continuity of
+$(u,A)\mapsto(u-\theta_0)^\top A(u-\theta_0)$ gives
+$n^{-1}W_n(\theta_0)\xrightarrow{\mathbb P}c$. For all $n>2q_{1-\alpha}/c$,
+\[
+P_{\theta_1}^{\otimes n}(W_n(\theta_0)>q_{1-\alpha})
+=P_{\theta_1}^{\otimes n}\!\left(\frac{W_n(\theta_0)}{n}>\frac{q_{1-\alpha}}{n}\right)
+\geq P_{\theta_1}^{\otimes n}\!\left(\frac{W_n(\theta_0)}{n}>\frac{c}{2}\right)
+\longrightarrow1. \qedhere
+\]
+\end{proof}
+
+Notice that Proposition~\ref{prop:asymptotic-confidence-ellipsoid}
+establishes \emph{pointwise} asymptotic size and coverage at a fixed
+$\theta_0$; it does not assert uniformity over $\Theta$ (compare
+Definition~\ref{def:asymptotic-consistency} and
+Section~\ref{subsec:asymptotic-likelihood-failures}).
+
+\begin{example}[Normal location with known variance]
+\label{ex:asymptotic-triad-normal-mean}
+For iid $N(\theta,1)$ observations with $\Theta=\R$ and null value
+$\theta_0\in\R$, we have $\widehat\theta_n=\bar X_n$,
+$\bar s_n(\theta)=\bar X_n-\theta$, and
+$J_n(\theta)=I(\theta)\equiv1$. All three statistics coincide
+identically:
+\[
+W_n(\theta_0)=R_n(\theta_0)=\Lambda_n(\theta_0)=n(\bar X_n-\theta_0)^2.
+\]
+Here the $\chi^2_1$ distribution is exact for every $n\geq1$, and the
+Wald ellipsoid reduces to the exact confidence interval
+$\bar X_n\pm\sqrt{q_{1-\alpha}/n}$.
+\end{example}
+
+\begin{example}[Testing a Bernoulli proportion]
+\label{ex:asymptotic-triad-bernoulli}
+For iid $\operatorname{Bernoulli}(p)$ observations with $p_0\in(0,1)$
+and $\widehat p_n=\bar X_n$, we have $I(p)=[p(1-p)]^{-1}$ and
+$\bar s_n(p_0)=(\bar X_n-p_0)/[p_0(1-p_0)]$. Using expected information
+$\widehat I_n=[\bar X_n(1-\bar X_n)]^{-1}$ when $0<\bar X_n<1$ (and $0$
+otherwise), the three statistics are
+\begin{align*}
+W_n(p_0)&=\frac{n(\bar X_n-p_0)^2}{\bar X_n(1-\bar X_n)}\mathbf 1_{\{0<\bar X_n<1\}},\\
+R_n(p_0)&=\frac{n(\bar X_n-p_0)^2}{p_0(1-p_0)},\\
+\Lambda_n(p_0)&=2n\!\left(\bar X_n\log\frac{\bar X_n}{p_0}
++(1-\bar X_n)\log\frac{1-\bar X_n}{1-p_0}\right)
+=2n\,D(P_{\bar X_n}\|P_{p_0}),
+\end{align*}
+with the convention $0\log0=0$. By
+Theorem~\ref{thm:asymptotic-triad-wilks} (taking a compact interval
+$[a,1-a]$ containing $p_0$ in its interior, with $\widehat p_n$ clipped
+to $[a,1-a]$, which agrees with $\bar X_n$ with probability tending to
+one), all three statistics are asymptotically equivalent and converge
+in distribution to $\chi^2_1$ under $P_{p_0}^{\otimes n}$. The score
+statistic $R_n(p_0)$ equals Pearson's chi-squared statistic for two
+categories, and the Wald interval
+$\bar X_n\pm\sqrt{q_{1-\alpha}\bar X_n(1-\bar X_n)/n}$ degenerates to a
+single point on $\{\bar X_n\in\{0,1\}\}$, unlike the score inversion
+interval (Exercise~\ref{exer:asymptotic-triad-wilson-interval}).
+\end{example}
+
+\begin{example}[Testing an exponential rate]
+\label{ex:asymptotic-triad-exponential}
+Let $X_1,\dots,X_n$ be iid $\operatorname{Exp}(\lambda)$ with
+$\lambda_0>0$. On $\Theta=[1/b,1/a]$ containing $\lambda_0$ in its
+interior, the clipped MLE $\widehat\lambda_n$ agrees with $1/\bar X_n$
+with probability tending to one. Here
+$\bar s_n(\lambda)=\lambda^{-1}-\bar X_n$ and
+$J_n(\lambda)=I(\lambda)=\lambda^{-2}$, so with
+$\widehat I_n=J_n(\widehat\lambda_n)=\bar X_n^2$ (on the agreement event)
+the Wald and score statistics coincide:
+\[
+W_n(\lambda_0)=R_n(\lambda_0)=n(\lambda_0\bar X_n-1)^2,
+\]
+whereas the likelihood ratio statistic is
+\[
+\Lambda_n(\lambda_0)=2n\bigl(\lambda_0\bar X_n-1-\log(\lambda_0\bar X_n)\bigr).
+\]
+Putting $u_n=\lambda_0\bar X_n$, we have
+$2(u-1-\log u)=(u-1)^2+O(|u-1|^3)$ as $u\to1$, directly exhibiting the
+asymptotic equivalence $\Lambda_n(\lambda_0)-R_n(\lambda_0)\xrightarrow{\mathbb P}0$
+and common $\chi^2_1$ limit of Theorem~\ref{thm:asymptotic-triad-wilks}.
+\end{example}
+
+\begin{example}[Joint test of normal mean and scale]
+\label{ex:asymptotic-triad-normal-location-scale}
+Continue Example~\ref{ex:asymptotic-m-normal-mle-asymptotics} with
+$\theta_0=(\mu_0,\sigma_0)$ in the interior of
+$\Theta=[-A,A]\times[\sigma_-,\sigma_+]$ ($d=2$). Put
+$V_n:=n^{-1}\sum_{i=1}^n(X_i-\bar X_n)^2$, so on the event of probability
+tending to one where $(\bar X_n,\sqrt{V_n})\in\Theta$ with $V_n>0$, the
+MLE is $(\widehat\mu_n,\widehat\sigma_n)=(\bar X_n,\sqrt{V_n})$. Using
+$\widehat I_n=I(\widehat\mu_n,\widehat\sigma_n)=\operatorname{diag}(V_n^{-1},2V_n^{-1})$
+and $I(\theta_0)=\operatorname{diag}(\sigma_0^{-2},2\sigma_0^{-2})$,
+the three statistics are
+\begin{align*}
+W_n(\theta_0)&=\frac{n(\bar X_n-\mu_0)^2}{V_n}
++\frac{2n(\sqrt{V_n}-\sigma_0)^2}{V_n},\\
+R_n(\theta_0)&=\frac{n(\bar X_n-\mu_0)^2}{\sigma_0^2}
++\frac{n}{2}\!\left(\frac{V_n+(\bar X_n-\mu_0)^2}{\sigma_0^2}-1\right)^2,\\
+\Lambda_n(\theta_0)&=n\!\left(\frac{V_n+(\bar X_n-\mu_0)^2}{\sigma_0^2}
+-1-\log\frac{V_n}{\sigma_0^2}\right).
+\end{align*}
+(Here we used
+$n^{-1}\sum_{i=1}^n(X_i-\mu_0)^2=V_n+(\bar X_n-\mu_0)^2$.) By
+Theorem~\ref{thm:asymptotic-triad-wilks}, all three converge in
+distribution to $\chi^2_2$ under $P_{\theta_0}^{\otimes n}$ and differ
+from one another by quantities converging to zero in probability.
+\end{example}
+
+\begin{exercise}[Poisson likelihood triad]
+\label{exer:asymptotic-triad-poisson}
+For iid $\operatorname{Poisson}(\lambda_0)$ observations with
+$\lambda_0>0$, write the Wald (with $\widehat I_n=1/\bar X_n$), score,
+and likelihood ratio statistics for testing $H_0:\lambda=\lambda_0$.
+Verify that Theorem~\ref{thm:asymptotic-triad-wilks} applies (using a
+compact interval around $\lambda_0$ and
+Exercise~\ref{exer:asymptotic-m-normality-poisson}) to give a common
+$\chi^2_1$ limit, and check directly via Taylor expansion of
+$u\log u-u+1$ around $u=1$ that $\Lambda_n(\lambda_0)-R_n(\lambda_0)\xrightarrow{\mathbb P}0$.
+\end{exercise}
+
+\begin{exercise}[Inverting the Bernoulli score test (Wilson interval)]
+\label{exer:asymptotic-triad-wilson-interval}
+In Example~\ref{ex:asymptotic-triad-bernoulli}, solve the score
+acceptance inequality $R_n(p)\leq q_{1-\alpha}$ for $p\in(0,1)$ to
+obtain the explicit Wilson confidence interval
+\[
+\frac{\bar X_n+q_{1-\alpha}/(2n)
+\pm\sqrt{q_{1-\alpha}\bar X_n(1-\bar X_n)/n+q_{1-\alpha}^2/(4n^2)}}
+{1+q_{1-\alpha}/n}.
+\]
+Show that its endpoints always lie in $[0,1]$, that it remains a
+nondegenerate interval when $\bar X_n\in\{0,1\}$, and that it has
+pointwise asymptotic coverage $1-\alpha$ for every $p_0\in(0,1)$.
+\end{exercise}
+
+\begin{exercise}[Invariance under reparametrization]
+\label{exer:asymptotic-triad-reparametrization}
+Let $\theta=h(\eta)$ be a $C^2$ diffeomorphism between open subsets of
+$\R^d$, with $\theta_0=h(\eta_0)$, and let $\widehat\theta_n=h(\widehat\eta_n)$.
+Show that the likelihood ratio statistic $\Lambda_n$ and the score
+statistic $R_n$ (using $I_\eta(\eta_0)=Dh(\eta_0)^\top I(\theta_0)Dh(\eta_0)$)
+are \emph{identically} invariant under this reparametrization. By
+contrast, compare the Wald statistic for $\operatorname{Exp}(\lambda)$
+at $\lambda_0$ (Example~\ref{ex:asymptotic-triad-exponential}) with
+the Wald statistic after reparametrizing by the mean $\mu=1/\lambda$
+at $\mu_0=1/\lambda_0$, showing that they differ identically yet agree
+asymptotically.
+\end{exercise}
+
+\begin{exercise}[Consistency of the likelihood ratio test]
+\label{exer:asymptotic-triad-lrt-consistency}
+Let $(P_\theta)_{\theta\in\Theta}$ have positive densities $f_\theta$
+on $\mathsf X_0$ with $P_\theta(\mathsf X_0)=1$ for all $\theta\in\Theta$.
+Fix $\theta_0\ne\theta_1$ in $\Theta$ with $P_{\theta_0}\ne P_{\theta_1}$,
+and suppose $\log f_{\theta_0}$ and $\log f_{\theta_1}$ are
+$P_{\theta_1}$-integrable. If $(\widehat\theta_n)$ satisfies
+$\ell_n(\widehat\theta_n)\geq\ell_n(\theta_1)$ on events
+$E_n\subseteq\mathsf X_0^n$ with $P_{\theta_1}^{\otimes n}(E_n)\to1$,
+use the weak law of large numbers and
+Proposition~\ref{prop:relative-entropy-density} to show that for every
+fixed threshold $c\in\R$,
+$P_{\theta_1}^{\otimes n}(\Lambda_n(\theta_0)>c)\to1$.
+\end{exercise}
+
+\begin{exercise}[Wald test for a smooth constraint]
+\label{exer:asymptotic-triad-wald-smooth-constraint}
+Under the hypotheses of Theorem~\ref{thm:asymptotic-triad-wilks}, let
+$g:U\to\R^k$ ($1\leq k\leq d$) be continuously differentiable on an open
+neighborhood $U$ of $\theta_0$ with $g(\theta_0)=\gamma_0$ and full
+row-rank Jacobian $Dg(\theta_0)\in\R^{k\times d}$. Put
+$\Sigma_n:=Dg(\widehat\theta_n)\widehat I_n^\dagger Dg(\widehat\theta_n)^\top$
+on $\{\widehat\theta_n\in U\}$ (and zero otherwise). Using
+Theorem~\ref{thm:asymptotic-delta-first-order} and
+Proposition~\ref{prop:asymptotic-matrix-inverse-limit}, prove that
+\[
+n\bigl(g(\widehat\theta_n)-\gamma_0\bigr)^\top\Sigma_n^\dagger
+\bigl(g(\widehat\theta_n)-\gamma_0\bigr)
+\Rightarrow\chi^2_k
+\qquad\text{under }P_{\theta_0}^{\otimes n}.
+\]
+\end{exercise}
+
+\begin{exercise}[Local alternatives in the normal location model]
+\label{exer:asymptotic-triad-local-power}
+In Example~\ref{ex:asymptotic-triad-normal-mean}, consider the sequence
+of local alternatives $\theta_n=\theta_0+h/\sqrt n$ for fixed $h\in\R$.
+Find the exact law of $W_n(\theta_0)=R_n(\theta_0)=\Lambda_n(\theta_0)$
+under $P_{\theta_n}^{\otimes n}$ (namely the law of $(Z+h)^2$ with
+$Z\sim N(0,1)$). Show that the power
+$P_{\theta_n}^{\otimes n}(W_n(\theta_0)>q_{1-\alpha})$ is independent of
+$n$, strictly exceeds $\alpha$ whenever $h\ne0$, and tends to $1$ as
+$|h|\to\infty$.
+\end{exercise}
+
+\begin{exercise}[Misspecification rescales the chi-squared limit]
+\label{exer:asymptotic-triad-misspecified-lrt}
+Let $X_1,\dots,X_n$ be iid positive observations from any law $P$ on
+$(0,\infty)$ with mean $\mu\in(a,b)$ and finite variance
+$\sigma^2=\operatorname{Var}_P(X)\in(0,\infty)$. Apply the exponential
+model statistics $W_n(\lambda_0)$, $R_n(\lambda_0)$, and
+$\Lambda_n(\lambda_0)$ from Example~\ref{ex:asymptotic-triad-exponential}
+at $\lambda_0=1/\mu$. Prove that all three statistics converge in
+distribution to $(\sigma^2/\mu^2)\chi^2_1$ under $P^{\otimes n}$, so
+using the critical value $q_{1-\alpha}$ of $\chi^2_1$ produces an
+asymptotic rejection probability different from $\alpha$ whenever
+$\sigma^2\ne\mu^2$.
+\end{exercise}
+
+\begin{exercise}[Observed versus expected information]
+\label{exer:asymptotic-triad-observed-vs-expected}
+Compare the two choices $\widehat I_n=J_n(\widehat\theta_n)$ and
+$\widehat I_n=I(\widehat\theta_n)$ in two models: (a) logistic
+regression (Example~\ref{ex:asymptotic-m-normal-logistic}), showing
+that $J_n(\theta)$ does not depend on the labels $Y_1,\dots,Y_n$
+(while averaging over the empirical covariates instead of $P_Z$); and
+(b) the Cauchy location family
+(Exercise~\ref{exer:asymptotic-m-normality-cauchy}), showing that
+$I(\widehat\theta_n)\equiv1/2$ while $J_n(\widehat\theta_n)$ can even
+be negative for finite samples, yet both choices satisfy
+Theorem~\ref{thm:asymptotic-triad-wilks}.
+\end{exercise}
+
+\subsection{Failures of regular likelihood asymptotics}
+\label{subsec:asymptotic-likelihood-failures}
+
+The chi-squared limits and asymptotic equivalence in
+Theorem~\ref{thm:asymptotic-triad-wilks} and the pointwise coverage in
+Proposition~\ref{prop:asymptotic-confidence-ellipsoid} depend on every
+key regularity condition: interiority of $\theta_0$, common support,
+invertible Fisher information, correct specification, and pointwise
+(rather than uniform) evaluation. This subsection documents how each
+failure alters the limiting law, the convergence rate, or the error
+probability.
+
+\begin{proposition}[Boundary parameter and loss of triad equivalence]
+\label{prop:asymptotic-failure-boundary}
+Let $X_1,\dots,X_n$ be iid $N(\mu,1)$ observations with constrained
+parameter space $\Theta=[0,\infty)$, and test $H_0:\mu=0$ against
+$H_1:\mu>0$. The constrained MLE is $\widehat\mu_n=\max\{0,\bar X_n\}$,
+and the likelihood ratio and Wald statistics (with $\widehat I_n=1$)
+satisfy
+\[
+\Lambda_n(0)=W_n(0)=n\bigl(\max\{0,\bar X_n\}\bigr)^2,
+\qquad
+R_n(0)=n\bar X_n^2.
+\]
+Under $P_0^{\otimes n}$, for every $n\geq1$:
+\begin{enumerate}
+\item $\Lambda_n(0)$ and $W_n(0)$ have the exact mixture law
+$\frac12\delta_0+\frac12\chi^2_1$, whereas $R_n(0)\sim\chi^2_1$.
+\item The triad is not asymptotically equivalent:
+$\Lambda_n(0)-R_n(0)=-n\bar X_n^2\mathbf 1_{\{\bar X_n<0\}}$ has the
+same law for every $n\geq1$ and satisfies
+$P_0^{\otimes n}(\Lambda_n(0)-R_n(0)<-t)=\frac12\mathbb P(\chi^2_1>t)>0$
+for all $t>0$.
+\item For any $\alpha\in(0,1)$, rejecting when $\Lambda_n(0)>q_{1-\alpha}$
+(the $(1-\alpha)$-quantile of $\chi^2_1$) has exact rejection
+probability $\alpha/2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The log-likelihood $\ell_n(\mu)=-\frac12\log(2\pi)-\frac12 n^{-1}\sum_{i=1}^n(X_i-\mu)^2$
+equals $-\frac12\log(2\pi)-\frac12 V_n-\frac12(\bar X_n-\mu)^2$, where
+$V_n=n^{-1}\sum_{i=1}^n(X_i-\bar X_n)^2$. Minimizing $(\bar X_n-\mu)^2$
+over $\mu\geq0$ gives $\widehat\mu_n=\max\{0,\bar X_n\}$. Hence
+\[
+\Lambda_n(0)=2n\bigl(\ell_n(\widehat\mu_n)-\ell_n(0)\bigr)
+=n\bigl(\bar X_n^2-(\bar X_n-\widehat\mu_n)^2\bigr)
+=n\bigl(\max\{0,\bar X_n\}\bigr)^2=W_n(0),
+\]
+checking the cases $\bar X_n\geq0$ and $\bar X_n<0$ separately. Also
+$\bar s_n(0)=\bar X_n$ and $I(0)=1$, so $R_n(0)=n\bar X_n^2$.
+
+Under $P_0^{\otimes n}$, $Z:=\sqrt n\,\bar X_n\sim N(0,1)$ is symmetric
+around zero, so $Z^2\sim\chi^2_1$ is independent of the sign of $Z$
+(for any $t>0$, $\mathbb P(Z^2>t,\,Z>0)=\mathbb P(Z>\sqrt t)
+=\frac12\mathbb P(|Z|>\sqrt t)=\frac12\mathbb P(Z^2>t)$). Therefore,
+for every $t\geq0$,
+\[
+P_0^{\otimes n}(\Lambda_n(0)\leq t)
+=\mathbb P(Z\leq0)+\mathbb P(0<Z\leq\sqrt t)
+=\frac12+\frac12\mathbb P(Z^2\leq t),
+\]
+which is the cdf of $\frac12\delta_0+\frac12\chi^2_1$. At $t=q_{1-\alpha}>0$,
+$P_0^{\otimes n}(\Lambda_n(0)>q_{1-\alpha})
+=\frac12\mathbb P(Z^2>q_{1-\alpha})=\alpha/2$. Finally,
+$\Lambda_n(0)-R_n(0)=-Z^2\mathbf 1_{\{Z<0\}}$, giving
+$P_0^{\otimes n}(\Lambda_n(0)-R_n(0)<-t)=\mathbb P(Z<-\sqrt t)
+=\frac12\mathbb P(\chi^2_1>t)$ for every $t>0$.
+\end{proof}
+
+\begin{proposition}[Moving support and an anti-conservative $\chi^2_1$ limit]
+\label{prop:asymptotic-failure-moving-support}
+Let $X_1,\dots,X_n$ be iid $\operatorname{Unif}[0,\theta]$ observations
+with $\theta\in(0,\infty)$, and test $H_0:\theta=\theta_0$ ($\theta_0>0$).
+Put $M_n:=\max_{1\leq i\leq n}X_i$. Under $P_{\theta_0}^{\otimes n}$,
+the unique MLE is $\widehat\theta_n=M_n$ almost surely, the likelihood
+ratio statistic is $\Lambda_n(\theta_0)=2n\log(\theta_0/M_n)$ almost
+surely, and for every $n\geq1$:
+\begin{enumerate}
+\item $\Lambda_n(\theta_0)$ has the exact law $\operatorname{Exp}(1/2)$,
+equivalently $\chi^2_2$ (not $\chi^2_1$).
+\item For every $\alpha\in(0,1)$, rejecting when
+$\Lambda_n(\theta_0)>q_{1-\alpha}$ (the $(1-\alpha)$-quantile of
+$\chi^2_1$) has exact rejection probability
+$e^{-q_{1-\alpha}/2}>\alpha$, so the nominal $\chi^2_1$ test is
+strictly anti-conservative.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+With respect to Lebesgue measure, $L_{X^{(n)}}(\theta)=\theta^{-n}\mathbf 1_{\{\theta\geq M_n\}}$.
+Under $P_{\theta_0}^{\otimes n}$, $0<M_n\leq\theta_0$ almost surely,
+so $L_{X^{(n)}}$ is uniquely maximized at $M_n$ and
+$\Lambda_n(\theta_0)=2\log((M_n/\theta_0)^{-n})=2n\log(\theta_0/M_n)$.
+For every $t>0$, independence gives
+\[
+P_{\theta_0}^{\otimes n}\bigl(\Lambda_n(\theta_0)>t\bigr)
+=P_{\theta_0}^{\otimes n}\!\left(M_n<\theta_0 e^{-t/(2n)}\right)
+=\left(e^{-t/(2n)}\right)^n=e^{-t/2},
+\]
+which is the survival function of $\operatorname{Exp}(1/2)$. If
+$Z_1,Z_2$ are iid $N(0,1)$, then $Z_1^2+Z_2^2$ has the same
+$\operatorname{Exp}(1/2)$ survival function (in polar coordinates,
+$\mathbb P(R^2>t)=\int_{\sqrt t}^\infty r e^{-r^2/2}\,dr=e^{-t/2}$), so
+$\operatorname{Exp}(1/2)=\chi^2_2$. Finally, for any $q_{1-\alpha}>0$,
+\[
+e^{-q_{1-\alpha}/2}-\alpha
+=\mathbb P(Z_1^2+Z_2^2>q_{1-\alpha})-\mathbb P(Z_1^2>q_{1-\alpha})
+=\mathbb P(Z_1^2\leq q_{1-\alpha}<Z_1^2+Z_2^2)>0,
+\]
+because $(Z_1,Z_2)$ has a strictly positive Lebesgue density on $\R^2$
+and the indicated region contains a nonempty open set.
+\end{proof}
+
+\begin{proposition}[Failure of uniform coverage for the Bernoulli Wald interval]
+\label{prop:asymptotic-failure-nonuniform-coverage}
+Fix $\alpha\in(0,1)$ and let $q_{1-\alpha}>0$ be the
+$(1-\alpha)$-quantile of $\chi^2_1$. For iid
+$\operatorname{Bernoulli}(p)$ observations ($p\in(0,1)$), consider the
+Wald confidence interval from
+Example~\ref{ex:asymptotic-triad-bernoulli},
+\[
+C_n(X^{(n)})
+:=\left[\bar X_n-\sqrt{\frac{q_{1-\alpha}\bar X_n(1-\bar X_n)}{n}},\ 
+\bar X_n+\sqrt{\frac{q_{1-\alpha}\bar X_n(1-\bar X_n)}{n}}\right].
+\]
+Although $P_p^{\otimes n}(p\in C_n(X^{(n)}))\to1-\alpha$ for every
+fixed $p\in(0,1)$, we have
+\[
+\inf_{p\in(0,1)}P_p^{\otimes n}\bigl(p\in C_n(X^{(n)})\bigr)=0
+\qquad\text{for every }n\geq1.
+\]
+Moreover, along the sequence $p_n=1/(2n)$,
+$\limsup_{n\to\infty}P_{p_n}^{\otimes n}(p_n\in C_n(X^{(n)}))\leq1-e^{-1/2}$.
+\end{proposition}
+\begin{proof}
+The pointwise limit follows from
+Example~\ref{ex:asymptotic-triad-bernoulli} and
+Proposition~\ref{prop:asymptotic-confidence-ellipsoid}. For any
+$n\geq1$ and any $p\in(0,1)$, on the all-zero event
+$\{X_1=\cdots=X_n=0\}$ we have $\bar X_n=0$, so $C_n(X^{(n)})=\{0\}$,
+which does not contain $p$. Therefore
+\[
+P_p^{\otimes n}\bigl(p\in C_n(X^{(n)})\bigr)
+\leq 1-P_p^{\otimes n}(X_1=\cdots=X_n=0)
+=1-(1-p)^n.
+\]
+Letting $p\downarrow0$ with $n$ fixed yields
+$\inf_{p\in(0,1)}P_p^{\otimes n}(p\in C_n(X^{(n)}))=0$. Substituting
+$p_n=1/(2n)$ gives $1-(1-1/(2n))^n\to1-e^{-1/2}$.
+\end{proof}
+
+\begin{example}[Vanishing Fisher information in a symmetric normal mixture]
+\label{ex:asymptotic-failure-nonidentifiable-mixture}
+Let $\varphi(t)=(2\pi)^{-1/2}e^{-t^2/2}$ and consider the symmetric
+two-component Gaussian mixture
+\[
+f_\theta(x):=\frac12\varphi(x-\theta)+\frac12\varphi(x+\theta)
+=e^{-\theta^2/2}\cosh(\theta x)\,\varphi(x),
+\qquad\theta\in[0,A],
+\]
+for fixed $A>0$, testing $H_0:\theta=0$ (standard normal). Here
+$\theta_0=0$ lies on the boundary and
+$\partial_\theta\log f_\theta(x)=\tanh(\theta x)\,x-\theta$ vanishes
+identically at $\theta=0$, so $s_0(x)\equiv0$ and $I(0)=0$. Thus both
+Proposition~\ref{prop:asymptotic-mle-normality} and
+Theorem~\ref{thm:asymptotic-triad-wilks} fail.
+
+The log-likelihood ratio against $\theta=0$ is
+$2n(\ell_n(\theta)-\ell_n(0))=2\sum_{i=1}^n(\log\cosh(\theta X_i)-\frac12\theta^2)$.
+Using the elementary inequality
+$0\leq\log\cosh(t)-\frac12 t^2+\frac{1}{12}t^4\leq\frac{1}{45}t^6$
+(Exercise~\ref{exer:asymptotic-failure-mixture-tail-bound}), evaluate
+at the non-standard local scale $\theta_n=c\,n^{-1/4}$ ($c>0$):
+\[
+2n\bigl(\ell_n(\theta_n)-\ell_n(0)\bigr)
+=\frac{c^2}{\sqrt n}\sum_{i=1}^n(X_i^2-1)
+-\frac{c^4}{6n}\sum_{i=1}^n X_i^4+r_n,
+\]
+where
+$|r_n|\leq\frac{2c^6}{45\sqrt n}\cdot\frac1n\sum_{i=1}^n X_i^6$.
+Under $P_0^{\otimes n}$, $\mathbb E_0[X^2]=1$, $\operatorname{Var}_0(X^2)=2$,
+$\mathbb E_0[X^4]=3$, and $\mathbb E_0[X^6]=15$. By the weak law of
+large numbers, $n^{-1}\sum X_i^4\xrightarrow{\mathbb P}3$ and
+$r_n\xrightarrow{\mathbb P}0$, while the central limit theorem gives
+$n^{-1/2}\sum(X_i^2-1)\Rightarrow\sqrt2\,Z$ for $Z\sim N(0,1)$.
+Slutsky's theorem yields
+\[
+2n\bigl(\ell_n(c\,n^{-1/4})-\ell_n(0)\bigr)
+\Rightarrow\sqrt2\,c^2 Z-\frac{c^4}{2}
+=2uZ-u^2,
+\qquad u:=\frac{c^2}{\sqrt2}\geq0.
+\]
+The nontrivial limit appears at scale $n^{-1/4}$ rather than $n^{-1/2}$
+(and maximizing $2uZ-u^2$ over $u\geq0$ yields
+$(\max\{0,Z\})^2\sim\frac12\delta_0+\frac12\chi^2_1$).
+\end{example}
+
+\begin{example}[Hodges' superefficient estimator]
+\label{ex:asymptotic-failure-hodges}
+For iid $N(\theta,1)$ observations ($\theta\in\R$), define
+\[
+\widehat\theta_n^{\mathrm H}:=\bar X_n\,\mathbf 1_{\{|\bar X_n|>n^{-1/4}\}}.
+\]
+At every fixed $\theta\ne0$, $\bar X_n\xrightarrow{\mathbb P}\theta$,
+so $P_\theta^{\otimes n}(|\bar X_n|\leq n^{-1/4})\to0$; hence
+$\sqrt n(\widehat\theta_n^{\mathrm H}-\bar X_n)\xrightarrow{\mathbb P}0$
+and $\sqrt n(\widehat\theta_n^{\mathrm H}-\theta)\Rightarrow N(0,1)$.
+At $\theta=0$, writing $\bar X_n=Z/\sqrt n$ with $Z\sim N(0,1)$ gives
+$P_0^{\otimes n}(\widehat\theta_n^{\mathrm H}\ne0)=\mathbb P(|Z|>n^{1/4})\to0$,
+so $\sqrt n\,\widehat\theta_n^{\mathrm H}\xrightarrow{\mathbb P}0$,
+strictly beating the inverse Fisher information $I(0)^{-1}=1$ pointwise.
+
+However, this superefficiency is illusory uniformly. Along the
+shrinking sequence $\theta_n=n^{-1/4}$, writing
+$\bar X_n=n^{-1/4}+Z/\sqrt n$ gives
+\[
+P_{\theta_n}^{\otimes n}(|\bar X_n|\leq n^{-1/4})
+=\mathbb P(-2n^{1/4}\leq Z\leq0)\longrightarrow\frac12.
+\]
+On this event $\widehat\theta_n^{\mathrm H}=0$, so
+$n(\widehat\theta_n^{\mathrm H}-\theta_n)^2=n\theta_n^2=\sqrt n$.
+Consequently
+\[
+\sup_{\theta\in\R}\mathbb E_\theta\bigl[n(\widehat\theta_n^{\mathrm H}-\theta)^2\bigr]
+\geq\sqrt n\,\mathbb P(-2n^{1/4}\leq Z\leq0)\longrightarrow\infty.
+\]
+Pointwise asymptotic variance does not rule out severe local risk
+spikes, motivating the minimax framework of the next chapter.
+\end{example}
+
+\begin{example}[Misspecified normal scale test and kurtosis]
+\label{ex:asymptotic-failure-normal-variance-kurtosis}
+Let $X_1,\dots,X_n$ be iid from a law $P$ on $\R$ with
+$\mathbb E_P[X]=0$, $\mathbb E_P[X^2]=1$, and finite fourth moment
+$\kappa:=\mathbb E_P[X^4]\in(1,\infty)$. Suppose we fit the
+misspecified one-parameter model $N(0,\sigma^2)$ ($\sigma>0$) and test
+$H_0:\sigma=1$. Here $\bar s_n(\sigma)=-\sigma^{-1}+T_n\sigma^{-3}$
+with $T_n:=n^{-1}\sum_{i=1}^n X_i^2$, the model Fisher information is
+$I(\sigma)=2\sigma^{-2}$ (so $I(1)=2$), and the model MLE is
+$\widehat\sigma_n=\sqrt{T_n}$ (on $\{T_n>0\}$). Under $P^{\otimes n}$,
+$\mathbb E_P[X^2]=1$ and $\operatorname{Var}_P(X^2)=\kappa-1>0$, so the
+central limit theorem gives $\sqrt n(T_n-1)\Rightarrow N(0,\kappa-1)$.
+Therefore the score statistic is
+\[
+R_n(1)=\frac{n(T_n-1)^2}{2}
+\Rightarrow\frac{\kappa-1}{2}\chi^2_1.
+\]
+The same rescaled limit holds for $W_n(1)=2n(\sqrt{T_n}-1)^2/T_n$ (by
+the delta method applied to $t\mapsto\sqrt t$ at $t=1$) and for
+$\Lambda_n(1)=n(T_n-1-\log T_n)$ (since $t-1-\log t=\frac12(t-1)^2+O(|t-1|^3)$
+as $t\to1$). For a Laplace law normalized to unit variance, $\kappa=6$
+and the multiplier is $5/2$, so rejecting when $\Lambda_n(1)>q_{1-\alpha}$
+produces asymptotic size $\mathbb P(\chi^2_1>\frac25 q_{1-\alpha})>\alpha$.
+(If $P=\frac12\delta_{-1}+\frac12\delta_1$, then $\kappa=1$, $T_n=1$,
+and all three statistics vanish identically.)
+\end{example}
+
+\begin{example}[Two-sided moving support and flat likelihood]
+\label{ex:asymptotic-failure-shifted-uniform}
+Let $X_1,\dots,X_n$ be iid $\operatorname{Unif}[\theta,\theta+1]$
+observations with $\theta\in\R$, and test $H_0:\theta=0$. Put
+$L_n:=\min_{1\leq i\leq n}X_i$ and $M_n:=\max_{1\leq i\leq n}X_i$.
+The likelihood is
+$L_{X^{(n)}}(\theta)=\mathbf 1_{\{M_n-1\leq\theta\leq L_n\}}$, which
+attains its maximum value $1$ on the entire nondegenerate interval
+$[M_n-1,L_n]$ (almost surely for every $n\geq1$), so the MLE is not
+unique. Under $P_0^{\otimes n}$, $0\leq L_n\leq M_n\leq1$ almost
+surely, hence $0\in[M_n-1,L_n]$ and $\Lambda_n(0)=2\log(1/1)=0$
+identically almost surely. Under any alternative $\theta_1\in(0,1)$,
+$L_{X^{(n)}}(0)=0$ whenever $M_n>1$, so
+$P_{\theta_1}^{\otimes n}(\Lambda_n(0)=+\infty)
+=P_{\theta_1}^{\otimes n}(M_n>1)=1-(1-\theta_1)^n\to1$. Neither the
+null $\chi^2_1$ approximation nor the smooth Taylor expansion applies.
+\end{example}
+
+\begin{exercise}[Exact level on a one-dimensional boundary]
+\label{exer:asymptotic-failure-boundary-level}
+In Proposition~\ref{prop:asymptotic-failure-boundary}, determine the
+exact critical value $c_\alpha$ such that
+$P_0^{\otimes n}(\Lambda_n(0)>c_\alpha)=\alpha$ for every
+$\alpha\in(0,1/2)$ (in terms of quantiles of $\chi^2_1$). Compare
+$c_\alpha$ with $q_{1-\alpha}$ and check what happens for
+$\alpha\in[1/2,1)$.
+\end{exercise}
+
+\begin{exercise}[Boundary parameter in two dimensions]
+\label{exer:asymptotic-failure-boundary-two-dim}
+Let $X_1,\dots,X_n$ be iid $N(\mu,I_2)$ vectors constrained to the
+nonnegative quadrant $\Theta=[0,\infty)^2$, and test $H_0:\mu=(0,0)$.
+Show that the constrained MLE is
+$\widehat\mu_n=(\max\{0,\bar X_{n,1}\},\max\{0,\bar X_{n,2}\})$ and
+that $\Lambda_n(0)=W_n(0)=n(\max\{0,\bar X_{n,1}\})^2+n(\max\{0,\bar X_{n,2}\})^2$.
+Using independence of the two coordinates, prove that under
+$P_0^{\otimes n}$ the exact law of $\Lambda_n(0)$ is the mixture
+$\frac14\delta_0+\frac12\chi^2_1+\frac14\chi^2_2$.
+\end{exercise}
+
+\begin{exercise}[Exact calibration and power for {$\operatorname{Unif}[0,\theta]$}]
+\label{exer:asymptotic-failure-moving-support-power}
+In Proposition~\ref{prop:asymptotic-failure-moving-support}, find the
+exact critical value $c_\alpha$ giving
+$P_{\theta_0}^{\otimes n}(\Lambda_n(\theta_0)>c_\alpha)=\alpha$ for
+$\alpha\in(0,1)$. Extend the test to reject whenever either
+$M_n>\theta_0$ or $\Lambda_n(\theta_0)>c_\alpha$, and compute its
+exact power function at every $\theta_1>\theta_0$ and at every
+$0<\theta_1<\theta_0$.
+\end{exercise}
+
+\begin{exercise}[Shifted exponential location family]
+\label{exer:asymptotic-failure-shifted-exponential}
+Let $X_1,\dots,X_n$ be iid from the shifted exponential model with
+Lebesgue density $f_\theta(x)=e^{-(x-\theta)}\mathbf 1_{\{x\geq\theta\}}$,
+$\theta\in\R$. Show that the MLE is $\widehat\theta_n=\min_{1\leq i\leq n}X_i$,
+derive the likelihood ratio statistic
+$\Lambda_n(\theta_0)=2n(\widehat\theta_n-\theta_0)$ on
+$\{\widehat\theta_n\geq\theta_0\}$, and prove that under
+$P_{\theta_0}^{\otimes n}$ it has the exact law
+$\operatorname{Exp}(1/2)=\chi^2_2$ for every $n\geq1$. Explain which
+hypothesis of Theorem~\ref{thm:asymptotic-triad-wilks} fails.
+\end{exercise}
+
+\begin{exercise}[Comparing Wald and Wilson at $p_n=1/(2n)$]
+\label{exer:asymptotic-failure-wilson-uniform}
+Continue Proposition~\ref{prop:asymptotic-failure-nonuniform-coverage}
+and Exercise~\ref{exer:asymptotic-triad-wilson-interval}. On the
+all-zero event $\{X_1=\cdots=X_n=0\}$, write the Wilson confidence
+interval explicitly as $[0,q_{1-\alpha}/(n+q_{1-\alpha})]$. Show that
+for $p_n=1/(2n)$, the Wilson interval contains $p_n$ on the all-zero
+event whenever $q_{1-\alpha}\geq n/(2n-1)$ (in particular, for all
+sufficiently large $n$ whenever $q_{1-\alpha}>1/2$), in contrast to
+the Wald interval which misses $p_n$ there for every $n$.
+\end{exercise}
+
+\begin{exercise}[Vanishing Fisher information in a Bernoulli model]
+\label{exer:asymptotic-failure-redundant-label-lrt}
+Consider the smooth parametrized model
+$P_q=\operatorname{Bernoulli}(\frac12+q^2)$ with $q\in[-1/2,1/2]$, and
+test $H_0:q=0$. Verify that the model has strictly positive densities
+and is smooth on $(-1/2,1/2)$, yet $s_0(x)\equiv0$ and $I(0)=0$.
+Compute $\Lambda_n(0)$ explicitly in terms of $\bar X_n$ (noting that
+$\widehat q_n^2=\min\{\frac14,\max\{0,\bar X_n-\frac12\}\}$) and prove
+that $\Lambda_n(0)\Rightarrow\frac12\delta_0+\frac12\chi^2_1$ under
+$P_0^{\otimes n}$.
+\end{exercise}
+
+\begin{exercise}[Elementary bound for $\log\cosh$]
+\label{exer:asymptotic-failure-mixture-tail-bound}
+Prove the inequality used in
+Example~\ref{ex:asymptotic-failure-nonidentifiable-mixture}:
+\[
+0\leq\log\cosh(t)-\frac12 t^2+\frac{1}{12}t^4\leq\frac{1}{45}t^6
+\qquad\text{for all }t\in\R.
+\]
+(Set $q(t)=\log\cosh(t)-\frac12 t^2+\frac{1}{12}t^4$, show
+$q''(t)=t^2-\tanh^2(t)$, use $|\tanh u|\leq|u|$ to prove
+$0\leq t-\tanh t\leq t^3/3$ for $t\geq0$, and integrate twice.)
+\end{exercise}
+
+\begin{exercise}[Confidence intervals around Hodges' estimator]
+\label{exer:asymptotic-failure-hodges-interval}
+For Hodges' estimator $\widehat\theta_n^{\mathrm H}$ in
+Example~\ref{ex:asymptotic-failure-hodges}, let
+$z_{1-\alpha/2}=\sqrt{q_{1-\alpha}}$ and consider the nominal
+$(1-\alpha)$ interval
+$C_n^{\mathrm H}:=[\widehat\theta_n^{\mathrm H}-z_{1-\alpha/2}/\sqrt n,\ 
+\widehat\theta_n^{\mathrm H}+z_{1-\alpha/2}/\sqrt n]$.
+Show that $P_\theta^{\otimes n}(\theta\in C_n^{\mathrm H})$ converges
+to $1-\alpha$ for every fixed $\theta\ne0$ and to $1$ at $\theta=0$,
+while along $\theta_n=n^{-1/4}$ it converges to $(1-\alpha)/2$ (for every
+$n$ large enough that $n^{1/4}>z_{1-\alpha/2}$).
+\end{exercise}
+
 % BEGIN NOTATION INDEX
 \chapter*{Notation index}
 \label{chap:notation-index}
